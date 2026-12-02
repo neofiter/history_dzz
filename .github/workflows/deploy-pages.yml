@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - site-source.zip
+      - site-source-v13-full.tar.xz
   workflow_dispatch:
 
 permissions:
@@ -25,12 +26,20 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Prepare site from archive
+      - name: Prepare site from release archive
         run: |
-          test -f site-source.zip
           mkdir -p _site
-          unzip -q site-source.zip -d _site
+          if [ -f site-source-v13-full.tar.xz ]; then
+            xz -t site-source-v13-full.tar.xz
+            tar -xJf site-source-v13-full.tar.xz -C _site
+          elif [ -f site-source.zip ]; then
+            unzip -q site-source.zip -d _site
+          else
+            echo "No supported site archive found" >&2
+            exit 1
+          fi
           test -f _site/index.html
+          test -f _site/cosmic/index.html
           touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
