@@ -1,0 +1,150 @@
+name: Import Telegram BIG originals from Dropbox
+
+on:
+  workflow_dispatch:
+    inputs:
+      dropbox_download_url:
+        description: "Одноразовая ссылка Dropbox на проверенный архив big_TG_github_import.zip"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-big-import
+  cancel-in-progress: false
+
+jobs:
+  import-big:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Download and verify source archive
+        shell: bash
+        env:
+          DROPBOX_URL: ${{ inputs.dropbox_download_url }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$DROPBOX_URL" ]]; then
+            echo "Dropbox download URL is required." >&2
+            exit 1
+          fi
+          echo "::add-mask::$DROPBOX_URL"
+          curl --fail --location --silent --show-error --retry 2 --retry-delay 2 \
+            "$DROPBOX_URL" --output /tmp/big_TG_github_import.zip
+          echo "c31a2bbaa100b5205ac7fbf2a911ed6c5b8586bc6b5e61c6e40b63da8b7971a8  /tmp/big_TG_github_import.zip" | sha256sum --check
+          unzip -t /tmp/big_TG_github_import.zip
+
+      - name: Verify all 36 images and write only mapped BIG files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv
+          import hashlib
+          import pathlib
+          import zipfile
+
+          archive = pathlib.Path("/tmp/big_TG_github_import.zip")
+          manifest = pathlib.Path("assets/telegram/TELEGRAM_BIG_IMPORT_MAP.csv")
+          with manifest.open("r", encoding="utf-8-sig", newline="") as stream:
+              reader = csv.DictReader(stream)
+              fields = list(reader.fieldnames or [])
+              rows = list(reader)
+
+          required = {
+              "big_github_path",
+              "big_raw_url_after_upload",
+              "big_upload_status",
+              "expected_bytes",
+              "expected_sha256",
+          }
+          if not required.issubset(fields):
+              raise SystemExit(f"Map is missing columns: {sorted(required - set(fields))}")
+          if len(rows) != 36:
+              raise SystemExit(f"Expected 36 map rows, got {len(rows)}")
+
+          targets = [row["big_github_path"].strip() for row in rows]
+          if len(set(targets)) != 36:
+              raise SystemExit("Map contains duplicate BIG target paths")
+
+          add_paths = []
+          with zipfile.ZipFile(archive, "r") as zf:
+              archive_names = set(zf.namelist())
+              for index, row in enumerate(rows, 1):
+                  target = row["big_github_path"].strip()
+                  path = pathlib.PurePosixPath(target)
+                  if (
+                      not target.startswith("assets/telegram/")
+                      or path.is_absolute()
+                      or ".." in path.parts
+                      or not target.lower().endswith("_big.jpg")
+                  ):
+                      raise SystemExit(f"Unsafe target path in row {index}: {target}")
+                  if target not in archive_names:
+                      raise SystemExit(f"Archive is missing mapped file: {target}")
+
+                  data = zf.read(target)
+                  size = len(data)
+                  digest = hashlib.sha256(data).hexdigest()
+                  if size != int(row["expected_bytes"]):
+                      raise SystemExit(f"Size mismatch for {target}: {size}")
+                  if digest.lower() != row["expected_sha256"].strip().lower():
+                      raise SystemExit(f"SHA-256 mismatch for {target}")
+                  if not data.startswith(bytes.fromhex("ffd8ff")) or not data.endswith(bytes.fromhex("ffd9")):
+                      raise SystemExit(f"Invalid JPEG signature: {target}")
+
+                  destination = pathlib.Path(target)
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  if destination.exists():
+                      existing_hash = hashlib.sha256(destination.read_bytes()).hexdigest()
+                      if existing_hash != digest:
+                          raise SystemExit(f"Refusing to overwrite different existing file: {target}")
+                  else:
+                      destination.write_bytes(data)
+                  add_paths.append(target)
+                  row["big_upload_status"] = "UPLOADED_VERIFIED"
+                  expected_raw = "https://raw.githubusercontent.com/neofiter/history_dzz/main/" + target
+                  if row["big_raw_url_after_upload"].strip() != expected_raw:
+                      raise SystemExit(f"Unexpected Raw URL in row {index}: {target}")
+
+          with manifest.open("w", encoding="utf-8", newline="") as stream:
+              writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+              writer.writeheader()
+              writer.writerows(rows)
+
+          pathlib.Path("/tmp/big_git_add_paths.txt").write_text(
+              "\n".join(add_paths + [str(manifest)]) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Verified and prepared {len(add_paths)} BIG JPEG files.")
+          print("The 36 expected byte counts and SHA-256 values all match.")
+
+          PY
+
+      - name: Commit and push BIG originals
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r path; do
+            [[ -n "$path" ]] && git add -- "$path"
+          done < /tmp/big_git_add_paths.txt
+          if git diff --cached --quiet; then
+            echo "All 36 BIG files were already present and verified."
+          else
+            git commit -m "Add 36 Telegram BIG illustrations"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+          echo "Verified BIG image count: 36"
+          echo "Resulting commit: $(git rev-parse HEAD)"
