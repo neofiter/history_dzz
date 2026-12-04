@@ -1,10 +1,23 @@
-name: Transfer MIN thumbnails from Box to GitHub
+name: Transfer MIN thumbnails from temporary download URLs
 on:
-  push:
-    branches:
-      - build/min-assets-uploader
-    paths:
-      - .github/workflows/transfer-min-assets.yml
+  workflow_dispatch:
+    inputs:
+      part_00:
+        description: Temporary direct download URL for archive chunk 00
+        required: true
+        type: string
+      part_01:
+        description: Temporary direct download URL for archive chunk 01
+        required: true
+        type: string
+      part_02:
+        description: Temporary direct download URL for archive chunk 02
+        required: true
+        type: string
+      part_03:
+        description: Temporary direct download URL for archive chunk 03
+        required: true
+        type: string
 permissions:
   contents: write
 jobs:
@@ -16,15 +29,20 @@ jobs:
         with:
           ref: assets/min-thumbnails
           token: ${{ github.token }}
-      - name: Download archive chunks from temporary Box URLs
+      - name: Download and verify archive chunks
         shell: bash
+        env:
+          PART_00: ${{ inputs.part_00 }}
+          PART_01: ${{ inputs.part_01 }}
+          PART_02: ${{ inputs.part_02 }}
+          PART_03: ${{ inputs.part_03 }}
         run: |
           set -euo pipefail
           mkdir -p "${RUNNER_TEMP}/parts"
-          curl --fail --location --retry 2 'https://ucee0dc5460214896e1fe9aa36ac.dl.dropboxusercontent.com/cd/0/get/DNKBcPP-PkgRmEOyuI67rCm_1uNVddSZsi8l3WEcq_1Y9V-slKZevVUU37Kd4pK-yLbysUSefD5TqgnuzxkwGUdv5olF9_ftu2MdbAJkRT1DlBSUUgBPILkjlWMTZoDgCNLGA9e76rrSEP-s5Rh2A0sNRODPmRLQGuMm2nlbCZ8xOg/file?c_luid=a51766aa' -o "${RUNNER_TEMP}/parts/00"
-          curl --fail --location --retry 2 'https://uc73e8e8704afd792ad4ac2811b8.dl.dropboxusercontent.com/cd/0/get/DNKsSf3u_3_6OWSYlzHrMBRBjjOttjF6W7MhuRonThbFWTsluMUcdM4-K9c3lhnmLEdhKo3cSMA5sPM1woR2-zxQTZXUi3Q1Kj7fUPG3pOk3dhVNJxjl6yFK79kiOX1EtuF-YFxHynqAjd0w7Y9BSs2hnyIfJ6VPNe6tTL_k8vzn_g/file?c_luid=a51766aa' -o "${RUNNER_TEMP}/parts/01"
-          curl --fail --location --retry 2 'https://uc98e756e7ae61679e5d6887c4dd.dl.dropboxusercontent.com/cd/0/get/DNILlAEUoQgZTo4_KkpOyTwX2etI3ZKE-N5sQUnxlH7GxjPdxeunJCdlQ4Y24Q9EupUiI3HI1BKB0BMjW4WWOF0HfO0klRyz4MV1WhKs3tv_qgIq5iXXDPLtoB3S4tgq8tfkqTVqb9KI79PZ20Rg7DdOglW8NEdUvn-N2vEaakKmAA/file?c_luid=a51766aa' -o "${RUNNER_TEMP}/parts/02"
-          curl --fail --location --retry 2 'https://uc05596bc8a82d9b21543079c5a4.dl.dropboxusercontent.com/cd/0/get/DNJerCpcIKYa6liBY8hjQkvObjYLhASC5FNJ5UxHWHTSWdm9EAuz4D49LyQrBnCU813uW639ByDX8quspPUzY8BCD5ZX0-bX2KjfRbyrlRBsngnvH4BWBy9pME1gf_qA9ItW23DLoIXple7YhIQK0cb-TcaCtyUcUZRM6KsLfbb4yg/file?c_luid=a51766aa' -o "${RUNNER_TEMP}/parts/03"
+          curl --fail --location --retry 2 "$PART_00" -o "${RUNNER_TEMP}/parts/00"
+          curl --fail --location --retry 2 "$PART_01" -o "${RUNNER_TEMP}/parts/01"
+          curl --fail --location --retry 2 "$PART_02" -o "${RUNNER_TEMP}/parts/02"
+          curl --fail --location --retry 2 "$PART_03" -o "${RUNNER_TEMP}/parts/03"
           cat "${RUNNER_TEMP}"/parts/* > "${RUNNER_TEMP}/min-assets.zip"
           echo "a8d0bf648e4e813f5747202e483ed1f7aed87621e66fffa23d7a73175bf07d04  ${RUNNER_TEMP}/min-assets.zip" | sha256sum --check
           unzip -t "${RUNNER_TEMP}/min-assets.zip"
@@ -50,8 +68,6 @@ jobs:
           PY
       - name: Commit and push assets
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -59,5 +75,3 @@ jobs:
           git add assets/BIG_min
           git commit -m "Add 885 MIN thumbnails and raw URL manifest"
           git push origin assets/min-thumbnails
-
-# Trigger transfer using fresh temporary Dropbox download links.
