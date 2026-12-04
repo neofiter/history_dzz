@@ -59,3 +59,5 @@ jobs:
           git add assets/BIG_min
           git commit -m "Add 885 MIN thumbnails and raw URL manifest"
           git push origin assets/min-thumbnails
+
+# Trigger transfer using fresh temporary Dropbox download links.
