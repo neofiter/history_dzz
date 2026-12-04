@@ -1,0 +1,44 @@
+name: Build Min Assets GitHub Uploader (Windows)
+
+on:
+  push:
+    branches:
+      - build/min-assets-uploader
+    paths:
+      - 'tools/Min_Assets_GitHub_Uploader.py'
+      - '.github/workflows/build-min-assets-github-uploader.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip requests pyinstaller
+      - name: Build standalone Windows executable
+        shell: pwsh
+        run: pyinstaller --noconfirm --clean --onefile --console --name Min_Assets_GitHub_Uploader --collect-all requests tools/Min_Assets_GitHub_Uploader.py
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'dist/Min_Assets_GitHub_Uploader.exe')) { throw 'EXE was not created' }
+          $size = (Get-Item 'dist/Min_Assets_GitHub_Uploader.exe').Length
+          if ($size -lt 1000000) { throw "EXE looks unexpectedly small: $size bytes" }
+          Write-Host "Built EXE size: $size bytes"
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Min_Assets_GitHub_Uploader-windows-x64
+          path: dist/Min_Assets_GitHub_Uploader.exe
+          if-no-files-found: error
+          retention-days: 30
