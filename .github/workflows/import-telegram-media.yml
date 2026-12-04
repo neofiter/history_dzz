@@ -1,0 +1,93 @@
+name: Import Telegram media into repository
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/telegram/telegram_media_manifest.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Download Telegram image files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, os, pathlib, time, urllib.request
+          manifest = pathlib.Path("assets/telegram/telegram_media_manifest.csv")
+          out_index = pathlib.Path("assets/telegram/telegram_media_index.csv")
+          rows = []
+          with manifest.open("r", encoding="utf-8-sig", newline="") as f:
+              rows = list(csv.DictReader(f))
+          if not rows:
+              raise SystemExit("Manifest is empty")
+          results = []
+          for n, row in enumerate(rows, 1):
+              src = row["source_cdn_url"].strip()
+              dst = pathlib.PurePosixPath(row["github_path"].strip())
+              if not src.startswith("https://cdn4.telesco.pe/file/"):
+                  raise SystemExit(f"Rejected non-Telegram CDN URL: {src}")
+              if not str(dst).startswith("assets/telegram/") or ".." in dst.parts:
+                  raise SystemExit(f"Rejected destination path: {dst}")
+              path = pathlib.Path(str(dst))
+              path.parent.mkdir(parents=True, exist_ok=True)
+              req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0 (compatible; TelegramMediaArchiver/1.0)"})
+              last_error = None
+              data = None
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(req, timeout=60) as response:
+                          data = response.read()
+                          ctype = response.headers.get("Content-Type", "").lower()
+                      if not data or not data.startswith(bytes.fromhex("ffd8ff")):
+                          raise ValueError(f"Not a JPEG (content-type={ctype}, bytes={len(data) if data else 0})")
+                      break
+                  except Exception as exc:
+                      last_error = exc
+                      time.sleep(2 * (attempt + 1))
+              if data is None or not data.startswith(bytes.fromhex("ffd8ff")):
+                  raise SystemExit(f"Download failed for {src}: {last_error}")
+              path.write_bytes(data)
+              digest = hashlib.sha256(data).hexdigest()
+              results.append({
+                  "event_title": row["event_title"],
+                  "calendar_event_id": row["calendar_event_id"],
+                  "telegram_message_url": row["telegram_message_url"],
+                  "telegram_single_media_url": row["telegram_single_media_url"],
+                  "github_path": str(dst),
+                  "github_raw_url": "https://raw.githubusercontent.com/neofiter/history_dzz/main/" + str(dst),
+                  "source_cdn_url": src,
+                  "bytes": len(data),
+                  "sha256": digest
+              })
+              print(f"[{n}/{len(rows)}] {dst} — {len(data)} bytes — {digest}")
+          with out_index.open("w", encoding="utf-8", newline="") as f:
+              writer = csv.DictWriter(f, fieldnames=list(results[0].keys()))
+              writer.writeheader()
+              writer.writerows(results)
+          print(f"Downloaded and verified {len(results)} JPEG files.")
+          PY
+
+      - name: Commit image files and index
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/telegram/*.jpg assets/telegram/telegram_media_index.csv
+          if git diff --cached --quiet; then
+            echo "No media changes to commit."
+          else
+            git commit -m "Add Telegram illustrations alongside MIN assets"
+            git push origin HEAD:main
+          fi
