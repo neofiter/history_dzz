@@ -90,5 +90,7 @@ jobs:
             echo "No media changes to commit."
           else
             git commit -m "Add Telegram illustrations alongside MIN assets"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
