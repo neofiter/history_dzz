@@ -12,13 +12,15 @@
 
 В каждом CSV есть отдельная колонка `image_caption` — подпись, которая будет оптически извлечена из BIG. `html_caption` хранит подпись, извлечённую из HTML, отдельно от OCR. `spacecraft` — исходная подпись спутника из HTML.
 
-`min_url_candidate` строится по известному шаблону Roscosmos `/cache/gallery/min/{gallery_id}/{image_id}.jpg`. Это кандидат, не подтверждённый сетевой проверкой: поле `min_url_status` содержит `PATTERN_DERIVED_UNVERIFIED`. `big_source_url` — точный BIG URL из HTML. Локальные `archive_preview_asset` — встроенные preview 800×450; они не считаются настоящими MIN.
+Для туристического каталога 45 MIN URL восстановлены из ранее аудированной пары MIN/BIG по совпадающему 10-значному ID. Ещё 280 MIN URL остаются кандидатами, построенными по шаблону Roscosmos `/cache/gallery/min/{gallery_id}/{image_id}.jpg`; они помечены `PATTERN_DERIVED_UNVERIFIED` и не должны считаться проверенными. Один ранее аудированный объект — озеро Кезенойам, ID `6189157872` — в полной HTML-выборке этого раздела отсутствует.
 
-`min_generated_filename` — целевое имя будущего MIN. Если исходный HTML не содержит даты, в имени используется временный маркер `00000000`, а не выдуманная дата. GitHub Raw URL оставлены пустыми до фактической загрузки.
+Для радиотелескопов все 40 MIN URL пока являются кандидатами по шаблону и требуют проверки. `big_source_url` во всех 365 строках — точный BIG URL из HTML. Локальные `archive_preview_asset` — встроенные preview 800×450; они не считаются настоящими MIN.
+
+`min_generated_filename` — целевое имя будущего MIN. Если исходный HTML не содержит даты, в имени используется временный маркер `00000000`, а не выдуманная дата. GitHub Raw URL оставлены пустыми до фактической загрузки файлов.
 
 ## Продолжение
 
 - Dropbox Paper: [Журнал тематических подборок MIN/BIG](https://www.dropbox.com/scl/fi/yg84c1kbwslfeu9b9dsdv/MIN_BIG-2.paper?rlkey=vvrd7dim9wipyvke5bplhvd3h&dl=0)
-- XLSX-книга и CSV доступны как отдельные артефакты этой задачи.
+- Windows x64 EXE build: [GitHub Actions run 47424359119](https://github.com/neofiter/history_dzz/actions/runs/47424359119). Artifact retention до 2027-01-03.
 - Google Calendar не используется.
 - Каталоги находятся в рабочей ветке `work/thematic-collections`; `main`, сайт и GitHub Pages не затронуты.
