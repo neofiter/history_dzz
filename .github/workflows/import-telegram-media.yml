@@ -62,7 +62,8 @@ jobs:
               digest = hashlib.sha256(data).hexdigest()
               results.append({
                   "event_title": row["event_title"],
-                  "calendar_event_id": row["calendar_event_id"],
+                  "working_calendar_event_id": row["working_calendar_event_id"],
+                "current_calendar_event_id": row["current_calendar_event_id"],
                   "telegram_message_url": row["telegram_message_url"],
                   "telegram_single_media_url": row["telegram_single_media_url"],
                   "github_path": str(dst),
