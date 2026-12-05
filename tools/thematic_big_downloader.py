@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Resumable downloader for BIG image URLs stored in the thematic HTML catalogs."""
+"""Resumable downloader for BIG image URLs stored in the thematic HTML catalogs. Version 1.1.0."""
 from __future__ import annotations
 
 import argparse
