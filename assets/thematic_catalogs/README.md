@@ -24,3 +24,22 @@
 - Windows x64 EXE build: [GitHub Actions run 47424359119](https://github.com/neofiter/history_dzz/actions/runs/47424359119). Artifact retention до 2027-01-03.
 - Google Calendar не используется.
 - Каталоги находятся в рабочей ветке `work/thematic-collections`; `main`, сайт и GitHub Pages не затронуты.
+
+
+## Скачивание BIG
+
+Функция загрузки BIG входит в версию 1.1 архиватора. В Windows GUI нажмите «4. Скачать BIG по CSV-каталогам», выберите один или оба CSV и укажите папку результата. BIG сохраняются в BIG/<collection_id>/; имя содержит порядковый номер и 10-значный ID.
+
+Загрузчик:
+- читает только точные адреса из big_source_url, извлечённые из HTML;
+- использует до 4 параллельных потоков и до 4 повторов запросов;
+- проверяет HTTP-ответ и декодирование JPEG, вычисляет SHA-256;
+- сохраняет исходные CSV без изменений и формирует отдельные *_BIG_download_report.csv и BIG_download_manifest.csv;
+- после прерывания пропускает существующие корректные JPEG; конфликтующий файл не перезаписывает;
+- ведёт локальный файл состояния .big_download_state.json.
+
+CLI-вариант из корня репозитория:
+
+python tools/thematic_big_downloader.py assets/thematic_catalogs/radio_telescopes_catalog.csv assets/thematic_catalogs/tourist_beauties_russia_catalog.csv --output downloads --workers 4 --retries 4 --timeout 90
+
+GitHub Actions workflow Build thematic MIN BIG archive EXE также скачивает BIG из обоих каталогов и загружает отдельный artifact thematic_BIG_downloads вместе с отчётами. Артефакты Actions доступны 30 дней.
