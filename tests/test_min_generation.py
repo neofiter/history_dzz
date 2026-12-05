@@ -36,7 +36,7 @@ class MinGenerationPathTests(unittest.TestCase):
             big = project / "BIG"
             make_test_jpeg(big / "collection" / "photo_1234567890.jpg")
 
-            (generated, logs, progress), _logs, _progress = self.run_generation(big, project)
+            generated, logs, progress = self.run_generation(big, project)
             folder, manifest, done, errors = generated
 
             self.assertEqual(done, 1)
