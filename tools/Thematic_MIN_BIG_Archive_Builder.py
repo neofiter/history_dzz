@@ -97,6 +97,31 @@ def image_files(folder: Path, exclude_roots: list[Path] | None = None) -> list[P
     return sorted(result, key=lambda p: str(p.relative_to(folder)).lower())
 
 
+def min_source_exclude_roots(big_folder: Path, output_root: Path) -> list[Path]:
+    """Exclude the output tree only when it is nested inside the BIG source tree.
+
+    The output folder is often the project parent of a BIG subfolder. In that
+    layout it must NOT be excluded, otherwise every BIG file is incorrectly
+    treated as being inside the output folder and no source images are found.
+    """
+    big_resolved = big_folder.resolve()
+    output_resolved = output_root.resolve()
+
+    if big_resolved == output_resolved:
+        raise RuntimeError(
+            "Папка сохранения результатов не должна совпадать с исходной папкой BIG. "
+            "Выберите отдельную папку для результата."
+        )
+
+    try:
+        output_resolved.relative_to(big_resolved)
+    except ValueError:
+        # Output is outside BIG (including its parent or a sibling): it cannot
+        # be encountered by BIG.rglob(), so excluding it would hide valid input.
+        return []
+    return [output_root]
+
+
 def extract_image_id_date(path: Path) -> tuple[str, str]:
     stem = path.stem
     m = re.search(r"(?:BIG|MIN)[_-]?(\d{4})[_-](\d{8})[_-](\d{10})", stem, re.I)
@@ -144,12 +169,18 @@ def generate_min_from_big(big_folder: Path, output_root: Path, log_path: Path,
                           state: dict, progress_cb, log_cb) -> tuple[Path, Path, int, int]:
     if Image is None:
         raise RuntimeError("Не найден Pillow. Обратитесь к поставщику EXE или пересоберите программу с Pillow.")
+    source_excludes = min_source_exclude_roots(big_folder, output_root)
     generated_folder = output_root / "MIN_generated"
     generated_folder.mkdir(parents=True, exist_ok=True)
     state_path = output_root / ".thematic_archive_state.json"
-    files = image_files(big_folder, [generated_folder, output_root])
+    files = image_files(big_folder, source_excludes)
     if not files:
-        raise RuntimeError("В выбранной папке BIG не найдено изображений поддерживаемых форматов.")
+        raise RuntimeError(
+            f"В папке BIG и её подпапках не найдены изображения поддерживаемых форматов: {big_folder}. "
+            "Поддерживаются JPG, JPEG, PNG, TIF, TIFF, WEBP и BMP. "
+            "ZIP-архивы сначала нужно распаковать."
+        )
+    log_cb(f"Поиск BIG завершён: найдено изображений {len(files)}; папка источника: {big_folder}")
 
     records = state["generated_min"]
     used_names = {Path(v.get("target", "")).name.casefold() for v in records.values() if v.get("status") == "DONE"}
