@@ -16,8 +16,9 @@ def make_test_jpeg(path: Path) -> None:
 
 
 class MinGenerationPathTests(unittest.TestCase):
-    def run_generation(self, big_folder: Path, output_root: Path):
-        state = {"generated_min": {}, "archives": {}}
+    def run_generation(self, big_folder: Path, output_root: Path, state=None):
+        if state is None:
+            state = {"generated_min": {}, "archives": {}}
         logs = []
         progress = []
         return generate_min_from_big(
@@ -54,7 +55,8 @@ class MinGenerationPathTests(unittest.TestCase):
             output = big / "results"
             make_test_jpeg(big / "collection" / "photo_1234567890.jpg")
 
-            first, logs, progress = self.run_generation(big, output)
+            state = {"generated_min": {}, "archives": {}}
+            first, logs, progress = self.run_generation(big, output, state)
             folder, manifest, done, errors = first
 
             self.assertEqual(done, 1)
@@ -63,7 +65,7 @@ class MinGenerationPathTests(unittest.TestCase):
             self.assertEqual(len(progress), 1)
 
             # Resume must not treat MIN_generated or the manifest as BIG input.
-            second, _logs, _progress = self.run_generation(big, output)
+            second, _logs, _progress = self.run_generation(big, output, state)
             _folder2, _manifest2, done2, errors2 = second
             self.assertEqual(done2, 1)
             self.assertEqual(errors2, 0)
