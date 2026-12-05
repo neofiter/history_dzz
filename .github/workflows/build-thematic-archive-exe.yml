@@ -6,6 +6,8 @@ on:
       - work/thematic-collections
     paths:
       - tools/Thematic_MIN_BIG_Archive_Builder.py
+      - tests/test_min_generation.py
+      - tests/test_thematic_big_downloader.py
       - .github/workflows/build-thematic-archive-exe.yml
   workflow_dispatch:
 
