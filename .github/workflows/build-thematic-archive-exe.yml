@@ -77,3 +77,23 @@ jobs:
             dist/SHA256SUMS.txt
             dist/ИНСТРУКЦИЯ.txt
           retention-days: 30
+
+      - name: Download BIG images from both thematic catalogs
+        id: download-big
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/thematic_BIG_downloads | Out-Null
+          python tools/thematic_big_downloader.py assets/thematic_catalogs/radio_telescopes_catalog.csv assets/thematic_catalogs/tourist_beauties_russia_catalog.csv --output dist/thematic_BIG_downloads --workers 4 --retries 4 --timeout 90
+
+      - name: Upload downloaded BIG images and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thematic_BIG_downloads
+          path: |
+            dist/thematic_BIG_downloads/BIG/**
+            dist/thematic_BIG_downloads/BIG_download_manifest.csv
+            dist/thematic_BIG_downloads/*_BIG_download_report.csv
+          if-no-files-found: warn
+          retention-days: 30
