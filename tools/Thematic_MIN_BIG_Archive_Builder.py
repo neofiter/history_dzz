@@ -22,6 +22,8 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
+from thematic_big_downloader import download_catalogs
+
 try:
     from PIL import Image, ImageOps
 except Exception as exc:  # pragma: no cover - visible message on end-user machine
@@ -31,7 +33,7 @@ except Exception as exc:  # pragma: no cover - visible message on end-user machi
 else:
     _PIL_ERROR = ""
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".bmp"}
 MAX_EDGE = 800
 JPEG_QUALITY = 90
@@ -383,6 +385,10 @@ class ArchiveBuilderApp:
         ttk.Button(row1, text="2. Архив MIN", command=self._start_min_archive).pack(side="left", padx=4, pady=4)
         ttk.Button(row1, text="3. Архив BIG", command=self._start_big_archive).pack(side="left", padx=4, pady=4)
         ttk.Button(row1, text="Создать оба архива", command=self._start_both).pack(side="left", padx=4, pady=4)
+        row2 = ttk.Frame(actions)
+        row2.pack(fill="x")
+        ttk.Button(row2, text="4. Скачать BIG по CSV-каталогам", command=self._start_download_big).pack(side="left", padx=4, pady=4)
+        ttk.Label(row2, text="Выберите один или оба CSV; загрузка сохраняется в BIG/ внутри папки результата.", foreground="#475569").pack(side="left", padx=8)
 
         progress = ttk.Frame(self.root, padding=(12, 4))
         progress.pack(fill="x")
@@ -472,6 +478,36 @@ class ArchiveBuilderApp:
             self._log(log_line(log_path, f"MIN folder: {folder}; manifest: {manifest}; verified: {done}; errors: {errors}"))
             if errors:
                 raise RuntimeError(f"Генерация завершена с ошибками: {errors}. Подробности — в журнале.")
+        self._start_worker(task)
+
+    def _start_download_big(self):
+        catalogs = filedialog.askopenfilenames(
+            title="Выберите CSV-каталоги с BIG URL (можно выбрать оба)",
+            filetypes=[("CSV каталоги", "*.csv"), ("Все файлы", "*.*")]
+        )
+        if not catalogs:
+            return
+        if not self.out_var.get().strip():
+            chosen = filedialog.askdirectory(title="Выберите папку для загружаемых BIG и отчётов")
+            if not chosen:
+                return
+            self.out_var.set(chosen)
+
+        def task():
+            _, _, output = self._paths()
+            log_path, _, _ = self._log_context(output)
+            self._log(log_line(log_path, f"Начата загрузка BIG по CSV: {len(catalogs)} каталог(ов)"))
+            result = download_catalogs(
+                [Path(p) for p in catalogs], output,
+                progress_cb=self._progress,
+                log_cb=lambda msg: self._log(log_line(log_path, msg)),
+                workers=4, retries=3, timeout=60
+            )
+            summary = result["summary"]
+            self._log(log_line(log_path, f"BIG download summary: {json.dumps(summary, ensure_ascii=False)}"))
+            self._log(log_line(log_path, f"BIG folder: {result['big_folder']}; manifest: {result['manifest']}"))
+            if summary.get("ERROR", 0) or summary.get("CONFLICT_NOT_OVERWRITTEN", 0):
+                raise RuntimeError(f"Загрузка завершена с ошибками/конфликтами: {summary}. Проверьте BIG_download_manifest.csv.")
         self._start_worker(task)
 
     def _start_min_archive(self):
