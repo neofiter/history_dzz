@@ -43,3 +43,12 @@ CLI-вариант из корня репозитория:
 python tools/thematic_big_downloader.py assets/thematic_catalogs/radio_telescopes_catalog.csv assets/thematic_catalogs/tourist_beauties_russia_catalog.csv --output downloads --workers 4 --retries 4 --timeout 90
 
 GitHub Actions workflow Build thematic MIN BIG archive EXE также скачивает BIG из обоих каталогов и загружает отдельный artifact thematic_BIG_downloads вместе с отчётами. Артефакты Actions доступны 30 дней.
+
+
+## Фактическая проверка доступа — 2026-12-05
+
+В GitHub Actions run 47500240067 загрузчик обработал все 365 строк, но все 365 запросов к BIG URL получили HTTP 403 Forbidden. BIG JPEG не скачаны. Artifact thematic_BIG_downloads содержит только два покарточных CSV-отчёта и общий манифест, без папки с изображениями. Статус сборки EXE success не означает успех сетевого скачивания.
+
+Загрузчик версии 1.1 и GUI протестированы на локальном HTTP-сервере с контрольным JPEG; тесты загрузки, JPEG-валидации, отчёта и возобновления прошли. Отказ происходит на стороне доступа roscosmos.ru из сети GitHub runner. Сами URL взяты из HTML; 403 не доказывает, что изображения удалены или URL ошибочны.
+
+Следующая проверка: запустить EXE из обычной пользовательской Windows-сети. Если origin также вернёт 403, согласовать другой маршрут получения (например, через разрешённый промежуточный сервер) до передачи URL третьей стороне.
