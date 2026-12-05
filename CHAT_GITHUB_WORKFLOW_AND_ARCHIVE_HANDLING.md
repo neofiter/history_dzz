@@ -550,7 +550,14 @@ Cloudinary остаётся запрещённым для проекта как 
 
 Контрольная точка 5 декабря 2026 года: GitHub и Cloudflare доступны через подключённые аккаунты. Репозиторий `neofiter/history_dzz` доступен на чтение и запись; Cloudflare Pages-проектов в аккаунте не было. Попытка создать Pages-проект `history-dzz` через Cloudflare API вернула `401` с кодом `8000011`: внутренняя проблема Cloudflare Pages Git installation. Проект не создан, GitHub Pages не затронуты.
 
-При такой ошибке не считать соединение установленным и не повторять создание проекта вслепую. Проверить/переустановить GitHub App интеграцию Cloudflare в Cloudflare Dashboard → Workers & Pages → создание/подключение Git repository. Если ошибка сохраняется, обратиться в поддержку Cloudflare. После восстановления повторно проверить список проектов и только затем подключать `neofiter/history_dzz`.
+При ошибке `8000011` не считать соединение установленным и не повторять создание проекта вслепую. Код означает, что Cloudflare account не связан с GitHub App installation владельца репозитория либо GitHub больше не распознаёт сохранённую установку. Установка приложения и авторизация Cloudflare через GitHub — отдельные действия.
+
+Порядок восстановления:
+1. В Cloudflare Dashboard открыть Workers & Pages → Create application → Continue to Pages → Import an existing Git repository.
+2. В мастере выбрать `+ Add account`, выбрать GitHub-аккаунт `neofiter` и выполнить `Install & Authorize`. При выборе области доступа ограничить её репозиторием `neofiter/history_dzz`.
+3. Если приложение уже установлено, в GitHub открыть Settings → Applications → Installed GitHub Apps → Cloudflare Workers and Pages → Configure и проверить, что в Repository access включён `neofiter/history_dzz`; затем вернуться в Cloudflare и повторить Connect.
+4. После успешной авторизации проверить выбор репозитория и только затем создавать Pages-проект. Не включать automatic production deployments, не менять DNS и не отключать GitHub Pages.
+Если ошибка сохраняется после повторной установки и авторизации, обратиться в поддержку Cloudflare.
 
 ### 12.4. Источники изображений и будущий выбор
 
