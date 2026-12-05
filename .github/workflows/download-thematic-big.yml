@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p downloads
-          selection="\${{ github.event.inputs.catalog || 'both' }}"
+          selection="${{ github.event.inputs.catalog || 'both' }}"
           case "$selection" in
             radio_telescopes)
               catalogs=(assets/thematic_catalogs/radio_telescopes_catalog.csv)
@@ -56,7 +56,7 @@ jobs:
               catalogs=(assets/thematic_catalogs/radio_telescopes_catalog.csv assets/thematic_catalogs/tourist_beauties_russia_catalog.csv)
               ;;
           esac
-          python tools/thematic_big_downloader.py "\${catalogs[@]}" --output downloads --workers 4 --retries 4 --timeout 90
+          python tools/thematic_big_downloader.py "${catalogs[@]}" --output downloads --workers 4 --retries 4 --timeout 90
 
       - name: Upload BIG image collection and reports
         if: always()
