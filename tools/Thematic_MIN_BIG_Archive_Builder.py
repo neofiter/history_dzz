@@ -33,7 +33,7 @@ except Exception as exc:  # pragma: no cover - visible message on end-user machi
 else:
     _PIL_ERROR = ""
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".bmp"}
 MAX_EDGE = 800
 JPEG_QUALITY = 90
