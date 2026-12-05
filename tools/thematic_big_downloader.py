@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import threading
 import time
 import urllib.error
@@ -319,6 +320,13 @@ def download_catalogs(catalog_paths: list[Path], output_root: Path,
 
 
 def main() -> int:
+    # Windows Actions and legacy consoles may default to cp1252; keep Russian logs printable.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     parser = argparse.ArgumentParser(description="Скачать BIG изображения по URL из HTML-каталогов")
     parser.add_argument("catalogs", nargs="+", help="CSV каталоги MIN/BIG")
     parser.add_argument("--output", default="downloads", help="Папка результата")
