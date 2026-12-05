@@ -26,3 +26,15 @@ CLI загрузчика (если установлен Python):
 python tools/thematic_big_downloader.py assets/thematic_catalogs/radio_telescopes_catalog.csv assets/thematic_catalogs/tourist_beauties_russia_catalog.csv --output downloads --workers 4 --retries 4 --timeout 90
 
 GitHub Actions build run также формирует отдельный artifact thematic_BIG_downloads с BIG и отчётами (хранение 30 дней).
+
+
+ВАЖНО — проверка сетевого доступа 05.12.2026
+Массовый запуск из GitHub Actions обработал 365 строк, но roscosmos.ru ответил HTTP 403 на все 365 BIG URL. Поэтому cloud-артефакт содержит только CSV-отчёты, а не оригинальные BIG. Это не ошибка парсинга CSV и не признак того, что файлы удалены: сервер запрещает запросы из runner-сети.
+
+Запустите кнопку 4 в EXE из обычной пользовательской Windows-сети. Проверьте отчёт:
+- DOWNLOADED — файл скачан и JPEG прошёл проверку;
+- SKIPPED_EXISTING_VALID_JPEG — файл уже есть и проверен;
+- ERROR / HTTP 403 — сервер отказал, файл не скачан;
+- CONFLICT_NOT_OVERWRITTEN — целевой файл уже есть, но не проходит JPEG-проверку, он не перезаписывается.
+
+Не считайте зелёный статус Actions build доказательством скачивания: ориентируйтесь на BIG_download_manifest.csv. Не передавайте CSV или ссылки стороннему прокси без отдельного согласования.
