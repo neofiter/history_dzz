@@ -90,3 +90,12 @@ OCR: место съёмки, космический аппарат, съёмо�
 - Каталоги и исходник сохранены в ветке work/thematic-collections. main, HTML сайта и GitHub Pages не менялись.
 - Google Calendar не использовался.
 - Канонический Paper-журнал сохранён в Dropbox. Бинарные пакеты приложены к чату; Dropbox upload для ZIP в предыдущем запуске потребовал отдельный fileParam и не был завершён.
+
+
+## Контрольная точка пакета версии 1.1 — 2026-12-05
+
+- Полный пакет для пользователя: thematic_MIN_BIG_v1_1_complete_bundle.zip, 18 830 959 bytes; ZIP integrity test passed; SHA-256 cb023c6d5f8c22c4fc52456df2a9cbcc9bb8b4ff3e187e5e3385099d33531993.
+- В пакет включены EXE v1.1, два CSV, XLSX, инструкция, ссылки на исходники, SHA256SUMS и отчёты фактического скачивания 365 BIG URL.
+- EXE: 18 839 278 bytes; SHA-256 2d8d466915ab9b56e74aaba2af5c9ee9542ef6c961e38ff9b1169cd32b53c7f5.
+- Отчётный архив BIG_download_attempt_reports_365_HTTP403.zip содержит только CSV-отчёты и манифест: 365 HTTP 403, DOWNLOADED 0. Он не содержит BIG изображений.
+- Бинарный пакет ZIP приложен к чату. Dropbox Paper-журнал обновлён; загрузка бинарного пакета в Dropbox не отмечена как завершённая из-за отсутствующего fileParam в доступном upload interface.
