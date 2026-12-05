@@ -626,7 +626,7 @@ Telegram BIG опубликованы и связаны с календарём.
 
 Не переключать основной домен, DNS, production-публикацию или адрес сайта на Cloudflare без отдельного согласия пользователя. До проверки Cloudflare Pages и подтверждения пользователем не включать автоматическую production-публикацию; GitHub Pages остаётся действующей публикацией.
 
-Контрольная точка 5 декабря 2026 года: аккаунты GitHub и Cloudflare авторизованы; репозиторий доступен с правами администратора. Создание Pages-проекта `history-dzz` через API завершилось ошибкой Cloudflare `8000011` (внутренняя проблема GitHub installation для Pages), проект не создан. Не считать связь Pages завершённой; повторять после восстановления/переустановки GitHub integration в Cloudflare. Действующий сайт и GitHub Pages не затронуты.
+Контрольная точка 5 декабря 2026 года: Cloudflare Pages-проект `history-dzz` успешно создан и связан с GitHub `neofiter/history_dzz`, ветка `main`. После повторной авторизации GitHub App первая production-сборка прошла успешно; стадии clone, build и deploy завершены success. Адрес проекта: `https://history-dzz.pages.dev`; конкретный успешный deployment: `https://a54b7e3a.history-dzz.pages.dev`. Автоматические production deployments с push в `main` включены, preview deployments отключены. GitHub Pages остаётся действующей основной публикацией; DNS/домен не переключались, BIG/MIN и источники Роскосмоса не переносились.
 
 ## 17.3. Правило выбора платформ
 
