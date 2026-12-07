@@ -146,11 +146,12 @@
   }
 
   document.addEventListener('click', event => {
-    const link = event.target.closest('a.image-original');
-    if (!link || !link.closest('.event-card')) return;
+    const link = event.target.closest('a.image-original, a.item-image, .item-meta a[href*="/big/"]');
+    if (!link) return;
+    const card = link.closest('.event-card, .item');
+    if (!card) return;
     event.preventDefault();
-    const card = link.closest('.event-card');
-    const title = card?.querySelector('.event-body h3')?.textContent?.trim() || link.querySelector('img')?.alt || '';
+    const title = card?.querySelector('.event-body h3, .item-caption h2')?.textContent?.trim() || link.querySelector('img')?.alt || '';
     openViewer(link.href, title, link);
   });
 
