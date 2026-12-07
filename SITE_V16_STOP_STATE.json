@@ -23,5 +23,11 @@
   "outstanding": [
     "Obtain and verify current official high-resolution logos for Roscosmos, RKS and NTS OMZ.",
     "Commit site HTML package to the GitHub work branch and/or deploy only after separate approval."
-  ]
+  ],
+  "recovery_doc_update_commit": "115b62a060648adde63588fc2b7fb74dedd39708",
+  "operation_log_commit": "610f63c09d6938af267a9adf1f9b4d0a1d178501",
+  "recovery_doc_initial_commit": "c178be7d1bc3e242844258bcf07f7f01ccc28fca",
+  "stop_state_initial_commit": "6b5af0f6031984ec9dc1467add120e30d396eecc",
+  "work_branch_head_before_stopstate_refresh": "115b62a060648adde63588fc2b7fb74dedd39708",
+  "last_known_work_branch_head_before_docs": "31428ee8cc89f4cf357689c5e1bf950b2a765fdb"
 }
