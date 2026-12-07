@@ -1,9 +1,9 @@
-name: Build isolated v15 next-iteration test archive
+name: Build isolated v15 base and inspect unpacked source for v16
 
 on:
   push:
     branches:
-      - release/site-v15-next-iteration
+      - work/site-v16-clean-iteration
     paths:
       - site-v15/**
       - tools/build_site_v15_next.py
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: site-v15-next-iteration
+  group: site-v16-clean-iteration
   cancel-in-progress: false
 
 jobs:
@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout v15 test branch
+      - name: Checkout isolated v16 work branch
         uses: actions/checkout@v4
         with:
-          ref: release/site-v15-next-iteration
+          ref: work/site-v16-clean-iteration
           persist-credentials: true
-      - name: Build isolated v15 archive
+      - name: Rebuild and verify v15 base archive
         run: |
           set -euo pipefail
           python tools/build_site_v15_next.py
@@ -43,8 +43,45 @@ jobs:
           assert "cosmic/month-12.html" in names
           assert "orbital/month-12.html" in names
           assert "roscosmos/month-12.html" in names
-          print("v15 archive structure and viewer QA passed")
+          print("v15 source archive structure and viewer QA passed")
           PY
+      - name: Export unpacked source for local inspection
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/site-v15-source"
+          python - <<'PY'
+          import tarfile
+          from pathlib import Path, PurePosixPath
+          root = Path("$RUNNER_TEMP") / "site-v15-source"
+          with tarfile.open("site-source-v15-next-full.tar.xz", "r:xz") as archive:
+              for member in archive.getmembers():
+                  name = member.name.removeprefix("./")
+                  relative = PurePosixPath(name)
+                  if relative.is_absolute() or ".." in relative.parts:
+                      raise SystemExit(f"unsafe archive path: {name}")
+                  target = root.joinpath(*relative.parts)
+                  if member.isdir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  elif member.isfile():
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      source = archive.extractfile(member)
+                      if source is None:
+                          raise SystemExit(f"unreadable archive member: {name}")
+                      target.write_bytes(source.read())
+                  else:
+                      raise SystemExit(f"unsupported archive entry: {name}")
+          files = [p for p in root.rglob("*") if p.is_file()]
+          print(f"Extracted {len(files)} source files; {sum(p.stat().st_size for p in files)} bytes")
+          PY
+          cd "$RUNNER_TEMP"
+          zip -qr site-v15-source-inspection.zip site-v15-source
+      - name: Upload source-inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-v15-source-inspection
+          path: ${{ runner.temp }}/site-v15-source-inspection.zip
+          if-no-files-found: error
+          retention-days: 7
       - name: Commit only the new versioned build
         run: |
           set -euo pipefail
@@ -52,8 +89,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site-source-v15-next-full.tar.xz SITE_V15_NEXT_BUILD_REPORT.json
           if git diff --cached --quiet; then
-            echo "No new v15 build output"
+            echo "No archive rebuild changes"
             exit 0
           fi
-          git commit -m "Build isolated v15 next-iteration site archive"
-          git push origin release/site-v15-next-iteration
+          git commit -m "Rebuild isolated v15 base for v16 iteration"
+          git push origin work/site-v16-clean-iteration
