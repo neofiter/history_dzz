@@ -1,0 +1,126 @@
+name: Temporary copy thematic v14 package to clean release branch
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/release_v14_copy_trigger.json
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout clean release branch as target
+        uses: actions/checkout@v4
+        with:
+          ref: release/thematic-site-v14
+          persist-credentials: true
+      - name: Checkout verified thematic working branch as source
+        uses: actions/checkout@v4
+        with:
+          ref: work/thematic-collections
+          path: source
+      - name: Copy required files without reverting current main documents
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p assets tools tests
+          cp -a source/assets/thematic_min assets/thematic_min
+          cp -a source/assets/thematic_catalogs assets/thematic_catalogs
+          cp source/site-source-v14-full.tar.xz .
+          cp source/SITE_COLLECTIONS_INTEGRATION_BUILD_REPORT.json .
+          cp source/JOURNAL_THEMATIC_COLLECTIONS_MIN_BIG.md .
+
+          cp source/tools/build_thematic_site_package.py tools/
+          cp source/tools/thematic_big_downloader.py tools/
+          cp source/tools/Thematic_MIN_BIG_Archive_Builder.py tools/
+          cp source/tools/README_Архиватор_MIN_BIG.txt tools/
+          cp source/tests/test_min_generation.py tests/
+          cp source/tests/test_thematic_big_downloader.py tests/
+
+          # Append only the new checkpoint from the source branch to the latest main handoff.
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("source/CHAT_HANDOFF_MASTER_DZZ.md").read_text(encoding="utf-8")
+          marker = "# 18. Контрольная точка: тематические MIN и интеграция сайта v14"
+          pos = source.find(marker)
+          if pos < 0:
+              raise SystemExit("Section 18 checkpoint is missing from source handoff")
+          target = Path("CHAT_HANDOFF_MASTER_DZZ.md")
+          current = target.read_text(encoding="utf-8")
+          if marker not in current:
+              target.write_text(current.rstrip() + "\\n\\n" + source[pos:].rstrip() + "\\n", encoding="utf-8")
+          start = Path("START_HERE.md")
+          current = start.read_text(encoding="utf-8")
+          if "Последняя контрольная точка — 7 декабря 2026 года: тематические подборки v14" not in current:
+              current += """
+          
+          ## Последняя контрольная точка — 7 декабря 2026 года: тематические подборки v14
+          
+          - Подборки MIN опубликованы в GitHub: 239 туристических и 40 радиотелескопических изображений.
+          - 84 MIN Зеленой энергетики не загружены; 2 календарных изображения (IDs 2249383537, 3859637591) исключены из тематических галерей.
+          - Манифест assets/thematic_min/manifest.csv содержит фактические GitHub Raw URL MIN и исходные BIG URL Roscosmos, 279 строк.
+          - Сайт v14 собран из исходника v13 без изменения v13: 9 туристических галерей, отдельная галерея радиотелескопов, стартовая страница подборок и тематическая навигация в COSMIC ATLAS, ORBITAL и ROSCOSMOS.
+          - Фильтр Зеленая энергетика внедрён только в полной версии сайта; Google Calendar и исходные календарные данные не изменялись.
+          - Pages workflow подготовлен к v14 и копирует assets/thematic_min вместе с манифестом.
+          - Пакет находится в ветке release/thematic-site-v14. main и действующая публикация не менялись; для публикации нужен отдельный просмотр и merge PR.
+          - Отдельно проверить иллюстрацию уже существующего календарного события о Ромашкинском месторождении (1948, ID изображения 2249383537); дубль события не создавать.
+          """
+              start.write_text(current, encoding="utf-8")
+          readme = Path("README.md")
+          current = readme.read_text(encoding="utf-8")
+          if "Тематические подборки v14" not in current:
+              readme.write_text(current.rstrip() + """
+          
+          ## Тематические подборки v14 (подготовлены к интеграции)
+          - Release branch: release/thematic-site-v14.
+          - 239 туристических MIN + 40 MIN радиотелескопов; 84 Green Energy MIN исключены.
+          - Новый исходник: site-source-v14-full.tar.xz; манифест MIN/BIG: assets/thematic_min/manifest.csv.
+          - main и активная публикация не изменялись; PR требует проверки и отдельного merge.
+          """, encoding="utf-8")
+          PY
+
+          git status --short
+
+      - name: Commit clean release package
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/thematic_min assets/thematic_catalogs site-source-v14-full.tar.xz SITE_COLLECTIONS_INTEGRATION_BUILD_REPORT.json JOURNAL_THEMATIC_COLLECTIONS_MIN_BIG.md tools tests START_HERE.md CHAT_HANDOFF_MASTER_DZZ.md README.md
+          git commit -m "Prepare clean thematic site v14 integration package"
+          git push origin HEAD:release/thematic-site-v14
+          echo "Release branch prepared: $(git rev-parse HEAD)"
+
+  cleanup:
+    if: always()
+    needs: copy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Remove one-time branch copy trigger and workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/release_v14_copy_trigger.json .github/workflows/temporary-copy-thematic-v14.yml
+          git add -A .github
+          if ! git diff --cached --quiet; then
+            git commit -m "Remove one-time thematic v14 branch copy trigger"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+          echo "One-time copy trigger removed from current main tree. Its commit remains public."
