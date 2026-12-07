@@ -1,0 +1,391 @@
+name: Temporary one-time thematic MIN transfer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/min_upload_trigger.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: one-time-thematic-min-transfer
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      target_commit: steps.commit.outputs.target_commit
+      selected_tourism: steps.verify.outputs.selected_tourism
+      radio_images: steps.verify.outputs.radio_images
+    steps:
+      - name: Checkout triggering commit (temporary URL file)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: trigger
+
+      - name: Checkout thematic working branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/thematic-collections
+          path: repo
+          persist-credentials: true
+
+      - name: Load and mask one-time Box URLs
+        shell: bash
+        env:
+          TRIGGER_FILE: trigger/.github/min_upload_trigger.json
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open(os.environ["TRIGGER_FILE"], encoding="utf-8"))
+          for key in ("tourism", "radio", "workbook"):
+              item = d[key]
+              url = item.get("download_url", "")
+              if not url.startswith("https://public.boxcloud.com/"):
+                  raise SystemExit(f"Unexpected download host for {key}")
+              print(f"::add-mask::{url}")
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+                  f.write(f"URL_{key.upper()}={url}\n")
+                  f.write(f"SIZE_{key.upper()}={int(item['size'])}\n")
+                  f.write(f"SHA1_{key.upper()}={item['sha1'].lower()}\n")
+          PY
+
+      - name: Download original MIN archives and control workbook
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --max-time 360 "$URL_TOURISM" --output "$RUNNER_TEMP/MIN_generated_tourism_russia.zip"
+          curl --fail --location --silent --show-error --max-time 180 "$URL_RADIO" --output "$RUNNER_TEMP/MIN_generated_radio_telescopes.zip"
+          curl --fail --location --silent --show-error --max-time 120 "$URL_WORKBOOK" --output "$RUNNER_TEMP/BIG_MIN_Туризм_65_повторное_OCR_сравнение.xlsx"
+
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          files = [
+            ("tourism", pathlib.Path(os.environ["RUNNER_TEMP"]) / "MIN_generated_tourism_russia.zip"),
+            ("radio", pathlib.Path(os.environ["RUNNER_TEMP"]) / "MIN_generated_radio_telescopes.zip"),
+            ("workbook", pathlib.Path(os.environ["RUNNER_TEMP"]) / "BIG_MIN_Туризм_65_повторное_OCR_сравнение.xlsx"),
+          ]
+          summary = {}
+          for key, path in files:
+              data = path.read_bytes()
+              size = len(data)
+              sha1 = hashlib.sha1(data).hexdigest()
+              sha256 = hashlib.sha256(data).hexdigest()
+              if size != int(os.environ[f"SIZE_{key.upper()}"]):
+                  raise SystemExit(f"Size mismatch for {key}: got {size}")
+              if sha1 != os.environ[f"SHA1_{key.upper()}"].lower():
+                  raise SystemExit(f"Box SHA-1 mismatch for {key}")
+              summary[key] = {"name": path.name, "bytes": size, "sha1": sha1, "sha256": sha256}
+              print(f"{key}: bytes={size}; Box SHA-1 verified; SHA-256={sha256}")
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "source_checksums.json"
+          out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Verify ZIP integrity and stage only eligible MIN
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet openpyxl
+          python3 - <<'PY'
+          import csv, hashlib, json, os, pathlib, re, zipfile
+          from collections import Counter
+          from openpyxl import load_workbook
+
+          root = pathlib.Path("repo")
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          tourism_zip = tmp / "MIN_generated_tourism_russia.zip"
+          radio_zip = tmp / "MIN_generated_radio_telescopes.zip"
+          workbook_path = tmp / "BIG_MIN_Туризм_65_повторное_OCR_сравнение.xlsx"
+          checksums = json.loads((tmp / "source_checksums.json").read_text(encoding="utf-8"))
+
+          def zip_images(path, expected_count, label):
+              with zipfile.ZipFile(path, "r") as zf:
+                  bad = zf.testzip()
+                  if bad:
+                      raise SystemExit(f"{label} ZIP CRC failed at {bad}")
+                  members = [n for n in zf.namelist() if n.lower().endswith((".jpg", ".jpeg"))]
+                  if len(members) != expected_count:
+                      raise SystemExit(f"{label}: expected {expected_count} JPEGs, got {len(members)}")
+                  by_id = {}
+                  for name in members:
+                      base = pathlib.PurePosixPath(name).name
+                      m = re.search(r"(\d{10})(?=\.jpe?g$)", base, re.I)
+                      if not m:
+                          raise SystemExit(f"{label}: filename has no 10-digit image ID: {name}")
+                      iid = m.group(1)
+                      if iid in by_id:
+                          raise SystemExit(f"{label}: duplicate image ID {iid}")
+                      data = zf.read(name)
+                      if not data.startswith(bytes.fromhex("ffd8ff")) or not data.endswith(bytes.fromhex("ffd9")):
+                          raise SystemExit(f"{label}: invalid JPEG bytes: {name}")
+                      by_id[iid] = (name, data)
+                  return by_id
+
+          tourism_images = zip_images(tourism_zip, 325, "Tourism")
+          radio_images = zip_images(radio_zip, 40, "Radio")
+
+          wb = load_workbook(workbook_path, read_only=True, data_only=True)
+          if "Туризм_325" not in wb.sheetnames:
+              raise SystemExit("Workbook is missing the Туризм_325 sheet")
+          ws = wb["Туризм_325"]
+          header = [str(x).strip() if x is not None else "" for x in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+          required = ["ID изображения", "MIN — имя готового файла", "Раздел BIG (верхний левый угол)", "Тема / группа", "BIG — точный URL из HTML"]
+          missing = [c for c in required if c not in header]
+          if missing:
+              raise SystemExit("Workbook missing columns: " + ", ".join(missing))
+          col = {name: header.index(name) for name in required}
+
+          def slugify(value):
+              s = str(value or "").strip().lower().replace("ё", "е")
+              table = str.maketrans({
+                "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ж":"zh","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"kh","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"
+              })
+              s = s.translate(table)
+              s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+              return s or "uncategorized"
+
+          year_ids = {"3859637591", "2249383537"}
+          selected = []
+          energy = []
+          year_events = []
+          all_ids = set()
+          theme_counts = Counter()
+          with zipfile.ZipFile(tourism_zip, "r") as zf:
+              for row in ws.iter_rows(min_row=2, values_only=True):
+                  iid_value = row[col["ID изображения"]]
+                  if iid_value in (None, ""):
+                      continue
+                  iid = re.sub(r"\D", "", str(iid_value))[-10:]
+                  if len(iid) != 10:
+                      raise SystemExit(f"Invalid image ID in workbook: {iid_value}")
+                  if iid in all_ids:
+                      raise SystemExit(f"Duplicate image ID in workbook: {iid}")
+                  all_ids.add(iid)
+                  heading = str(row[col["Раздел BIG (верхний левый угол)"]] or "").strip()
+                  theme = str(row[col["Тема / группа"]] or "").strip()
+                  big_url = str(row[col["BIG — точный URL из HTML"]] or "").strip()
+                  lower = (heading + " " + theme).lower().replace("ё", "е")
+                  if "энергетик" in lower:
+                      energy.append(iid)
+                      continue
+                  if iid in year_ids or re.search(r"\b(?:19|20)\d{2}\b", heading):
+                      year_events.append(iid)
+                      continue
+                  if iid not in tourism_images:
+                      raise SystemExit(f"Workbook image ID missing from tourism MIN ZIP: {iid}")
+                  label = theme or heading
+                  if not label:
+                      raise SystemExit(f"No thematic heading/group for image {iid}")
+                  filename = pathlib.PurePosixPath(tourism_images[iid][0]).name
+                  if pathlib.PurePosixPath(filename).name != filename:
+                      raise SystemExit(f"Unsafe MIN filename: {filename}")
+                  folder = slugify(label)
+                  selected.append({
+                    "collection":"tourism",
+                    "theme":label,
+                    "theme_slug":folder,
+                    "image_id":iid,
+                    "filename":filename,
+                    "data":tourism_images[iid][1],
+                    "big_url":big_url,
+                    "source_archive_sha256":checksums["tourism"]["sha256"]
+                  })
+                  theme_counts[label] += 1
+
+          if len(all_ids) != 325:
+              raise SystemExit(f"Expected 325 workbook tourism rows, found {len(all_ids)}")
+          if len(energy) != 84:
+              raise SystemExit(f"Expected 84 energy images to exclude, found {len(energy)}")
+          if len(year_events) != 2:
+              raise SystemExit(f"Expected 2 calendar/year images to exclude, found {len(year_events)}")
+          if len(selected) != 239:
+              raise SystemExit(f"Expected 239 eligible tourism MIN, found {len(selected)}")
+
+          radio_rows = []
+          radio_csv = root / "assets/thematic_catalogs/radio_telescopes_catalog.csv"
+          radio_meta = {}
+          if radio_csv.exists():
+              with radio_csv.open("r", encoding="utf-8-sig", newline="") as f:
+                  sample = f.read(4096); f.seek(0)
+                  dialect = csv.Sniffer().sniff(sample, delimiters=";,")
+                  for item in csv.DictReader(f, dialect=dialect):
+                      iid = re.sub(r"\D", "", str(item.get("image_id") or ""))[-10:]
+                      if iid:
+                          radio_meta[iid] = item
+          for iid, (source_name, data) in sorted(radio_images.items()):
+              meta = radio_meta.get(iid, {})
+              big_url = meta.get("big_source_url") or meta.get("BIG — точный URL из HTML") or ""
+              radio_rows.append({
+                "collection":"radio_telescopes",
+                "theme":"Крупнейшие радиотелескопы мира",
+                "theme_slug":"radio-telescopes",
+                "image_id":iid,
+                "filename":pathlib.PurePosixPath(source_name).name,
+                "data":data,
+                "big_url":big_url,
+                "source_archive_sha256":checksums["radio"]["sha256"]
+              })
+          if len(radio_rows) != 40:
+              raise SystemExit(f"Expected 40 radio MIN, found {len(radio_rows)}")
+
+          base = root / "assets/thematic_min"
+          manifest_rows = []
+          staged = []
+          raw_prefix = "https://raw.githubusercontent.com/neofiter/history_dzz/work/thematic-collections/"
+          for rec in selected:
+              target = f"assets/thematic_min/tourism/{rec['theme_slug']}/{rec['filename']}"
+              path = root / target
+              path.parent.mkdir(parents=True, exist_ok=True)
+              digest = hashlib.sha256(rec["data"]).hexdigest()
+              if path.exists():
+                  if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                      raise SystemExit(f"Refusing to overwrite different file: {target}")
+              else:
+                  path.write_bytes(rec["data"])
+                  staged.append(target)
+              manifest_rows.append({
+                "collection":"tourism",
+                "theme":rec["theme"],
+                "theme_slug":rec["theme_slug"],
+                "image_id":rec["image_id"],
+                "min_filename":rec["filename"],
+                "repo_path":target,
+                "min_raw_url":raw_prefix + target,
+                "big_source_url":rec["big_url"],
+                "bytes":len(rec["data"]),
+                "min_sha256":digest,
+                "source_archive_sha256":rec["source_archive_sha256"]
+              })
+
+          for rec in radio_rows:
+              target = f"assets/thematic_min/radio_telescopes/{rec['filename']}"
+              path = root / target
+              path.parent.mkdir(parents=True, exist_ok=True)
+              digest = hashlib.sha256(rec["data"]).hexdigest()
+              if path.exists():
+                  if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                      raise SystemExit(f"Refusing to overwrite different file: {target}")
+              else:
+                  path.write_bytes(rec["data"])
+                  staged.append(target)
+              manifest_rows.append({
+                "collection":"radio_telescopes",
+                "theme":rec["theme"],
+                "theme_slug":"radio-telescopes",
+                "image_id":rec["image_id"],
+                "min_filename":rec["filename"],
+                "repo_path":target,
+                "min_raw_url":raw_prefix + target,
+                "big_source_url":rec["big_url"],
+                "bytes":len(rec["data"]),
+                "min_sha256":digest,
+                "source_archive_sha256":rec["source_archive_sha256"]
+              })
+
+          if len(manifest_rows) != 279:
+              raise SystemExit(f"Expected 279 manifest rows, got {len(manifest_rows)}")
+          if len({r["image_id"] for r in manifest_rows}) != 279:
+              raise SystemExit("Duplicate image IDs across thematic MIN collections")
+
+          base.mkdir(parents=True, exist_ok=True)
+          fields = ["collection","theme","theme_slug","image_id","min_filename","repo_path","min_raw_url","big_source_url","bytes","min_sha256","source_archive_sha256"]
+          with (base / "manifest.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              writer = csv.DictWriter(f, fieldnames=fields, delimiter=";")
+              writer.writeheader(); writer.writerows(manifest_rows)
+          staged.append("assets/thematic_min/manifest.csv")
+
+          readme = [
+            "# Тематические MIN — пакет для сайта",
+            "",
+            "- Туристические подборки: 239 MIN в тематических папках.",
+            "- Радиотелескопы: 40 MIN в отдельной папке radio_telescopes.",
+            "- Изображения раздела «Зелёная энергетика России» не включены.",
+            "- Два изображения с годовыми заголовками исключены из тематических папок для календарных карточек.",
+            "- Источники BIG сохранены в manifest.csv; ссылки BIG ведут на исходные URL каталога.",
+            "",
+            "## Туристические темы",
+          ]
+          for theme, count in sorted(theme_counts.items()):
+              readme.append(f"- {theme}: {count}")
+          readme += ["", "## Радиотелескопы", "- Крупнейшие радиотелескопы мира: 40"]
+          (base / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
+          staged.append("assets/thematic_min/README.md")
+
+          source_checks = {
+            "sources": checksums,
+            "tourism_total": len(all_ids),
+            "tourism_energy_excluded": len(energy),
+            "tourism_year_images_excluded": sorted(year_events),
+            "tourism_selected": len(selected),
+            "radio_selected": len(radio_rows),
+            "total_selected": len(manifest_rows),
+            "themes": dict(theme_counts)
+          }
+          (base / "source_checksums.json").write_text(json.dumps(source_checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          staged.append("assets/thematic_min/source_checksums.json")
+
+          staged_file = pathlib.Path(os.environ["RUNNER_TEMP"]) / "thematic_min_git_add.txt"
+          staged_file.write_text("\n".join(sorted(set(staged))) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"selected_tourism={len(selected)}\n")
+              f.write(f"radio_images={len(radio_rows)}\n")
+          print(f"Validated 325 tourism source rows; excluded {len(energy)} energy and {len(year_events)} year/event images.")
+          print(f"Prepared {len(selected)} tourism MIN and {len(radio_rows)} radio MIN in {len(theme_counts)} tourism theme folders.")
+          print("Box SHA-1 and byte lengths verified; SHA-256 recorded for both source archives, workbook, and all 279 MIN.")
+          PY
+
+      - name: Commit and push thematic MIN to work branch
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r path; do
+            [[ -n "$path" ]] && git add -- "$path"
+          done < "$RUNNER_TEMP/thematic_min_git_add.txt"
+          git commit -m "Add 239 tourism and 40 radio telescope MIN collections"
+          git fetch origin work/thematic-collections
+          git rebase origin/work/thematic-collections
+          git push origin HEAD:work/thematic-collections
+          echo "target_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Thematic MIN commit: $(git rev-parse HEAD)"
+
+  cleanup:
+    if: always()
+    needs: transfer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main for cleanup
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Remove temporary trigger file and workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/min_upload_trigger.json .github/workflows/temporary-min-transfer.yml
+          git add -A .github
+          if git diff --cached --quiet; then
+            echo "Temporary trigger already cleaned."
+          else
+            git commit -m "Remove one-time thematic MIN transfer trigger"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+          echo "Temporary URL file and push-trigger workflow removed from current main tree. Their commit history remains public."
