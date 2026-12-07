@@ -58,9 +58,9 @@ jobs:
                   if "FULL_SITE_GREEN_ENERGY_FILTER_V1" not in events_text:
                       raise SystemExit(f"Green Energy filter missing from {variant}")
               collection_pages = [n for n in names if n.startswith("collections/") and n.endswith(".html")]
-              if len(collection_pages) != 10:
-                  raise SystemExit(f"Expected 10 collection pages; got {len(collection_pages)}")
-          print("Validated v14 archive, 10 collection pages, 3 nav bars and 3 full-site energy filters.")
+              if len(collection_pages) != 11:
+                  raise SystemExit(f"Expected index + 10 thematic pages; got {len(collection_pages)}")
+          print("Validated v14 archive, index + 10 thematic pages, 3 nav bars and 3 full-site energy filters.")
           PY
       - name: Commit integrated site package
         shell: bash
