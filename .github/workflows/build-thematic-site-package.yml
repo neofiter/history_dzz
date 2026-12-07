@@ -41,8 +41,8 @@ jobs:
               "cosmic/index.html",
               "cosmic/collections/kreposti-i-kremli.html",
               "cosmic/collections/radio-telescopes.html",
-              "orbital/collections/index.html",
-              "roscosmos/collections/index.html",
+              "orbital/index.html",
+              "roscosmos/index.html",
           ]
           missing = [path for path in required if path not in names]
           if missing:
