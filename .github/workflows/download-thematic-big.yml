@@ -1,0 +1,71 @@
+name: Download thematic BIG images
+
+on:
+  push:
+    branches:
+      - release/thematic-site-v14
+    paths:
+      - tools/thematic_big_downloader.py
+      - assets/thematic_catalogs/*_catalog.csv
+      - .github/workflows/download-thematic-big.yml
+  workflow_dispatch:
+    inputs:
+      catalog:
+        description: Which collection to download
+        required: true
+        type: choice
+        options:
+          - both
+          - radio_telescopes
+          - tourism_russia
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install image validation dependency
+        run: python -m pip install --upgrade pillow
+
+      - name: Download BIG images from HTML-derived CSV catalogs
+        id: download
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p downloads
+          selection="${{ github.event.inputs.catalog || 'both' }}"
+          case "$selection" in
+            radio_telescopes)
+              catalogs=(assets/thematic_catalogs/radio_telescopes_catalog.csv)
+              ;;
+            tourism_russia)
+              catalogs=(assets/thematic_catalogs/tourist_beauties_russia_catalog.csv)
+              ;;
+            *)
+              catalogs=(assets/thematic_catalogs/radio_telescopes_catalog.csv assets/thematic_catalogs/tourist_beauties_russia_catalog.csv)
+              ;;
+          esac
+          python tools/thematic_big_downloader.py "${catalogs[@]}" --output downloads --workers 4 --retries 4 --timeout 90
+
+      - name: Upload BIG image collection and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thematic_BIG_downloads
+          path: |
+            downloads/BIG/**
+            downloads/BIG_download_manifest.csv
+            downloads/*_BIG_download_report.csv
+          if-no-files-found: warn
+          retention-days: 30

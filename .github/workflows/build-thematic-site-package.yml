@@ -1,0 +1,75 @@
+name: Build thematic collections site package
+
+on:
+  push:
+    branches:
+      - release/thematic-site-v14
+    paths:
+      - tools/build_thematic_site_package.py
+      - assets/thematic_min/manifest.csv
+      - site-source-v13-full.tar.xz
+      - .github/workflows/build-thematic-site-package.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thematic-site-package
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/thematic-site-v14
+          persist-credentials: true
+      - name: Build integrated full-site archive v14
+        run: |
+          set -euo pipefail
+          python tools/build_thematic_site_package.py
+          xz -t site-source-v14-full.tar.xz
+          python - <<'PY'
+          import tarfile
+          with tarfile.open("site-source-v14-full.tar.xz", "r:xz") as archive:
+              members = {m.name.removeprefix("./").rstrip("/"): m for m in archive.getmembers()}
+              names = set(members)
+              required = [
+                  "collections/index.html",
+                  "collections/kreposti-i-kremli.html",
+                  "collections/radio-telescopes.html",
+                  "cosmic/index.html",
+                  "orbital/index.html",
+                  "roscosmos/index.html",
+              ]
+              missing = [path for path in required if path not in names]
+              if missing:
+                  raise SystemExit("Missing paths in v14 archive: " + ", ".join(missing))
+              for variant in ("cosmic", "orbital", "roscosmos"):
+                  with archive.extractfile(members[f"{variant}/index.html"]) as f:
+                      index_text = f.read().decode("utf-8")
+                  if "data-thematic-collections-v1" not in index_text:
+                      raise SystemExit(f"Thematic navigation missing from {variant}")
+                  with archive.extractfile(members[f"{variant}/events-data.js"]) as f:
+                      events_text = f.read().decode("utf-8")
+                  if "FULL_SITE_GREEN_ENERGY_FILTER_V1" not in events_text:
+                      raise SystemExit(f"Green Energy filter missing from {variant}")
+              collection_pages = [n for n in names if n.startswith("collections/") and n.endswith(".html")]
+              if len(collection_pages) != 11:
+                  raise SystemExit(f"Expected index + 10 thematic pages; got {len(collection_pages)}")
+          print("Validated v14 archive, index + 10 thematic pages, 3 nav bars and 3 full-site energy filters.")
+          PY
+      - name: Commit integrated site package
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-source-v14-full.tar.xz SITE_COLLECTIONS_INTEGRATION_BUILD_REPORT.json
+          git commit -m "Integrate thematic MIN collections into full site v14"
+          git fetch origin release/thematic-site-v14
+          git rebase origin/release/thematic-site-v14
+          git push origin HEAD:release/thematic-site-v14
