@@ -4,9 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - site-source.zip
+      - site-source-v14-full.tar.xz
       - site-source-v13-full.tar.xz
+      - site-source.zip
       - assets/min/**
+      - assets/thematic_min/**
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 
@@ -23,18 +25,26 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Prepare site from release archive
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p _site
-          if [ -f site-source-v13-full.tar.xz ]; then
+          if [ -f site-source-v14-full.tar.xz ]; then
+            xz -t site-source-v14-full.tar.xz
+            tar -xJf site-source-v14-full.tar.xz -C _site
+            test -f _site/collections/index.html
+            test -f _site/collections/radio-telescopes.html
+          elif [ -f site-source-v13-full.tar.xz ]; then
             xz -t site-source-v13-full.tar.xz
             tar -xJf site-source-v13-full.tar.xz -C _site
           elif [ -f site-source.zip ]; then
+            unzip -t site-source.zip
             unzip -q site-source.zip -d _site
           else
             echo "No supported site archive found" >&2
@@ -42,9 +52,12 @@ jobs:
           fi
           test -f _site/index.html
           test -f _site/cosmic/index.html
-          mkdir -p _site/assets/min
-          cp -a assets/min/. _site/assets/min/
+          mkdir -p _site/assets/min _site/assets/thematic_min
+          if [ -d assets/min ]; then cp -a assets/min/. _site/assets/min/; fi
+          if [ -d assets/thematic_min ]; then cp -a assets/thematic_min/. _site/assets/thematic_min/; fi
+          test -f _site/assets/thematic_min/manifest.csv
           touch _site/.nojekyll
+          echo "Prepared full site; collection pages and MIN asset directories are present."
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
