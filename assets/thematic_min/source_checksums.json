@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "tourism": {
+      "name": "MIN_generated_tourism_russia.zip",
+      "bytes": 59505477,
+      "sha1": "91092aac9fc533f351494338ba266adeb094cb2e",
+      "sha256": "aa24640386ad7e62fa68f7e591b5c085045a5abbb012803f3b58af7e53fac03a"
+    },
+    "radio": {
+      "name": "MIN_generated_radio_telescopes.zip",
+      "bytes": 6740146,
+      "sha1": "afe91eb1feba9e09d213149eddd74a44bb32a75f",
+      "sha256": "84418f094aede5f4deaaf37143a66d5f91b2dd05a54eefd74924f28677ad92ad"
+    },
+    "workbook": {
+      "name": "BIG_MIN_Туризм_65_повторное_OCR_сравнение.xlsx",
+      "bytes": 225201,
+      "sha1": "5b75d81f0b9261245bfef05444ffef2fb4d2a00a",
+      "sha256": "e5361da0304c39645388c3dbbd0a9a054b5d9592576d1dcb346b35d7c89c0031"
+    }
+  },
+  "tourism_total": 325,
+  "tourism_energy_excluded": 84,
+  "tourism_year_images_excluded": [
+    "2249383537",
+    "3859637591"
+  ],
+  "tourism_selected": 239,
+  "radio_selected": 40,
+  "total_selected": 279,
+  "themes": {
+    "Монастыри": 17,
+    "Туристические красоты": 63,
+    "Крепости и кремли": 52,
+    "Туристические красоты России": 45,
+    "Загородные усадьбы": 24,
+    "Города Большого Уральского кольца": 10,
+    "Города Серебряного ожерелья": 19,
+    "Города Золотого кольца": 7,
+    "Города Золотого кольца России": 2
+  }
+}
