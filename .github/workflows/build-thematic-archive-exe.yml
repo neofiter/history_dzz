@@ -1,0 +1,103 @@
+name: Build thematic MIN BIG archive EXE
+
+on:
+  push:
+    branches:
+      - release/thematic-site-v14
+    paths:
+      - tools/Thematic_MIN_BIG_Archive_Builder.py
+      - tests/test_min_generation.py
+      - tests/test_thematic_big_downloader.py
+      - .github/workflows/build-thematic-archive-exe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip pillow pyinstaller
+
+      - name: Test BIG catalog downloader
+        run: python -m unittest discover -s tests -v
+
+      - name: Build standalone Windows x64 executable
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name Thematic_MIN_BIG_Archive_Builder tools/Thematic_MIN_BIG_Archive_Builder.py
+          if (!(Test-Path dist/Thematic_MIN_BIG_Archive_Builder.exe)) {
+            throw 'EXE build output was not created'
+          }
+          $hash = (Get-FileHash dist/Thematic_MIN_BIG_Archive_Builder.exe -Algorithm SHA256).Hash.ToLower()
+          $bytes = (Get-Item dist/Thematic_MIN_BIG_Archive_Builder.exe).Length
+          @(
+            'File: Thematic_MIN_BIG_Archive_Builder.exe',
+            "Bytes: $bytes",
+            "SHA-256: $hash",
+            'Architecture: Windows x64 (runner x64)',
+            'Build: PyInstaller one-file, windowed'
+          ) | Set-Content dist/SHA256SUMS.txt -Encoding UTF8
+
+      - name: Add Russian quick guide
+        shell: pwsh
+        run: |
+          @'
+          АРХИВАТОР ТЕМАТИЧЕСКИХ ПОДБОРОК MIN / BIG
+
+          1. Выберите папку BIG, исходную папку MIN (если уже есть) и папку результата.
+          2. Для создания новых MIN из BIG оставьте включённой опцию генерации.
+          3. Нажмите «Создать оба архива» или выполните нужные этапы по отдельности.
+
+          Параметры новых MIN: JPEG, длинная сторона не более 800 px, качество 90,
+          исходные пропорции сохраняются. Оригинальные BIG не изменяются.
+
+          Программа хранит thematic_archive_builder.log и .thematic_archive_state.json
+          в папке результата. После прерывания запустите EXE повторно с теми же папками:
+          ранее созданные MIN будут пропущены при совпадении SHA-256.
+
+          Существующие файлы и ZIP не перезаписываются. Архивы проверяются методом
+          ZIP test, для каждого файла формируется манифест с размером и SHA-256.
+          '@ | Set-Content dist/ИНСТРУКЦИЯ.txt -Encoding UTF8
+
+      - name: Upload EXE release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thematic_MIN_BIG_Archive_Builder_Windows_x64
+          path: |
+            dist/Thematic_MIN_BIG_Archive_Builder.exe
+            dist/SHA256SUMS.txt
+            dist/ИНСТРУКЦИЯ.txt
+          retention-days: 30
+
+      - name: Download BIG images from both thematic catalogs
+        id: download-big
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:PYTHONUTF8 = '1'
+          $env:PYTHONIOENCODING = 'utf-8'
+          New-Item -ItemType Directory -Force -Path dist/thematic_BIG_downloads | Out-Null
+          python tools/thematic_big_downloader.py assets/thematic_catalogs/radio_telescopes_catalog.csv assets/thematic_catalogs/tourist_beauties_russia_catalog.csv --output dist/thematic_BIG_downloads --workers 4 --retries 4 --timeout 90
+
+      - name: Upload downloaded BIG images and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thematic_BIG_downloads
+          path: |
+            dist/thematic_BIG_downloads/BIG/**
+            dist/thematic_BIG_downloads/BIG_download_manifest.csv
+            dist/thematic_BIG_downloads/*_BIG_download_report.csv
+          if-no-files-found: warn
+          retention-days: 30
