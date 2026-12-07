@@ -15,7 +15,7 @@
 2. Базовые файлы взять из `release/site-v15-next-iteration` или recovery ZIP; реестр — `BIG_extraction_register (1).xlsx`; нормализованные данные — `event-card-metadata-v16.csv`.
 3. Сборка:
 ```bash
-python tools/build_site_v16.py --source source/site-v15-source --out site-v16 --metadata-csv source/event-card-metadata-v16.csv --asset-ref 6d9d8c28d9f2bb0d5f00802ced4bc2d3202f2250
+python tools/build_site_v16.py --source source/site-v15-source --out site-v16 --metadata-csv source/event-card-metadata-v16.csv --asset-ref 6d9d8c28d9f2bb6b20cc523089d4993ed883bd30
 ```
 4. Проверить локальный QA и контрольные суммы; в расширенном QA использовать актуальный клон репозитория и `tools/qa_site_v16.py`.
 5. Публикацию выполнять только после отдельного решения.
