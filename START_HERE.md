@@ -67,3 +67,5 @@
 - Pages workflow подготовлен к v14 и копирует assets/thematic_min вместе с манифестом.
 - Пакет находится в ветке release/thematic-site-v14. main и действующая публикация не менялись; для публикации нужен отдельный просмотр и merge PR.
 - Отдельно проверить иллюстрацию уже существующего календарного события о Ромашкинском месторождении (1948, ID изображения 2249383537); дубль события не создавать.
+
+- В PR #2 есть отдельная внешняя проверка Cloudflare **Workers Builds: history-dzz** со статусом failure. Это не GitHub Actions build сайта и не Pages deployment: Cloudflare запускает существующую команду Worker `npx wrangler preview`, которая останавливается из-за отсутствующего `previews` блока в Wrangler configuration. Wrangler/Cloudflare конфигурация в рамках v14 не менялась. Диагностика: [Cloudflare build logs](https://dash.cloudflare.com/72464cbda672ec941fcedaec5e2f1149/workers/services/view/history-dzz/production/builds/3cd166bb-98ed-446d-86c3-d5c0e6cda9fb).
