@@ -1,0 +1,45 @@
+{
+  "site_version": "v14",
+  "source_archive": "site-source-v13-full.tar.xz",
+  "built_at_utc": "2026-12-07T14:06:10.398600+00:00",
+  "thematic_min_total": 279,
+  "tourism_min": 239,
+  "radio_telescope_min": 40,
+  "themes": {
+    "Города Большого Уральского кольца": 10,
+    "Города Золотого кольца": 7,
+    "Города Золотого кольца России": 2,
+    "Города Серебряного ожерелья": 19,
+    "Загородные усадьбы": 24,
+    "Крепости и кремли": 52,
+    "Монастыри": 17,
+    "Туристические красоты": 63,
+    "Туристические красоты России": 45,
+    "Крупнейшие радиотелескопы мира": 40
+  },
+  "energy_exclusion": {
+    "scope": "full site event-card data only",
+    "normalization": "case-insensitive; ё normalized to е",
+    "google_calendar_mutated": false,
+    "source_calendar_data_mutated": false,
+    "runtime_filter_marker": "/* FULL_SITE_GREEN_ENERGY_FILTER_V1 */"
+  },
+  "min_source": "GitHub Raw URLs in assets/thematic_min/manifest.csv",
+  "big_source": "Exact Roscosmos BIG URLs extracted from source HTML catalogues",
+  "year_event_ids_excluded_from_thematic_pages": [
+    "2249383537",
+    "3859637591"
+  ],
+  "original_v13_archive_preserved": true,
+  "collection_pages": 10,
+  "variant_entry_pages": [
+    "cosmic",
+    "orbital",
+    "roscosmos"
+  ],
+  "runtime_energy_filter_injected": [
+    "cosmic",
+    "orbital",
+    "roscosmos"
+  ]
+}

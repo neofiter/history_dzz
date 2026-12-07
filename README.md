@@ -19,3 +19,9 @@
 - Cloudflare Pages подключён как параллельная площадка; автоматическая production-сборка для поддомена `pages.dev` включена.
 - GitHub Pages остаётся действующей основной публикацией. Не менять домен/DNS и не переносить BIG/MIN или источники изображений Роскосмоса без отдельного согласия пользователя.
 - Cloudflare build command распаковывает `site-source-v13-full.tar.xz` в `_site` и добавляет `assets/min`.
+
+## Тематические подборки v14 (подготовлены к интеграции)
+- Release branch: release/thematic-site-v14.
+- 239 туристических MIN + 40 MIN радиотелескопов; 84 Green Energy MIN исключены.
+- Новый исходник: site-source-v14-full.tar.xz; манифест MIN/BIG: assets/thematic_min/manifest.csv.
+- main и активная публикация не изменялись; PR требует проверки и отдельного merge.
