@@ -3,7 +3,7 @@
   "source_archive": "site-source-v14-full.tar.xz",
   "source_sha256": "72974daf23f6e3004249bcf9291825134e052467abfe4a3bed9a88975dd95412",
   "output_archive": "site-source-v15-next-full.tar.xz",
-  "output_sha256": "4d8d91911ec1cd7f8069c39c8ac15d645a64bdacdbf76c84e517c2cf872ea9d5",
+  "output_sha256": "b76b7793b5aea40e2647c0729c344a0a6307198d273172be835bd237079edd4e",
   "source_file_count": 73,
   "output_file_count": 75,
   "monthly_pages_with_v11_viewer": 36,
