@@ -1,0 +1,59 @@
+name: Build isolated v15 next-iteration test archive
+
+on:
+  push:
+    branches:
+      - release/site-v15-next-iteration
+    paths:
+      - site-v15/**
+      - tools/build_site_v15_next.py
+      - site-source-v14-full.tar.xz
+      - .github/workflows/build-site-v15-next.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-v15-next-iteration
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout v15 test branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/site-v15-next-iteration
+          persist-credentials: true
+      - name: Build isolated v15 archive
+        run: |
+          set -euo pipefail
+          python tools/build_site_v15_next.py
+          xz -t site-source-v15-next-full.tar.xz
+          python - <<'PY'
+          import json, tarfile
+          with tarfile.open("site-source-v15-next-full.tar.xz", "r:xz") as archive:
+              names = {m.name.removeprefix("./").rstrip("/") for m in archive.getmembers()}
+          report = json.load(open("SITE_V15_NEXT_BUILD_REPORT.json", encoding="utf-8"))
+          assert report["monthly_pages_with_v11_viewer"] == 36
+          assert "site-v15/photo-viewer.js" in names
+          assert "site-v15/photo-viewer.css" in names
+          assert "cosmic/month-12.html" in names
+          assert "orbital/month-12.html" in names
+          assert "roscosmos/month-12.html" in names
+          print("v15 archive structure and viewer QA passed")
+          PY
+      - name: Commit only the new versioned build
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-source-v15-next-full.tar.xz SITE_V15_NEXT_BUILD_REPORT.json
+          if git diff --cached --quiet; then
+            echo "No new v15 build output"
+            exit 0
+          fi
+          git commit -m "Build isolated v15 next-iteration site archive"
+          git push origin release/site-v15-next-iteration
