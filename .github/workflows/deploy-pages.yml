@@ -9,6 +9,7 @@ on:
       - site-source.zip
       - assets/min/**
       - assets/thematic_min/**
+      - assets/telegram/**
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 
@@ -52,12 +53,14 @@ jobs:
           fi
           test -f _site/index.html
           test -f _site/cosmic/index.html
-          mkdir -p _site/assets/min _site/assets/thematic_min
+          mkdir -p _site/assets/min _site/assets/thematic_min _site/assets/telegram
           if [ -d assets/min ]; then cp -a assets/min/. _site/assets/min/; fi
           if [ -d assets/thematic_min ]; then cp -a assets/thematic_min/. _site/assets/thematic_min/; fi
+          if [ -d assets/telegram ]; then cp -a assets/telegram/. _site/assets/telegram/; fi
           test -f _site/assets/thematic_min/manifest.csv
           touch _site/.nojekyll
-          echo "Prepared full site; collection pages and MIN asset directories are present."
+          test -d _site/assets/telegram
+          echo "Prepared full site; collection pages and MIN, thematic MIN and Telegram asset directories are present."
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
