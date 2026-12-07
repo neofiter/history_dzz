@@ -1,0 +1,50 @@
+name: Build thematic collections site package
+
+on:
+  push:
+    branches:
+      - work/thematic-collections
+    paths:
+      - tools/build_thematic_site_package.py
+      - assets/thematic_min/manifest.csv
+      - site-source-v13-full.tar.xz
+      - .github/workflows/build-thematic-site-package.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thematic-site-package
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/thematic-collections
+          persist-credentials: true
+      - name: Build integrated full-site archive v14
+        run: |
+          set -euo pipefail
+          python tools/build_thematic_site_package.py
+          xz -t site-source-v14-full.tar.xz
+          tar -tJf site-source-v14-full.tar.xz | grep -q '^collections/index.html$'
+          tar -tJf site-source-v14-full.tar.xz | grep -q '^cosmic/index.html$'
+          tar -tJf site-source-v14-full.tar.xz | grep -q '^cosmic/collections/kreposti-i-kremli.html$'
+          tar -tJf site-source-v14-full.tar.xz | grep -q '^cosmic/collections/radio-telescopes.html$'
+          echo "Archive v14 validated."
+      - name: Commit integrated site package
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-source-v14-full.tar.xz SITE_COLLECTIONS_INTEGRATION_BUILD_REPORT.json
+          git commit -m "Integrate thematic MIN collections into full site v14"
+          git fetch origin work/thematic-collections
+          git rebase origin/work/thematic-collections
+          git push origin HEAD:work/thematic-collections
