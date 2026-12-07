@@ -40,5 +40,7 @@ with tempfile.TemporaryDirectory(prefix="v14-source-inspect-") as td:
     with zipfile.ZipFile(OUT,"w",zipfile.ZIP_DEFLATED) as z:
         for p in sorted(dest.rglob("*")):
             if p.is_file():
-                z.write(p,p.relative_to(dest))
+                info = zipfile.ZipInfo(p.relative_to(dest).as_posix(), date_time=(2020,1,1,0,0,0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, p.read_bytes())
 print(f"Extracted {len(files)} source files; artifact={OUT}; bytes={OUT.stat().st_size}")
