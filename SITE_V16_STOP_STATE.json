@@ -1,0 +1,27 @@
+{
+  "version": "v16-clean-cosmic",
+  "stopped_at": "2026-12-08",
+  "repository": "neofiter/history_dzz",
+  "base_branch": "release/site-v15-next-iteration",
+  "base_commit": "9bb17515310e0057f355e02a481db56447b1c35a",
+  "work_branch": "work/site-v16-clean-iteration",
+  "last_known_work_branch_head": "31428ee8cc89f4cf357689c5e1bf950b2a765fdb",
+  "asset_commit": "6d9d8c28d9f2bb6b20cc523089d4993ed883bd30",
+  "manifest_commit": "31428ee8cc89f4cf357689c5e1bf950b2a765fdb",
+  "site_html_committed_to_github_work_branch": false,
+  "production_main_changed": false,
+  "github_pages_deployed": false,
+  "qa": {
+    "status": "passed",
+    "html_pages": 24,
+    "js_files": 2,
+    "inline_scripts_checked": 24,
+    "errors": 0,
+    "event_photo_cards": 910,
+    "thematic_cards": 279
+  },
+  "outstanding": [
+    "Obtain and verify current official high-resolution logos for Roscosmos, RKS and NTS OMZ.",
+    "Commit site HTML package to the GitHub work branch and/or deploy only after separate approval."
+  ]
+}
