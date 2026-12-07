@@ -35,34 +35,31 @@ jobs:
           python - <<'PY'
           import tarfile
           with tarfile.open("site-source-v14-full.tar.xz", "r:xz") as archive:
-              names = {m.name.removeprefix("./").rstrip("/") for m in archive.getmembers()}
-          required = [
-              "collections/index.html",
-              "collections/kreposti-i-kremli.html",
-              "collections/radio-telescopes.html",
-              "cosmic/index.html",
-              "orbital/index.html",
-              "roscosmos/index.html",
-          ]
-          missing = [path for path in required if path not in names]
-          if missing:
-              raise SystemExit("Missing paths in v14 archive: " + ", ".join(missing))
-          for variant in ("cosmic", "orbital", "roscosmos"):
-              entry = f"{variant}/index.html"
-              data = next(m for m in archive.getmembers() if m.name.removeprefix("./") == entry)
-              with archive.extractfile(data) as f:
-                  text = f.read().decode("utf-8")
-              if "data-thematic-collections-v1" not in text:
-                  raise SystemExit(f"Thematic navigation missing from {variant}")
-              event_path = f"{variant}/events-data.js"
-              data = next(m for m in archive.getmembers() if m.name.removeprefix("./") == event_path)
-              with archive.extractfile(data) as f:
-                  text = f.read().decode("utf-8")
-              if "FULL_SITE_GREEN_ENERGY_FILTER_V1" not in text:
-                  raise SystemExit(f"Green Energy filter missing from {variant}")
-          collection_pages = [n for n in names if n.startswith("collections/") and n.endswith(".html")]
-          if len(collection_pages) != 10:
-              raise SystemExit(f"Expected 10 collection pages; got {len(collection_pages)}")
+              members = {m.name.removeprefix("./").rstrip("/"): m for m in archive.getmembers()}
+              names = set(members)
+              required = [
+                  "collections/index.html",
+                  "collections/kreposti-i-kremli.html",
+                  "collections/radio-telescopes.html",
+                  "cosmic/index.html",
+                  "orbital/index.html",
+                  "roscosmos/index.html",
+              ]
+              missing = [path for path in required if path not in names]
+              if missing:
+                  raise SystemExit("Missing paths in v14 archive: " + ", ".join(missing))
+              for variant in ("cosmic", "orbital", "roscosmos"):
+                  with archive.extractfile(members[f"{variant}/index.html"]) as f:
+                      index_text = f.read().decode("utf-8")
+                  if "data-thematic-collections-v1" not in index_text:
+                      raise SystemExit(f"Thematic navigation missing from {variant}")
+                  with archive.extractfile(members[f"{variant}/events-data.js"]) as f:
+                      events_text = f.read().decode("utf-8")
+                  if "FULL_SITE_GREEN_ENERGY_FILTER_V1" not in events_text:
+                      raise SystemExit(f"Green Energy filter missing from {variant}")
+              collection_pages = [n for n in names if n.startswith("collections/") and n.endswith(".html")]
+              if len(collection_pages) != 10:
+                  raise SystemExit(f"Expected 10 collection pages; got {len(collection_pages)}")
           print("Validated v14 archive, 10 collection pages, 3 nav bars and 3 full-site energy filters.")
           PY
       - name: Commit integrated site package
