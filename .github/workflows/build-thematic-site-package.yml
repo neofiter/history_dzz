@@ -38,9 +38,9 @@ jobs:
               names = {m.name.removeprefix("./").rstrip("/") for m in archive.getmembers()}
           required = [
               "collections/index.html",
+              "collections/kreposti-i-kremli.html",
+              "collections/radio-telescopes.html",
               "cosmic/index.html",
-              "cosmic/collections/kreposti-i-kremli.html",
-              "cosmic/collections/radio-telescopes.html",
               "orbital/index.html",
               "roscosmos/index.html",
           ]
