@@ -1,0 +1,30 @@
+name: Inspect v14 source for v15 integration
+
+on:
+  push:
+    branches:
+      - release/site-v15-next-iteration
+    paths:
+      - tools/inspect_v14_source_for_v15.py
+      - .github/workflows/inspect-v14-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout v15 test branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/site-v15-next-iteration
+      - name: Extract v14 source archive for inspection
+        run: python3 tools/inspect_v14_source_for_v15.py
+      - name: Upload source inspection snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: v14-source-inspection
+          path: /tmp/v14-source-inspection.zip
+          retention-days: 1
