@@ -680,3 +680,8 @@ Telegram BIG опубликованы и связаны с календарём.
 - Отдельную серию радиотелескопов всегда учитывать; это собственная галерея из 40 MIN.
 - Не использовать Cloudinary.
 - Перед публикацией сначала открыть актуальный технический регламент Dropbox Paper; проверить PR diff и Pages workflow. Не менять `main`/живую страницу без явной команды.\n
+### 18.6. Внешняя проверка Cloudflare Worker
+- PR #2 получает check `Workers Builds: history-dzz` — failure. Это не GitHub Actions build сайта v14 и не Pages deployment.
+- Cloudflare build `3cd166bb-98ed-446d-86c3-d5c0e6cda9fb` запускает отдельную существующую команду `npx wrangler preview`; Wrangler сообщает, что в configuration отсутствует `previews` block.
+- Конфигурация Cloudflare Worker и Pages в пакете не менялась. Не добавлять `previews: {}` и не менять команду/deploy без отдельной задачи и согласования, так как это относится к внешнему Worker/Cloudflare pipeline.
+- GitHub Actions сборка полного сайта v14 run `47837829563` — success. Pages workflow подготовлен, но production Pages deployment не запускался: PR не слит.
