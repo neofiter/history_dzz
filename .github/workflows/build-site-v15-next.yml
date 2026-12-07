@@ -50,9 +50,9 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/site-v15-source"
           python - <<'PY'
-          import tarfile
+          import os, tarfile
           from pathlib import Path, PurePosixPath
-          root = Path("$RUNNER_TEMP") / "site-v15-source"
+          root = Path(os.environ["RUNNER_TEMP"]) / "site-v15-source"
           with tarfile.open("site-source-v15-next-full.tar.xz", "r:xz") as archive:
               for member in archive.getmembers():
                   name = member.name.removeprefix("./")
