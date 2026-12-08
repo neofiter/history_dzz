@@ -1,0 +1,31 @@
+name: Export v16 image path index for feedback fix
+
+on:
+  push:
+    branches:
+      - work/site-v16-feedback-fix
+    paths:
+      - .github/workflows/export-v16-image-index.yml
+      - tools/export_v16_image_index.py
+      - assets/min/**
+      - assets/thematic_min/manifest.csv
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/site-v16-feedback-fix
+      - name: Build exact image path index
+        run: python tools/export_v16_image_index.py
+      - name: Upload index artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v16-image-path-index
+          path: v16-image-path-index.json
+          if-no-files-found: error
+          retention-days: 7
