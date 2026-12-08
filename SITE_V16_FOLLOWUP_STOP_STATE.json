@@ -1,0 +1,46 @@
+{
+  "version": "v16-followup-patch",
+  "date": "2026-12-08",
+  "branch": "work/site-v16-feedback-fix",
+  "base_checkpoint": "532b37bd3ce10d2ef35232722aed61abb65b3248",
+  "followup_docs_commit": "f84989d1669e5a495773e26f10f2434d0f874ec2",
+  "local_patch_archive": "SITE_V16_FOLLOWUP_PATCH_2026-12-08.zip",
+  "local_patch_sha256": "10f0caff9853ed757a43d01bb8c49e2b75bcbdc64977671d136d14d2c8d0270a",
+  "manual_review_xlsx_sha256": "f70239ba042933de3fe0589a4112c9afc0823088c608fec34f8a6e8185fb35a3",
+  "manual_review_csv_sha256": "8cd36ab874cfcc597e4b4dd754155d10b54b2db84b9f817f98814e96a80d7df1",
+  "manual_review": {
+    "records": 25,
+    "columns": 31,
+    "counts_by_section": {
+      "Крепости и кремли России": 8,
+      "Монастыри России": 13,
+      "Туристические красоты России": 4
+    }
+  },
+  "search_patch": {
+    "home_search_below_carousel": true,
+    "separate_results_page_with_query": true,
+    "v15_event_card_pattern": true,
+    "spacecraft_and_instrument_filters": true,
+    "normalized_hashtags": true,
+    "thematic_ocr_rows": 365,
+    "thematic_manifest_rows": 279
+  },
+  "qa_fixture": {
+    "source": "recovered V15 inspection export",
+    "event_records": 898,
+    "unique_event_ids": 898,
+    "metadata_matches": 898,
+    "github_raw_min": 785,
+    "css_parse_errors": 0,
+    "missing_local_search_refs": 0,
+    "js_syntax": "passed",
+    "python_syntax": "passed"
+  },
+  "actual_v16_bundle_applied": false,
+  "browser_visual_test": "not run; Chromium unavailable",
+  "production": {
+    "main_changed": false,
+    "pages_deployed": false
+  }
+}
