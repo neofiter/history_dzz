@@ -3,7 +3,7 @@
   "date": "2026-12-08",
   "branch": "work/site-v16-feedback-fix",
   "base_branch": "work/site-v16-clean-iteration",
-  "last_known_checkpoint": "3059823ecb09adc0fb2875712e55f39433a957ee",
+  "last_known_checkpoint": "7c0b69ed5112064956132118f5c0f43b74699860",
   "source_v15_artifact": {
     "workflow_run_id": 47987757942,
     "artifact_id": 16135851016,
@@ -16,7 +16,7 @@
     "unique_ids": 885
   },
   "output_archive": "SITE_V16_FEEDBACK_FIX_2026-12-08.zip",
-  "output_archive_sha256": "d6a9840bead2e0eac95d80efc59e02282bc4a37d3a0adde52294bff259f2bc61",
+  "output_archive_sha256": "9cd2474312424961f53b55b2d20cf2665bf5375d71609236a16d0d11dae4b6b3",
   "qa": {
     "html_pages": 24,
     "inline_js_checked": 37,
