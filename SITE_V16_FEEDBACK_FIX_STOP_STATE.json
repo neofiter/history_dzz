@@ -1,0 +1,38 @@
+{
+  "version": "v16-feedback-fix",
+  "date": "2026-12-08",
+  "branch": "work/site-v16-feedback-fix",
+  "base_branch": "work/site-v16-clean-iteration",
+  "last_known_checkpoint": "687aef1a901e0d25b88aa175cc22a5cc1d13f6e5",
+  "source_v15_artifact": {
+    "workflow_run_id": 47987757942,
+    "artifact_id": 16135851016,
+    "name": "site-v15-source-inspection.zip"
+  },
+  "exact_min_index_artifact": {
+    "workflow_run_id": 48012816973,
+    "artifact_id": 16145572845,
+    "name": "v16-image-path-index.json",
+    "unique_ids": 885
+  },
+  "output_archive": "SITE_V16_FEEDBACK_FIX_2026-12-08.zip",
+  "qa": {
+    "html_pages": 24,
+    "event_cards": 910,
+    "min_github": 797,
+    "big_only": 113,
+    "telegram_cards": 17,
+    "thematic_cards": 279,
+    "inline_js_checked": 37,
+    "shared_js_checked": 2,
+    "unmatched_min_ids": 0
+  },
+  "limitations": [
+    "No real browser visual test: Chromium executable unavailable",
+    "25 thematic image cards have no object name in OCR and are labeled explicitly"
+  ],
+  "production": {
+    "main_changed": false,
+    "pages_deployed": false
+  }
+}
