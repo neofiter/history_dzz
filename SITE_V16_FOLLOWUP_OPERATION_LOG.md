@@ -24,7 +24,7 @@ Production: `main` and GitHub Pages unchanged; no deployment.
 ## Local deliverables / checksums
 
 - Patch ZIP: `SITE_V16_FOLLOWUP_PATCH_2026-12-08.zip`
-- Patch ZIP SHA-256: `10f0caff9853ed757a43d01bb8c49e2b75bcbdc64977671d136d14d2c8d0270a`
+- Patch ZIP SHA-256: `ecce8ead902bd5f8a2d3ee3f1a02a849f70a05bdc1312e581e2234e4ead41f56`
 - Manual review XLSX SHA-256: `f70239ba042933de3fe0589a4112c9afc0823088c608fec34f8a6e8185fb35a3`
 - Manual review CSV SHA-256: `8cd36ab874cfcc597e4b4dd754155d10b54b2db84b9f817f98814e96a80d7df1`
 
