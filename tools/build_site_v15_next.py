@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# v16 follow-up: retain the reproducible v15 source export for the review/fix iteration.
 """Build an isolated v15 test archive from the v14 source without replacing v14."""
 from __future__ import annotations
 
