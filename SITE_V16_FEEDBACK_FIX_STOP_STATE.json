@@ -3,7 +3,7 @@
   "date": "2026-12-08",
   "branch": "work/site-v16-feedback-fix",
   "base_branch": "work/site-v16-clean-iteration",
-  "last_known_checkpoint": "048da35077457c8b82f62c8adecf283b17a69673",
+  "last_known_checkpoint": "3059823ecb09adc0fb2875712e55f39433a957ee",
   "source_v15_artifact": {
     "workflow_run_id": 47987757942,
     "artifact_id": 16135851016,
@@ -16,7 +16,7 @@
     "unique_ids": 885
   },
   "output_archive": "SITE_V16_FEEDBACK_FIX_2026-12-08.zip",
-  "output_archive_sha256": "62b773e5714842c3416eb05e94f037150a49e9718d1349dfa3bc9301ac22e056",
+  "output_archive_sha256": "d6a9840bead2e0eac95d80efc59e02282bc4a37d3a0adde52294bff259f2bc61",
   "qa": {
     "html_pages": 24,
     "inline_js_checked": 37,
@@ -38,7 +38,7 @@
   "limitations": [
     "No real browser visual test: Chromium executable unavailable",
     "25 thematic image cards have no object name in OCR and are labeled explicitly",
-    "Hashtags are rebuilt as searchable category chips because the recovered v15 export did not expose a separate original hashtag field"
+    "Hashtags rebuilt as searchable category chips because the recovered v15 export did not expose a separate original hashtag field"
   ],
   "production": {
     "main_changed": false,
