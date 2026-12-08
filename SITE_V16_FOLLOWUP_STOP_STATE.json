@@ -3,9 +3,9 @@
   "date": "2026-12-08",
   "branch": "work/site-v16-feedback-fix",
   "base_checkpoint": "532b37bd3ce10d2ef35232722aed61abb65b3248",
-  "followup_docs_commit": "f84989d1669e5a495773e26f10f2434d0f874ec2",
+  "followup_docs_commit": "ca757e82a15645984fe63d5e70984055aa03a9c0",
   "local_patch_archive": "SITE_V16_FOLLOWUP_PATCH_2026-12-08.zip",
-  "local_patch_sha256": "10f0caff9853ed757a43d01bb8c49e2b75bcbdc64977671d136d14d2c8d0270a",
+  "local_patch_sha256": "ecce8ead902bd5f8a2d3ee3f1a02a849f70a05bdc1312e581e2234e4ead41f56",
   "manual_review_xlsx_sha256": "f70239ba042933de3fe0589a4112c9afc0823088c608fec34f8a6e8185fb35a3",
   "manual_review_csv_sha256": "8cd36ab874cfcc597e4b4dd754155d10b54b2db84b9f817f98814e96a80d7df1",
   "manual_review": {
@@ -42,5 +42,6 @@
   "production": {
     "main_changed": false,
     "pages_deployed": false
-  }
+  },
+  "final_patch_repacked": true
 }
