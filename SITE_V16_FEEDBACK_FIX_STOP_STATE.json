@@ -3,7 +3,7 @@
   "date": "2026-12-08",
   "branch": "work/site-v16-feedback-fix",
   "base_branch": "work/site-v16-clean-iteration",
-  "last_known_checkpoint": "687aef1a901e0d25b88aa175cc22a5cc1d13f6e5",
+  "last_known_checkpoint": "048da35077457c8b82f62c8adecf283b17a69673",
   "source_v15_artifact": {
     "workflow_run_id": 47987757942,
     "artifact_id": 16135851016,
@@ -16,23 +16,33 @@
     "unique_ids": 885
   },
   "output_archive": "SITE_V16_FEEDBACK_FIX_2026-12-08.zip",
+  "output_archive_sha256": "62b773e5714842c3416eb05e94f037150a49e9718d1349dfa3bc9301ac22e056",
   "qa": {
     "html_pages": 24,
+    "inline_js_checked": 37,
+    "inline_js_errors": 0,
+    "shared_js_checked": 2,
+    "css_parse_errors": 0,
+    "unresolved_local_links": 0,
+    "structural_errors": 0,
     "event_cards": 910,
     "min_github": 797,
     "big_only": 113,
     "telegram_cards": 17,
+    "unmatched_min_ids": 0,
+    "roscosmos_cache_min": 0,
     "thematic_cards": 279,
-    "inline_js_checked": 37,
-    "shared_js_checked": 2,
-    "unmatched_min_ids": 0
+    "thematic_pages": 8,
+    "unresolved_thematic_object_titles": 25
   },
   "limitations": [
     "No real browser visual test: Chromium executable unavailable",
-    "25 thematic image cards have no object name in OCR and are labeled explicitly"
+    "25 thematic image cards have no object name in OCR and are labeled explicitly",
+    "Hashtags are rebuilt as searchable category chips because the recovered v15 export did not expose a separate original hashtag field"
   ],
   "production": {
     "main_changed": false,
-    "pages_deployed": false
+    "pages_deployed": false,
+    "html_bundle_committed_to_branch": false
   }
 }
