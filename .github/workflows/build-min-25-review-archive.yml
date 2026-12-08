@@ -7,66 +7,67 @@ on:
       - .github/workflows/build-min-25-review-archive.yml
 permissions:
   contents: read
-  actions: write
 jobs:
-  archive:
+  package:
     runs-on: ubuntu-latest
     steps:
-      - name: Download exact v16 thematic MINs and package
+      - name: Download exact v16 MIN files and create ZIP
+        shell: bash
         run: |
-          python3 - <<'PY'
-          import urllib.request, zipfile, csv, io, os
+          set -euo pipefail
+          cat > build_min.py <<'PY'
+          import urllib.request, zipfile, csv, io, os, hashlib
           commit = "6d9d8c28d9f2bb6b20cc523089d4993ed883bd30"
-          items = [
-            ("2251559995","Крепости и кремли России","Лучистое, Республика Крым","Средневековая крепость Фуна","kreposti-i-kremli","min_0066_00000000_2251559995.jpg"),
-            ("3029571766","Крепости и кремли России","Севастополь","Крепость Каламита (Инкерман)","kreposti-i-kremli","min_0059_00000000_3029571766.jpg"),
-            ("4106884166","Крепости и кремли России","Феодосия, Республика Крым","Генуэзская крепость Кафа","kreposti-i-kremli","min_0055_00000000_4106884166.jpg"),
-            ("4365041695","Крепости и кремли России","Большое Садовое, Республика Крым","Сюйреньская крепость","kreposti-i-kremli","min_0074_00000000_4365041695.jpg"),
-            ("4771302989","Крепости и кремли России","Балаклава, Севастополь","Генуэзская крепость Чембало","kreposti-i-kremli","min_0073_00000000_4771302989.jpg"),
-            ("5249879083","Крепости и кремли России","Красный Мак, Республика Крым","Башня Кыз-Куле / Эски-Кермен (варианты)","kreposti-i-kremli","min_0053_00000000_5249879083.jpg"),
-            ("5522205213","Крепости и кремли России","Перекоп, Республика Крым","Перекопская крепость Ор-Капу / валы","kreposti-i-kremli","min_0064_00000000_5522205213.jpg"),
-            ("5686983090","Крепости и кремли России","Каменское, Республика Крым","Арабатская крепость","kreposti-i-kremli","min_0068_00000000_5686983090.jpg"),
-            ("2170945748","Монастыри России","Истра, Московская область","Воскресенский Новоиерусалимский монастырь","monastyri","min_0069_00000000_2170945748.jpg"),
-            ("2213341086","Монастыри России","Боровск, Калужская область","Свято-Пафнутьев Боровский монастырь","monastyri","min_0072_00000000_2213341086.jpg"),
-            ("2443435946","Монастыри России","Далматово, Курганская область","Успенский Далматовский монастырь","monastyri","min_0070_00000000_2443435946.jpg"),
-            ("2690500928","Монастыри России","Ростов Великий, Ярославская область","Спасо-Яковлевский / Авраамиев монастырь (пара)","monastyri","min_0006_00000000_2690500928.jpg"),
-            ("3312956372","Монастыри России","Переславль-Залесский, Ярославская область","Горицкий Успенский монастырь (кандидат)","monastyri","min_0063_00000000_3312956372.jpg"),
-            ("3336510519","Монастыри России","Ростов Великий, Ярославская область","Авраамиев / Спасо-Яковлевский монастырь (пара)","monastyri","min_0005_00000000_3336510519.jpg"),
-            ("3571663328","Монастыри России","Кириллов, Вологодская область","Кирилло-Белозерский монастырь","monastyri","min_0067_00000000_3571663328.jpg"),
-            ("3761527228","Монастыри России","Прилуки, Вологодская область","Спасо-Прилуцкий Димитриев монастырь","monastyri","min_0061_00000000_3761527228.jpg"),
-            ("4504059839","Монастыри России","Свияжск, Республика Татарстан","Богородице-Успенский монастырь (кандидат)","monastyri","min_0060_00000000_4504059839.jpg"),
-            ("5375151535","Монастыри России","Макарьево, Нижегородская область","Свято-Троицкий Макарьевский монастырь","monastyri","min_0065_00000000_5375151535.jpg"),
-            ("5889145865","Монастыри России","Старица, Тверская область","Старицкий Свято-Успенский монастырь","monastyri","min_0057_00000000_5889145865.jpg"),
-            ("5975906615","Монастыри России","Печоры, Псковская область","Свято-Успенский Псково-Печерский монастырь","monastyri","min_0062_00000000_5975906615.jpg"),
-            ("6102577262","Монастыри России","Архангельская область","Соловецкий / Антониево-Сийский монастырь (варианты)","monastyri","min_0058_00000000_6102577262.jpg"),
-            ("3379651204","Туристические красоты России","Городец, Нижегородская область","Исторический центр / Музейный квартал (кандидат)","turisticheskie-krasoty-rossii","min_0023_00000000_3379651204.jpg"),
-            ("4002811887","Туристические красоты России","Городец, Нижегородская область","Дубликат изображения ID 3379651204","turisticheskie-krasoty-rossii","min_0071_00000000_4002811887.jpg"),
-            ("4978877134","Туристические красоты России","Элиста, Республика Калмыкия","Центральный хурул / Пагода Семи дней (варианты)","turisticheskie-krasoty-rossii","min_0054_00000000_4978877134.jpg"),
-            ("6247623917","Туристические красоты России","Городец, Нижегородская область","Дубликат изображения ID 3379651204","turisticheskie-krasoty-rossii","min_0018_00000000_6247623917.jpg"),
+          rows = [
+            ("2251559995","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0066_00000000_2251559995.jpg"),
+            ("3029571766","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0059_00000000_3029571766.jpg"),
+            ("4106884166","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0055_00000000_4106884166.jpg"),
+            ("4365041695","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0074_00000000_4365041695.jpg"),
+            ("4771302989","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0073_00000000_4771302989.jpg"),
+            ("5249879083","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0053_00000000_5249879083.jpg"),
+            ("5522205213","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0064_00000000_5522205213.jpg"),
+            ("5686983090","Крепости и кремли России","assets/thematic_min/tourism/kreposti-i-kremli/min_0068_00000000_5686983090.jpg"),
+            ("2170945748","Монастыри России","assets/thematic_min/tourism/monastyri/min_0069_00000000_2170945748.jpg"),
+            ("2213341086","Монастыри России","assets/thematic_min/tourism/monastyri/min_0072_00000000_2213341086.jpg"),
+            ("2443435946","Монастыри России","assets/thematic_min/tourism/monastyri/min_0070_00000000_2443435946.jpg"),
+            ("2690500928","Монастыри России","assets/thematic_min/tourism/monastyri/min_0006_00000000_2690500928.jpg"),
+            ("3312956372","Монастыри России","assets/thematic_min/tourism/monastyri/min_0063_00000000_3312956372.jpg"),
+            ("3336510519","Монастыри России","assets/thematic_min/tourism/monastyri/min_0005_00000000_3336510519.jpg"),
+            ("3571663328","Монастыри России","assets/thematic_min/tourism/monastyri/min_0067_00000000_3571663328.jpg"),
+            ("3761527228","Монастыри России","assets/thematic_min/tourism/monastyri/min_0061_00000000_3761527228.jpg"),
+            ("4504059839","Монастыри России","assets/thematic_min/tourism/monastyri/min_0060_00000000_4504059839.jpg"),
+            ("5375151535","Монастыри России","assets/thematic_min/tourism/monastyri/min_0065_00000000_5375151535.jpg"),
+            ("5889145865","Монастыри России","assets/thematic_min/tourism/monastyri/min_0057_00000000_5889145865.jpg"),
+            ("5975906615","Монастыри России","assets/thematic_min/tourism/monastyri/min_0062_00000000_5975906615.jpg"),
+            ("6102577262","Монастыри России","assets/thematic_min/tourism/monastyri/min_0058_00000000_6102577262.jpg"),
+            ("3379651204","Туристические красоты России","assets/thematic_min/tourism/turisticheskie-krasoty-rossii/min_0023_00000000_3379651204.jpg"),
+            ("4002811887","Туристические красоты России","assets/thematic_min/tourism/turisticheskie-krasoty-rossii/min_0071_00000000_4002811887.jpg"),
+            ("4978877134","Туристические красоты России","assets/thematic_min/tourism/turisticheskie-krasoty-rossii/min_0054_00000000_4978877134.jpg"),
+            ("6247623917","Туристические красоты России","assets/thematic_min/tourism/turisticheskie-krasoty-rossii/min_0018_00000000_6247623917.jpg"),
           ]
-          os.makedirs("archive/MIN", exist_ok=True)
           manifest = io.StringIO()
-          writer = csv.writer(manifest)
-          writer.writerow(["card_no","image_id","section","place_from_BIG","candidate_caption_not_approved","source_min_filename","source_repo_path"])
-          with zipfile.ZipFile("MIN_25_объектов_для_сверки.zip","w",zipfile.ZIP_DEFLATED) as z:
-              for n,item in enumerate(items,1):
-                  image_id,section,place,candidate,folder,filename=item
-                  path=f"assets/thematic_min/tourism/{folder}/{filename}"
+          w = csv.writer(manifest)
+          w.writerow(["№","ID карточки","Подборка","Файл MIN","Путь в репозитории","SHA-256"])
+          os.makedirs("out", exist_ok=True)
+          with zipfile.ZipFile("out/MIN_25_объектов_для_сверки.zip","w",zipfile.ZIP_DEFLATED) as z:
+              for n,(card,section,path) in enumerate(rows,1):
                   url=f"https://raw.githubusercontent.com/neofiter/history_dzz/{commit}/{path}"
-                  req=urllib.request.Request(url,headers={"User-Agent":"MIN-review-archive"})
-                  data=urllib.request.urlopen(req,timeout=45).read()
+                  req=urllib.request.Request(url,headers={"User-Agent":"DZZ-MIN-review-archive"})
+                  data=urllib.request.urlopen(req,timeout=60).read()
                   if not data.startswith(bytes.fromhex("ffd8ff")):
-                      raise RuntimeError(f"Not a JPEG: {image_id}")
-                  arc=f"MIN/{n:02d}_{image_id}_{filename}"
-                  z.writestr(arc,data)
-                  writer.writerow([n,image_id,section,place,candidate,filename,path])
-              z.writestr("README.txt","Архив содержит MIN-изображения из тематических карточек v16. Подписи объектов — исследовательские кандидаты, не утверждены пользователем. Источник: neofiter/history_dzz, commit "+commit+".\n")
+                      raise RuntimeError(f"Image is not JPEG: {card}: {path}")
+                  digest=hashlib.sha256(data).hexdigest()
+                  name=os.path.basename(path)
+                  z.writestr(f"MIN/{n:02d}_{card}_{name}",data)
+                  w.writerow([n,card,section,name,path,digest])
               z.writestr("manifest.csv",manifest.getvalue().encode("utf-8-sig"))
-          print("Created archive with",len(items),"MIN JPEGs")
+              z.writestr("README.txt",("MIN images from thematic cards in site v16. The manifest maps card IDs to exact repository paths. Candidate object captions are provided separately in the accompanying spreadsheet and are not confirmed captions.\nCards 3379651204, 4002811887, 6247623917 refer to the same image bytes (SHA-256 match).\nSource commit: "+commit+"\n").encode("utf-8"))
+          print(f"Packaged {len(rows)} MIN images")
           PY
-      - name: Upload archive artifact
+          python3 build_min.py
+      - name: Upload ZIP as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: MIN_25_объектов_для_сверки
-          path: MIN_25_объектов_для_сверки.zip
+          path: out/MIN_25_объектов_для_сверки.zip
           retention-days: 7
