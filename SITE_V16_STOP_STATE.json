@@ -1,0 +1,73 @@
+{
+  "version": "16.2",
+  "stopped_at": "2026-12-09",
+  "repository": "neofiter/history_dzz",
+  "base_branch": "release/site-v15-next-iteration",
+  "base_commit": "9bb17515310e0057f355e02a481db56447b1c35a",
+  "work_branch": "work/site-v16-clean-iteration",
+  "work_branch_head": "6cd9ae0a098fc3998dece75005b589414ec1edc1",
+  "asset_commit": "6d9d8c28d9f2bb6b20cc523089d4993ed883bd30",
+  "manifest_commit": "31428ee8cc89f4cf357689c5e1bf950b2a765fdb",
+  "local_site_directory": "site-v16/",
+  "site_html_in_github_work_branch": false,
+  "main_changed": false,
+  "github_pages_deployed": false,
+  "qa": {
+    "status": "static_qa_passed_browser_review_blocked",
+    "html_pages": 24,
+    "js_files": 3,
+    "inline_scripts_checked": 38,
+    "errors": 0,
+    "event_photo_cards": 899,
+    "thematic_cards": 277,
+    "approved_object_captions": 23,
+    "gorodets_duplicate_cards_removed_from_display": 2,
+    "stable_collection_card_anchors": 277,
+    "collection_cards_with_place_and_spacecraft_metadata": 277,
+    "thematic_search_deep_links": "passed",
+    "cards_with_location_line": 267,
+    "cards_with_spacecraft_line": 277,
+    "cards_with_instrument_line": 264,
+    "v16_1_report": "../SITE_V16_1_QA.json",
+    "calendar_event_cards": 899,
+    "search_event_records": 899,
+    "calendar_search_delta": 0
+  },
+  "outstanding": [
+    "Browser visual review blocked by sandbox policy; requires review in a normal browser.",
+    "GitHub work-branch commit and production deployment require separate user approval."
+  ],
+  "rollback": {
+    "full": "Use original branch release/site-v15-next-iteration.",
+    "undo_manifest_commit": "31428ee8cc89f4cf357689c5e1bf950b2a765fdb",
+    "undo_asset_move_commit": "6d9d8c28d9f2bb6b20cc523089d4993ed883bd30",
+    "revert_order": [
+      "31428ee8cc89f4cf357689c5e1bf950b2a765fdb",
+      "6d9d8c28d9f2bb6b20cc523089d4993ed883bd30"
+    ]
+  },
+  "operation_log_commit": "610f63c09d6938af267a9adf1f9b4d0a1d178501",
+  "recovery_doc_commit": "115b62a060648adde63588fc2b7fb74dedd39708",
+  "stop_state_commit": "6cd9ae0a098fc3998dece75005b589414ec1edc1",
+  "site_html_committed_to_github_work_branch": false,
+  "local_current_state": "v16.1 local repair: 899 illustrated calendar events, 899 event search records, 277 thematic records; 17 green-energy rows excluded; geographic tags recalculated by distinct imageId; static QA passed. Browser review remains blocked by sandbox navigation policy.",
+  "master_baseline": {
+    "package": "SITE_V16_MASTER_BASELINE_2026-12-09.zip",
+    "source_approved_package": "SITE_V16_APPROVED_OBJECTS_2026-12-08.zip",
+    "search_patch": "SITE_V16_SEARCH_RESULTS_ROW_LAYOUT_REPLACEMENT_2026-12-09.zip",
+    "search_page": "site-v16/cosmic/search.html",
+    "search_layout": "one horizontal result card per row; image left; details right",
+    "embedded_search_catalog": {
+      "events": 916,
+      "thematic": 277,
+      "total": 1193
+    },
+    "calendar_event_cards": 910,
+    "reconciliation_required": 6,
+    "all_future_site_changes_start_from_full_master": true
+  },
+  "last_completed_stage": "v16.2_visual_and_card_refinements_static_qa",
+  "status": "static_qa_passed_browser_visual_test_blocked",
+  "updated_at_utc": "2026-12-10T07:30:00Z",
+  "pending": []
+}

@@ -1,0 +1,73 @@
+{
+  "version": "16.4",
+  "base": "16.3",
+  "calendar_events_total": 899,
+  "events_relinked_to_github_min": 113,
+  "search_index_event_entries_updated": 876,
+  "events_left_unchanged_due_to_missing_github_min": 6,
+  "unmatched_records": [
+    {
+      "date": "2026-03-23",
+      "event": "ООН (ВМО) — Всемирный метеорологический день",
+      "image_id": "5158474200",
+      "filename": "5158474200.jpg",
+      "event_id": "event-2026-03-23-wmo"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "1945 — войска 2-го Украинского фронта освободили Братиславу",
+      "image_id": "5241805886",
+      "filename": "5241805886.jpg",
+      "event_id": "event-2026-04-04-bratislava"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "1850 — Лос-Анджелес стал городом",
+      "image_id": "5984706766",
+      "filename": "5984706766.jpg",
+      "event_id": "event-2026-04-04-los-angeles"
+    },
+    {
+      "date": "2026-04-16",
+      "event": "1945 — началась Берлинская стратегическая наступательная операция советских войск",
+      "image_id": "4890527284",
+      "filename": "4890527284.jpg",
+      "event_id": "event-2026-04-16-berlin-operation"
+    },
+    {
+      "date": "2026-04-16",
+      "event": "1803 — учреждён Императорский Виленский университет (ныне Вильнюсский университет)",
+      "image_id": "2960512318",
+      "filename": "2960512318.jpg",
+      "event_id": "event-2026-04-16-vilnius-university"
+    },
+    {
+      "date": "2026-07-05",
+      "event": "1881 — открыта древнеегипетская гробница с захоронениями фараонов",
+      "image_id": "3041931944",
+      "filename": "3041931944.jpg",
+      "event_id": "event-2026-07-05-egypt-tomb"
+    }
+  ],
+  "github_min_asset_count_reported": 886,
+  "calendar_pages_patched": 12,
+  "transparency": "30% (70% opacity) on calendar frame and date cells",
+  "collection_pages_reviewed": 7,
+  "browser_visual_test": "not performed",
+  "thematic_collection_cards": 277,
+  "thematic_collection_github_min_found": 277,
+  "thematic_collection_unmatched": 0,
+  "thematic_assets_in_referenced_github_commit": 282,
+  "calendar_github_min_after_patch": 893,
+  "calendar_min_left_on_roscosmos": 6,
+  "collection_pages": [
+    "goroda-serebryanogo-ozherelya.html",
+    "goroda-zolotogo-koltsa.html",
+    "radio-telescopes.html",
+    "kreposti-i-kremli.html",
+    "goroda-bolshogo-uralskogo-koltsa.html",
+    "zagorodnye-usadby.html",
+    "turisticheskie-krasoty-rossii.html",
+    "monastyri.html"
+  ]
+}

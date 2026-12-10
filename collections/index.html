@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Тематические подборки — тематическая подборка спутниковых изображений" name="description"/>
+<title>Тематические подборки — История в космоснимках</title>
+<style>
+:root{color-scheme:dark;--bg:#090b1d;--panel:#11152d;--panel2:#171b3b;--ink:#f4f1ff;--muted:#b0afd0;--line:#34365d;--accent:#c5a5ff;--pink:#ff9fd6;--cyan:#81e6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0,rgba(86,83,205,.27),transparent 38%),radial-gradient(ellipse at 90% 15%,rgba(191,82,173,.15),transparent 34%),#090b1d;color:var(--ink);font:15px/1.55 Georgia,'Times New Roman',serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:auto;padding:0 28px}
+.top{position:sticky!important;top:0!important;z-index:1000!important;position:sticky;top:0;z-index:5;background:rgba(9,11,29,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(197,165,255,.25)}
+.topin{height:72px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font:700 12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--pink)}
+.breadcrumb{padding:26px 0 10px;color:var(--muted);font:11px Arial,sans-serif}
+.breadcrumb a{color:var(--accent)}
+.hero{padding:22px 0 28px}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,5vw,62px);font-weight:400;line-height:1.04;letter-spacing:-.035em;margin:12px 0}
+.lead{max-width:780px;color:var(--muted);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 16px;border:1px solid rgba(197,165,255,.42);border-radius:999px;background:rgba(29,28,69,.65);font:700 10px Arial,sans-serif;letter-spacing:.08em}
+.pill:hover{border-color:var(--pink);background:rgba(75,44,100,.72)}
+.theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:12px 0 70px}
+.theme-card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid rgba(157,135,222,.38);border-radius:20px;background:radial-gradient(ellipse at 100% 0,rgba(179,127,255,.17),transparent 65%),linear-gradient(145deg,#191b3c,#101329);min-height:146px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.theme-card:hover{transform:translateY(-4px);border-color:#d6a5ff;box-shadow:0 16px 38px rgba(0,0,0,.35),0 0 24px rgba(197,165,255,.12)}
+.theme-card strong{font-size:19px;font-weight:400}
+.theme-card small,.count{font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:10px 0 76px}
+.item{overflow:hidden;border:1px solid rgba(157,135,222,.36);border-radius:20px;background:linear-gradient(145deg,#171b3b,#101329);box-shadow:0 13px 34px rgba(0,0,0,.27)}
+.item-image{display:block;position:relative;overflow:hidden;background:#11152d;aspect-ratio:16/10}
+.item-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .65s ease}
+.item-image:hover img{transform:scale(1.035)}
+.item-caption{padding:14px 16px 16px}
+.item-caption h2{font-size:18px;line-height:1.25;font-weight:400;margin:0 0 7px}
+.item-caption p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.item-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10px Arial,sans-serif;color:#c8bfe8;letter-spacing:.06em}
+.item-meta a{color:#e4c6ff;text-decoration:underline;text-underline-offset:3px}
+.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font:11px Arial,sans-serif}
+@media(max-width:900px){.theme-grid,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:0 16px}.topin{height:auto;min-height:64px;align-items:flex-start;padding:12px 0;flex-direction:column}.nav{gap:12px}.theme-grid,.gallery{grid-template-columns:1fr}.item-image{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.theme-card,.item-image img{transition:none}}
+
+/* v16 clean COSMIC cards: same visual system as the monthly event cards. */
+.top{position:sticky;top:0;z-index:20;background:#090b1de8;backdrop-filter:blur(18px);border-bottom:1px solid #34365d99}
+.topin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font:700 13px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.brandmark{width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);box-shadow:0 0 20px #c5a5ff77,inset 0 0 9px #c5a5ff55;position:relative;flex:0 0 auto}
+.brandmark:before{content:'';position:absolute;width:38px;height:15px;border:1px solid var(--accent);border-radius:50%;left:-6px;top:5px;transform:rotate(-35deg)}
+.nav{display:flex;gap:19px;flex-wrap:wrap;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.breadcrumb{padding:24px 0 10px;color:var(--muted);font:11px Arial,sans-serif}.breadcrumb a{color:var(--accent)}
+.hero{padding:20px 0 26px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:10px 0 76px}
+.event-card{overflow:hidden;border:1px solid rgba(157,135,222,.36);border-radius:18px;background:linear-gradient(145deg,#171b3b,#101329);box-shadow:0 13px 34px rgba(0,0,0,.27)}
+.event-img{height:290px;position:relative;overflow:hidden;background:#11152d}
+.event-img img{display:block;width:100%;height:100%;object-fit:cover;filter:none!important;opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+.image-original{display:block;width:100%;height:100%;cursor:zoom-in}
+.item-image:hover img{transform:none!important;filter:none!important;opacity:1!important;transition:none!important;animation:none!important}
+.image-glint{position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 0%,transparent 42%,rgba(255,255,255,.30) 49%,rgba(255,255,255,.08) 53%,transparent 61%);transform:translateX(-130%);opacity:0;animation:none!important;mix-blend-mode:screen}
+@media (hover:hover) and (pointer:fine){.event-img:hover .image-glint{animation:siteV16Glint .85s ease-out 1 forwards!important}}
+@keyframes siteV16Glint{0%{transform:translateX(-130%);opacity:0}14%{opacity:1}100%{transform:translateX(130%);opacity:0}}
+.event-body{padding:20px 22px 22px}.event-body h3{margin:0 0 8px;font-size:23px;line-height:1.2;font-weight:400;color:var(--ink)}
+.image-meta{display:flex;flex-direction:column;gap:4px;margin:9px 0 4px}.image-place{font:14px/1.35 Arial,sans-serif;color:#eee8ff}.image-equipment{font:11px/1.4 Arial,sans-serif;color:#b9b1d5;letter-spacing:.025em}
+.source-link{margin-top:13px;font:10px Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#e4c6ff}.source-link a{text-decoration:underline;text-underline-offset:3px;cursor:zoom-in}
+.item{margin:0;min-width:0}.item-caption{padding:0}.item-caption h2{display:none}.item-caption p{display:none}.item-meta{display:none}
+.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font:11px Arial,sans-serif}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.wrap{padding-left:16px;padding-right:16px}.topin{height:auto;min-height:68px;align-items:flex-start;padding:12px 0;flex-direction:column}.nav{gap:12px}.gallery{grid-template-columns:1fr;gap:17px}.event-img{height:auto;aspect-ratio:16/9}.event-body{padding:16px}.event-body h3{font-size:20px}.image-place{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.event-img .image-glint{display:none!important}.nav{scroll-behavior:auto}}
+
+
+/* v16.2 unified refinements */
+.top{position:sticky!important;top:0!important;z-index:1000!important}
+.param-link{color:#e4d7ff;text-decoration:underline;text-decoration-color:#8f7bc4;text-underline-offset:3px}.param-link:hover{color:#fff}
+.geo-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.geo-tag{display:inline-block;font:14px/1.35 Arial,sans-serif!important;color:#dfd1ff;border:1px solid #6c5e98;border-radius:999px;padding:5px 10px;text-decoration:none}.geo-tag:hover{background:#29244d;border-color:var(--accent)}
+
+.top{position:sticky!important;top:0!important;z-index:1000!important}.param-link{color:#e4d7ff;text-decoration:underline;text-decoration-color:#8f7bc4;text-underline-offset:3px}.geo-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.geo-tag{font:14px/1.35 Arial,sans-serif!important;color:#dfd1ff;border:1px solid #6c5e98;border-radius:999px;padding:5px 10px;text-decoration:none}
+</style>
+<link data-site-v16-viewer-css="" href="../site-v15/photo-viewer.css" rel="stylesheet"/><link rel="stylesheet" href="../cosmic/assets/css/site-global-theme.css" data-site-global-theme="v16"><link rel="icon" type="image/svg+xml" href="../cosmic/assets/icons/site-mark.svg"><script defer src="../cosmic/assets/js/earth-half-hour-clock.js?v=17.3" data-earth-clock="v17.3"></script></head><body data-page="thematic-collection">
+<header class="top"><div class="wrap topin"><a class="brand" href="../cosmic/index.html"><span class="brandmark"></span><span>ИСТОРИЯ<br/>В КОСМОСНИМКАХ</span></a><nav class="nav"><a href="../cosmic/index.html">Главная</a><a href="index.html">Подборки</a><a data-current-calendar-link="" href="../cosmic/month-11.html">Календарь</a><a href="../cosmic/search.html">Поиск</a></nav><div aria-label="Организации проекта" class="v16-partner-logos"><a href="https://www.roscosmos.ru/" rel="noopener" target="_blank"><img alt="Роскосмос" src="../cosmic/assets/logos/roscosmos-horizontal.png"/></a><a href="https://russianspacesystems.ru/" rel="noopener" target="_blank"><img alt="Российские космические системы" src="../cosmic/assets/logos/rks-logo.png"/></a><a href="https://ntsomz.ru/" rel="noopener" target="_blank"><img alt="Научный центр оперативного мониторинга Земли" src="../cosmic/assets/logos/ntsomz-logo.png"/></a></div></div></header>
+<main class="wrap">
+<div class="breadcrumb"><a href="../cosmic/index.html">Главная</a> / Тематические подборки</div>
+<section class="hero"><div class="eyebrow">Космическая съёмка · 2026</div><h1>Тематические подборки</h1>
+<p class="lead">Отдельные галереи туристических объектов и крупнейших радиотелескопов.</p></section>
+<div class="theme-grid"><a class="theme-card" href="goroda-bolshogo-uralskogo-koltsa.html"><small>10 изображений</small><strong>Города Большого Уральского кольца</strong></a><a class="theme-card" href="goroda-zolotogo-koltsa.html"><small>9 изображений</small><strong>Города Золотого кольца</strong></a><a class="theme-card" href="goroda-serebryanogo-ozherelya.html"><small>19 изображений</small><strong>Города Серебряного ожерелья</strong></a><a class="theme-card" href="zagorodnye-usadby.html"><small>24 изображений</small><strong>Загородные усадьбы</strong></a><a class="theme-card" href="kreposti-i-kremli.html"><small>52 изображений</small><strong>Крепости и кремли</strong></a><a class="theme-card" href="monastyri.html"><small>17 изображений</small><strong>Монастыри России</strong></a><a class="theme-card" href="turisticheskie-krasoty-rossii.html"><small>106 изображений</small><strong>Туристические красоты России</strong></a><a class="theme-card" href="radio-telescopes.html"><small>40 изображений</small><strong>Крупнейшие радиотелескопы мира</strong></a></div>
+</main>
+<footer class="foot"><div class="wrap site-copyright">© Вся публикуемая информация принадлежит Госкорпорации «Роскосмос»</div></footer>
+</body></html>

@@ -1,0 +1,205 @@
+{
+  "version": "v16-clean-cosmic",
+  "source": "release/site-v15-next-iteration plus attached BIG_extraction_register (1).xlsx",
+  "asset_ref": "6d9d8c28d9f2bb6b20cc523089d4993ed883bd30",
+  "events": {
+    "imageCards": 899,
+    "originalCards": 898,
+    "workbookMetadataMapped": 898,
+    "workbookMetadataNotMatched": 0,
+    "originalMinUrlsSwitchedToGitHubBeforeTelegramReplace": 785,
+    "standardMinGitHubRawAfterTelegramReplace": 780,
+    "totalMinGitHubRawIncludingTelegram": 797,
+    "bigOnlyOrExistingBigKept": 113,
+    "minUnresolved": [],
+    "greenEnergyExcludedBySitePolicy": 17
+  },
+  "telegram": {
+    "inserted": 12,
+    "replaced": 5,
+    "totalImageUrls": 17,
+    "telegramMinRaw": [
+      "roscosmos_gk_10656_01.jpg",
+      "roscosmos_gk_15128_01.jpg",
+      "roscosmos_gk_15255_01.jpg",
+      "roscosmos_gk_15260_01.jpg",
+      "roscosmos_gk_11418_01.jpg",
+      "roscosmos_gk_16553_01.jpg",
+      "rogozin_do_2273_01.jpg",
+      "roscosmos_gk_9076_01.jpg",
+      "roscosmos_gk_9317_01.jpg",
+      "roscosmos_gk_9367_01.jpg",
+      "roscosmos_gk_9670_01.jpg",
+      "roscosmos_gk_12102_01.jpg",
+      "roscosmos_gk_12335_01.jpg",
+      "rogozin_do_2046_01.jpg",
+      "roscosmos_gk_9602_01.jpg",
+      "roscosmos_gk_14631_01.jpg",
+      "roscosmos_gk_7724_01.jpg"
+    ],
+    "newEvents": 12,
+    "replacedExistingEvents": 5
+  },
+  "unillustratedCalendarEvents": 0,
+  "collections": {
+    "goroda-bolshogo-uralskogo-koltsa.html": [
+      "Города Большого Уральского кольца",
+      10
+    ],
+    "goroda-zolotogo-koltsa.html": [
+      "Города Золотого кольца",
+      9
+    ],
+    "goroda-serebryanogo-ozherelya.html": [
+      "Города Серебряного ожерелья",
+      19
+    ],
+    "zagorodnye-usadby.html": [
+      "Загородные усадьбы",
+      24
+    ],
+    "kreposti-i-kremli.html": [
+      "Крепости и кремли",
+      52
+    ],
+    "monastyri.html": [
+      "Монастыри России",
+      17
+    ],
+    "turisticheskie-krasoty-rossii.html": [
+      "Туристические красоты России",
+      106
+    ],
+    "radio-telescopes.html": [
+      "Крупнейшие радиотелескопы мира",
+      40
+    ]
+  },
+  "themeImageCardsTotal": 277,
+  "searchPage": "cosmic/search.html",
+  "designVariantsRemoved": [
+    "orbital",
+    "roscosmos",
+    "comparison.html"
+  ],
+  "logos": {
+    "status": "integrated_from_user_confirmed_box_folder",
+    "required": [
+      "Роскосмос",
+      "РКС",
+      "НЦ ОМЗ"
+    ],
+    "files": [
+      "cosmic/assets/logos/roscosmos-horizontal.png",
+      "cosmic/assets/logos/rks-logo.png",
+      "cosmic/assets/logos/ntsomz-logo.png"
+    ],
+    "note": "Пользователь подтвердил актуальность файлов, переданных из Box: Сайт/Лого."
+  },
+  "github": {
+    "repository": "neofiter/history_dzz",
+    "base_branch": "release/site-v15-next-iteration",
+    "base_commit": "9bb17515310e0057f355e02a481db56447b1c35a",
+    "work_branch": "work/site-v16-clean-iteration",
+    "work_branch_head_at_stop": "6cd9ae0a098fc3998dece75005b589414ec1edc1",
+    "thematic_asset_commit": "6d9d8c28d9f2bb6b20cc523089d4993ed883bd30",
+    "manifest_update_commit": "31428ee8cc89f4cf357689c5e1bf950b2a765fdb",
+    "physical_collection_folder_merge": true,
+    "site_html_committed_to_github_work_branch": false,
+    "main_and_pages_changed": false,
+    "stop_state_commit": "6cd9ae0a098fc3998dece75005b589414ec1edc1",
+    "operation_log_commit": "610f63c09d6938af267a9adf1f9b4d0a1d178501",
+    "recovery_doc_commit": "115b62a060648adde63588fc2b7fb74dedd39708"
+  },
+  "qa": {
+    "method": "Static syntax, CSS parse, DOM structure, relative asset/link and site rule checks",
+    "html_pages": 24,
+    "javascript_files": 3,
+    "inline_scripts_checked": 38,
+    "thematic_cards": 277,
+    "event_photo_cards": 899,
+    "approved_object_captions": 23,
+    "gorodets_duplicate_cards_removed_from_display": 2,
+    "errors": 0,
+    "browser_end_to_end_test": "Not completed: Chromium navigation blocked by sandbox policy for localhost and file URLs.",
+    "stable_collection_card_anchors": 277,
+    "collection_cards_with_place_and_spacecraft_metadata": 277,
+    "thematic_search_deep_links": "Passed; search results link to exact collection card anchors",
+    "cards_with_location_line": 267,
+    "cards_with_spacecraft_line": 277,
+    "cards_with_instrument_line": 264,
+    "search_event_records": 899,
+    "search_calendar_event_difference": 0,
+    "search_layout": "one horizontal result card per row; image left, details right",
+    "approved_thematic_captions_status": "user-approved; applied to all 8 collection .lead paragraphs"
+  },
+  "outstanding": [
+    "Commit the completed local HTML/CSS/JS package to the GitHub work branch after review.",
+    "Run remote image and full browser checks in an environment that can access GitHub Raw and Roscosmos BIG URLs.",
+    "Production main/GitHub Pages remain unchanged; deployment requires a separate user decision."
+  ],
+  "followup": {
+    "appliedTo": "the actual supplied v16 COSMIC bundle",
+    "approvedObjectCaptions": 23,
+    "approvedCaptionSource": "source/approved-thematic-captions/Таблица_23_объекта_по_решениям.xlsx",
+    "gorodetsDisplayKept": "3379651204",
+    "gorodetsDuplicateIdsExcluded": [
+      "4002811887",
+      "6247623917"
+    ],
+    "gorodetsPhysicalAssetsDeleted": false,
+    "searchAndTagFiltersUpdated": true,
+    "homeSearchAddedBelowCarousel": true,
+    "backToTopAdded": true,
+    "collectionCardMetadataDisplayed": 277,
+    "collectionCardMetadataFields": [
+      "place",
+      "spacecraft",
+      "instrument"
+    ],
+    "collectionCardAnchorIds": 277,
+    "thematicSearchDeepLinks": true,
+    "thematicSearchLinkTarget": "../collections/{theme_slug}.html#image-{BIG_ID}",
+    "reproducibleScript": "tools/apply_thematic_card_details_v16.py"
+  },
+  "current_master_baseline": {
+    "package": "SITE_V16_MASTER_BASELINE_2026-12-09.zip",
+    "search_page": "cosmic/search.html",
+    "search_layout": "one horizontal result card per row; image left; details right",
+    "search_catalog": {
+      "events": 916,
+      "thematic": 277,
+      "total": 1193,
+      "embedded_in_html": true
+    },
+    "calendar_event_cards": 910,
+    "search_calendar_difference_to_reconcile": 6,
+    "all_future_corrections_start_from_full_site_master": true,
+    "qa_report": "SITE_V16_MASTER_BASELINE_QA_2026-12-09.json"
+  },
+  "v16_1": {
+    "approved_thematic_captions": 8,
+    "unillustrated_calendar_rows_removed": 5,
+    "unillustrated_calendar_rows_remaining": 0,
+    "date_of_shooting_displayed": false,
+    "cards_with_place_spacecraft_instrument_metadata": 277,
+    "calendar_search_delta": 0,
+    "status": "static_qa_passed_browser_review_blocked",
+    "six_illustrated_calendar_events_added": [
+      "event-2026-03-23-wmo",
+      "event-2026-04-04-bratislava",
+      "event-2026-04-04-los-angeles",
+      "event-2026-04-16-berlin-operation",
+      "event-2026-04-16-vilnius-university",
+      "event-2026-07-05-egypt-tomb"
+    ],
+    "calendar_search_difference_after_reconciliation": 0,
+    "calendar_event_cards": 899,
+    "search_event_records": 899,
+    "search_catalog_total": 1176,
+    "geographic_hashtags_kept": 122,
+    "single_image_hashtags_excluded": 3,
+    "green_energy_rows_remaining": 0,
+    "month_templates_unillustrated_code_remaining": 0
+  }
+}
