@@ -3,21 +3,26 @@ name: Import binary assets
 on:
   workflow_dispatch:
     inputs:
-      source_url:
-        description: "Одноразовая Dropbox download URL (не открывать заранее)"
-        required: true
-        type: string
-      source_sha256:
-        description: "SHA-256 исходного ZIP или отдельного файла"
-        required: true
-        type: string
       payload_type:
-        description: "Что передаётся"
+        description: "Тип передачи"
         required: true
         type: choice
         options:
           - zip
           - file
+          - zip_parts
+      source_url:
+        description: "Одноразовая HTTPS download URL для zip/file"
+        required: false
+        type: string
+      source_sha256:
+        description: "SHA-256 исходника (обязательно для zip/file; для zip_parts — если известен)"
+        required: false
+        type: string
+      parts_manifest:
+        description: "JSON-массив частей: [{"url":"https://...","sha1":"40 hex"}, ...] для zip_parts"
+        required: false
+        type: string
       destination_path:
         description: "Папка назначения в репозитории"
         required: true
@@ -51,26 +56,87 @@ jobs:
           ref: ${{ github.ref }}
           persist-credentials: true
 
-      - name: Download source and verify SHA-256
+      - name: Download source parts and verify checksums
         shell: bash
         env:
+          PAYLOAD_TYPE: ${{ inputs.payload_type }}
           SOURCE_URL: ${{ inputs.source_url }}
           EXPECTED_SHA256: ${{ inputs.source_sha256 }}
+          PARTS_MANIFEST: ${{ inputs.parts_manifest }}
         run: |
           set -euo pipefail
-          if [[ ! "$EXPECTED_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
-            echo "source_sha256 must contain exactly 64 hexadecimal characters." >&2
-            exit 1
-          fi
-          echo "::add-mask::$SOURCE_URL"
-          if [[ -z "$SOURCE_URL" ]]; then
-            echo "source_url is required." >&2
-            exit 1
-          fi
           mkdir -p "$RUNNER_TEMP/binary-import"
-          curl --fail --location --silent --show-error \
-            "$SOURCE_URL" --output "$RUNNER_TEMP/binary-import/source"
-          printf '%s  %s\n' "$EXPECTED_SHA256" "$RUNNER_TEMP/binary-import/source" | sha256sum --check
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, urllib.parse
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "binary-import"
+          target = root / "source"
+          kind = os.environ["PAYLOAD_TYPE"]
+          expected = (os.environ.get("EXPECTED_SHA256") or "").strip().lower()
+
+          def check_sha256(path):
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if not re.fullmatch(r"[0-9a-f]{64}", expected) or digest != expected:
+                  raise SystemExit(f"Source SHA-256 mismatch: got {digest}")
+              print(f"Source SHA-256 verified: {digest}")
+
+          def download(url, output):
+              parsed = urllib.parse.urlparse(url)
+              if parsed.scheme != "https" or not parsed.netloc:
+                  raise SystemExit("Only HTTPS download URLs are accepted.")
+              print(f"::add-mask::{url}")
+              subprocess.run(
+                  ["curl", "--proto", "=https", "--proto-redir", "=https",
+                   "--fail", "--location", "--silent", "--show-error",
+                   url, "--output", str(output)],
+                  check=True,
+              )
+
+          if kind in ("zip", "file"):
+              url = os.environ.get("SOURCE_URL") or ""
+              if not url or not expected:
+                  raise SystemExit("source_url and source_sha256 are required for zip/file.")
+              download(url, target)
+              check_sha256(target)
+          elif kind == "zip_parts":
+              raw = os.environ.get("PARTS_MANIFEST") or ""
+              try:
+                  parts = json.loads(raw)
+              except Exception as exc:
+                  raise SystemExit(f"parts_manifest is not valid JSON: {exc}")
+              if not isinstance(parts, list) or not 2 <= len(parts) <= 12:
+                  raise SystemExit("parts_manifest must contain 2 to 12 ordered parts.")
+              combined = root / "combined.zip"
+              digest = hashlib.sha256()
+              with combined.open("wb") as out:
+                  for index, item in enumerate(parts):
+                      if not isinstance(item, dict):
+                          raise SystemExit(f"Part {index} must be an object.")
+                      url = item.get("url", "")
+                      sha1 = str(item.get("sha1", "")).lower()
+                      if not re.fullmatch(r"[0-9a-f]{40}", sha1):
+                          raise SystemExit(f"Part {index} requires a 40-character SHA-1.")
+                      part_path = root / f"part_{index:02d}"
+                      download(url, part_path)
+                      actual = hashlib.sha1(part_path.read_bytes()).hexdigest()
+                      if actual != sha1:
+                          raise SystemExit(f"SHA-1 mismatch for part {index}: {actual}")
+                      with part_path.open("rb") as part:
+                          while True:
+                              chunk = part.read(1024 * 1024)
+                              if not chunk:
+                                  break
+                              out.write(chunk)
+                              digest.update(chunk)
+                      part_path.unlink()
+              combined.replace(target)
+              actual_sha256 = hashlib.sha256(target.read_bytes()).hexdigest()
+              if expected and actual_sha256 != expected:
+                  raise SystemExit(f"Combined archive SHA-256 mismatch: {actual_sha256}")
+              print(f"All {len(parts)} parts verified by SHA-1; combined archive SHA-256: {actual_sha256}")
+          else:
+              raise SystemExit("Unsupported payload_type.")
+          PY
 
       - name: Validate and stage payload
         shell: bash
@@ -82,18 +148,17 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import os, pathlib, shutil, stat, zipfile
+          import hashlib, os, pathlib, shutil, stat, zipfile
 
           source = pathlib.Path(os.environ["RUNNER_TEMP"]) / "binary-import" / "source"
           kind = os.environ["PAYLOAD_TYPE"]
           destination = os.environ["DESTINATION_PATH"]
           expected = int(os.environ.get("EXPECTED_FILE_COUNT") or "0")
           single_name = os.environ.get("SINGLE_FILE_NAME") or ""
-
           dest = pathlib.PurePosixPath(destination)
           if dest.is_absolute() or not dest.parts or any(p in ("", ".", "..") for p in dest.parts):
               raise SystemExit("Unsafe destination_path.")
-          if destination.startswith(".git/") or destination == ".git":
+          if destination == ".git" or destination.startswith(".git/"):
               raise SystemExit("Writing into .git is forbidden.")
 
           stage = pathlib.Path(os.environ["RUNNER_TEMP"]) / "binary-import" / "staged"
@@ -101,13 +166,15 @@ jobs:
 
           if kind == "file":
               name = pathlib.PurePosixPath(single_name)
-              if not single_name or name.is_absolute() or len(name.parts) != 1 or name.name in (".", ".."):
+              if not single_name or name.is_absolute() or len(name.parts) != 1 or name.name in (".", "..") or "\\" in single_name:
                   raise SystemExit("single_file_name must be a plain filename.")
+              if name.name == "IMPORT_SHA256SUMS.txt":
+                  raise SystemExit("Filename is reserved for the integrity manifest.")
               if source.stat().st_size > 90 * 1024 * 1024:
                   raise SystemExit("A single GitHub file must be smaller than 90 MiB.")
               shutil.copyfile(source, stage / name.name)
               files = [stage / name.name]
-          elif kind == "zip":
+          elif kind in ("zip", "zip_parts"):
               with zipfile.ZipFile(source) as archive:
                   bad = archive.testzip()
                   if bad:
@@ -116,15 +183,25 @@ jobs:
                   files = []
                   for info in archive.infolist():
                       raw = info.filename
+                      raw_parts = raw.split("/")
                       path = pathlib.PurePosixPath(raw)
                       mode = (info.external_attr >> 16) & 0xFFFF
-                      if path.is_absolute() or any(p in ("", ".", "..") for p in path.parts):
+                      if (
+                          path.is_absolute()
+                          or raw.startswith("/")
+                          or "\\" in raw
+                          or any(p in (".", "..") for p in raw_parts)
+                          or (raw_parts and ":" in raw_parts[0])
+                          or any(ord(ch) < 32 for ch in raw)
+                      ):
                           raise SystemExit(f"Unsafe ZIP path: {raw}")
                       if stat.S_ISLNK(mode):
                           raise SystemExit(f"ZIP symlink is not allowed: {raw}")
                       if info.is_dir():
                           continue
                       normalized = path.as_posix()
+                      if normalized == "IMPORT_SHA256SUMS.txt":
+                          raise SystemExit("ZIP contains reserved manifest path.")
                       if normalized in seen:
                           raise SystemExit(f"Duplicate ZIP path: {normalized}")
                       seen.add(normalized)
@@ -149,14 +226,14 @@ jobs:
               relative = item.relative_to(stage)
               target = output_root / relative
               target.parent.mkdir(parents=True, exist_ok=True)
-              data_hash = __import__("hashlib").sha256(item.read_bytes()).hexdigest()
+              digest = hashlib.sha256(item.read_bytes()).hexdigest()
               if target.exists():
-                  old_hash = __import__("hashlib").sha256(target.read_bytes()).hexdigest()
-                  if old_hash != data_hash:
+                  old_hash = hashlib.sha256(target.read_bytes()).hexdigest()
+                  if old_hash != digest:
                       raise SystemExit(f"Refusing to overwrite different existing file: {target}")
               else:
                   shutil.copyfile(item, target)
-              manifest.append(f"{data_hash}  {destination}/{relative.as_posix()}")
+              manifest.append(f"{digest}  {destination}/{relative.as_posix()}")
           (output_root / "IMPORT_SHA256SUMS.txt").write_text("\n".join(manifest) + "\n", encoding="utf-8")
           print(f"Validated and staged {len(files)} file(s) in {destination}.")
           PY
@@ -167,13 +244,13 @@ jobs:
           DESTINATION_PATH: ${{ inputs.destination_path }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DESTINATION_PATH"
           if [[ "$GITHUB_REF" != refs/heads/* || "$GITHUB_REF_NAME" == "main" ]]; then
             echo "Refusing to write to main or a non-branch ref. Select a dedicated working/release branch." >&2
             exit 1
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$DESTINATION_PATH"
           if git diff --cached --quiet; then
             echo "No changes: all destination files already match."
           else
@@ -189,7 +266,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, os, pathlib, subprocess, time, urllib.error, urllib.request
+          import hashlib, os, pathlib, time, urllib.request
 
           root = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / os.environ["DESTINATION_PATH"]
           branch = os.environ["GITHUB_REF_NAME"]
