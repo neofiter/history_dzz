@@ -107,6 +107,53 @@ jobs:
         run: |
           set -euo pipefail
           rsync -a "$RUNNER_TEMP/site-v17.3-extract/" "$GITHUB_WORKSPACE/"
+          mkdir -p release-inbox/v17.3
+          tar -cJf release-inbox/v17.3/site-source-v17.3.tar.xz -C "$RUNNER_TEMP/site-v17.3-extract" .
+          xz -t release-inbox/v17.3/site-source-v17.3.tar.xz
+          tar -tJf release-inbox/v17.3/site-source-v17.3.tar.xz | grep -q '^\./index.html
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No site changes detected."
+          else
+            git commit -m "Publish verified V17.3.2 site build"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+          echo "Release commit: $(git rev-parse HEAD)"
+          test ! -e .github/import-v173-trigger.json
+
+      - name: Verify release tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f cosmic/tag-filter-v16.js
+          test -f collections/goroda-zolotogo-koltsa.html
+          test ! -e .github/import-v173-trigger.json
+          echo "Release site files present; temporary trigger file removed from branch."
+
+          tar -tJf release-inbox/v17.3/site-source-v17.3.tar.xz | grep -q '^\./cosmic/index.html
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No site changes detected."
+          else
+            git commit -m "Publish verified V17.3.2 site build"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+          echo "Release commit: $(git rev-parse HEAD)"
+          test ! -e .github/import-v173-trigger.json
+
+      - name: Verify release tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f cosmic/tag-filter-v16.js
+          test -f collections/goroda-zolotogo-koltsa.html
+          test ! -e .github/import-v173-trigger.json
+          echo "Release site files present; temporary trigger file removed from branch."
+
           rm -f .github/import-v173-trigger.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
