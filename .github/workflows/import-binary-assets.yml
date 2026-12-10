@@ -20,7 +20,7 @@ on:
         required: false
         type: string
       parts_manifest:
-        description: "JSON-массив частей: [{"url":"https://...","sha1":"40 hex"}, ...] для zip_parts"
+        description: 'JSON-массив частей: [{"url":"https://...","sha1":"40 hex"}, ...] для zip_parts'
         required: false
         type: string
       destination_path:
