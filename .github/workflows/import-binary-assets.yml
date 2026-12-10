@@ -1,0 +1,216 @@
+name: Import binary assets from Dropbox
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "Одноразовая Dropbox download URL (не открывать заранее)"
+        required: true
+        type: string
+      source_sha256:
+        description: "SHA-256 исходного ZIP или отдельного файла"
+        required: true
+        type: string
+      payload_type:
+        description: "Что передаётся"
+        required: true
+        type: choice
+        options:
+          - zip
+          - file
+      destination_path:
+        description: "Папка назначения в репозитории"
+        required: true
+        default: "assets/imported"
+        type: string
+      expected_file_count:
+        description: "Ожидаемое число файлов для ZIP (0 — не проверять)"
+        required: false
+        default: "0"
+        type: string
+      single_file_name:
+        description: "Имя файла, если payload_type=file"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: binary-import-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: true
+
+      - name: Download source and verify SHA-256
+        shell: bash
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          EXPECTED_SHA256: ${{ inputs.source_sha256 }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$EXPECTED_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
+            echo "source_sha256 must contain exactly 64 hexadecimal characters." >&2
+            exit 1
+          fi
+          echo "::add-mask::$SOURCE_URL"
+          if [[ -z "$SOURCE_URL" ]]; then
+            echo "source_url is required." >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/binary-import"
+          curl --fail --location --silent --show-error \
+            "$SOURCE_URL" --output "$RUNNER_TEMP/binary-import/source"
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$RUNNER_TEMP/binary-import/source" | sha256sum --check
+
+      - name: Validate and stage payload
+        shell: bash
+        env:
+          PAYLOAD_TYPE: ${{ inputs.payload_type }}
+          DESTINATION_PATH: ${{ inputs.destination_path }}
+          EXPECTED_FILE_COUNT: ${{ inputs.expected_file_count }}
+          SINGLE_FILE_NAME: ${{ inputs.single_file_name }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, shutil, stat, zipfile
+
+          source = pathlib.Path(os.environ["RUNNER_TEMP"]) / "binary-import" / "source"
+          kind = os.environ["PAYLOAD_TYPE"]
+          destination = os.environ["DESTINATION_PATH"]
+          expected = int(os.environ.get("EXPECTED_FILE_COUNT") or "0")
+          single_name = os.environ.get("SINGLE_FILE_NAME") or ""
+
+          dest = pathlib.PurePosixPath(destination)
+          if dest.is_absolute() or not dest.parts or any(p in ("", ".", "..") for p in dest.parts):
+              raise SystemExit("Unsafe destination_path.")
+          if destination.startswith(".git/") or destination == ".git":
+              raise SystemExit("Writing into .git is forbidden.")
+
+          stage = pathlib.Path(os.environ["RUNNER_TEMP"]) / "binary-import" / "staged"
+          stage.mkdir(parents=True, exist_ok=True)
+
+          if kind == "file":
+              name = pathlib.PurePosixPath(single_name)
+              if not single_name or name.is_absolute() or len(name.parts) != 1 or name.name in (".", ".."):
+                  raise SystemExit("single_file_name must be a plain filename.")
+              if source.stat().st_size > 90 * 1024 * 1024:
+                  raise SystemExit("A single GitHub file must be smaller than 90 MiB.")
+              shutil.copyfile(source, stage / name.name)
+              files = [stage / name.name]
+          elif kind == "zip":
+              with zipfile.ZipFile(source) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"ZIP CRC validation failed: {bad}")
+                  seen = set()
+                  files = []
+                  for info in archive.infolist():
+                      raw = info.filename
+                      path = pathlib.PurePosixPath(raw)
+                      mode = (info.external_attr >> 16) & 0xFFFF
+                      if path.is_absolute() or any(p in ("", ".", "..") for p in path.parts):
+                          raise SystemExit(f"Unsafe ZIP path: {raw}")
+                      if stat.S_ISLNK(mode):
+                          raise SystemExit(f"ZIP symlink is not allowed: {raw}")
+                      if info.is_dir():
+                          continue
+                      normalized = path.as_posix()
+                      if normalized in seen:
+                          raise SystemExit(f"Duplicate ZIP path: {normalized}")
+                      seen.add(normalized)
+                      if info.file_size > 90 * 1024 * 1024:
+                          raise SystemExit(f"File exceeds GitHub's safe per-file limit: {normalized}")
+                      target = stage.joinpath(*path.parts)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with archive.open(info) as src, target.open("xb") as dst:
+                          shutil.copyfileobj(src, dst)
+                      files.append(target)
+              if not files:
+                  raise SystemExit("ZIP contains no files.")
+              if expected and len(files) != expected:
+                  raise SystemExit(f"Expected {expected} files, extracted {len(files)}.")
+          else:
+              raise SystemExit("Unsupported payload_type.")
+
+          output_root = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / destination
+          output_root.mkdir(parents=True, exist_ok=True)
+          manifest = []
+          for item in files:
+              relative = item.relative_to(stage)
+              target = output_root / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              data_hash = __import__("hashlib").sha256(item.read_bytes()).hexdigest()
+              if target.exists():
+                  old_hash = __import__("hashlib").sha256(target.read_bytes()).hexdigest()
+                  if old_hash != data_hash:
+                      raise SystemExit(f"Refusing to overwrite different existing file: {target}")
+              else:
+                  shutil.copyfile(item, target)
+              manifest.append(f"{data_hash}  {destination}/{relative.as_posix()}")
+          (output_root / "IMPORT_SHA256SUMS.txt").write_text("\n".join(manifest) + "\n", encoding="utf-8")
+          print(f"Validated and staged {len(files)} file(s) in {destination}.")
+          PY
+
+      - name: Commit and push to selected branch
+        shell: bash
+        env:
+          DESTINATION_PATH: ${{ inputs.destination_path }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$DESTINATION_PATH"
+          if git diff --cached --quiet; then
+            echo "No changes: all destination files already match."
+          else
+            git commit -m "Import verified binary assets"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+          echo "Import commit: $(git rev-parse HEAD)"
+
+      - name: Verify published Raw URLs
+        shell: bash
+        env:
+          DESTINATION_PATH: ${{ inputs.destination_path }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, pathlib, subprocess, time, urllib.error, urllib.request
+
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / os.environ["DESTINATION_PATH"]
+          branch = os.environ["GITHUB_REF_NAME"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          checked = 0
+          for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name != "IMPORT_SHA256SUMS.txt"):
+              rel = path.relative_to(pathlib.Path(os.environ["GITHUB_WORKSPACE"])).as_posix()
+              url = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}"
+              expected = hashlib.sha256(path.read_bytes()).hexdigest()
+              last_error = None
+              for attempt in range(8):
+                  try:
+                      with urllib.request.urlopen(url, timeout=20) as response:
+                          actual = hashlib.sha256(response.read()).hexdigest()
+                      if actual != expected:
+                          raise RuntimeError(f"SHA-256 mismatch at Raw URL: {url}")
+                      last_error = None
+                      break
+                  except Exception as exc:
+                      last_error = exc
+                      time.sleep(3)
+              if last_error:
+                  raise SystemExit(f"Raw URL verification failed for {rel}: {last_error}")
+              checked += 1
+          if checked == 0:
+              raise SystemExit("No imported files found for Raw URL verification.")
+          print(f"Verified {checked} public Raw URL(s) against local SHA-256.")
+          PY
