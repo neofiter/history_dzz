@@ -1,0 +1,38 @@
+name: Inspect v16.4 source package
+on:
+  push:
+    branches:
+      - release/site-v16.5-earth-half-hourly
+    paths:
+      - "v164-source-import.json"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Download and inspect v16.4 backup
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          m=json.loads(pathlib.Path("v164-source-import.json").read_text())
+          p=m["package"]
+          subprocess.run(["curl","--fail","--location","--silent","--show-error","--proto","=https","--proto-redir","=https",p["url"],"-o","v16.4.zip"],check=True)
+          if pathlib.Path("v16.4.zip").stat().st_size != p["size"]:
+              raise SystemExit("Source ZIP size mismatch")
+          PY
+          unzip -t v16.4.zip
+          mkdir source
+          unzip -q v16.4.zip -d source
+          find source -maxdepth 3 -type f | sort > source-files.txt
+          zip -qr v16.4-inspection.zip source source-files.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v16.4-inspection
+          path: v16.4-inspection.zip
+          retention-days: 1
