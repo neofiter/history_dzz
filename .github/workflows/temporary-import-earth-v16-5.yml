@@ -1,0 +1,144 @@
+name: Temporary import Earth half-hour frames v16.5 from Box
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/v16_5_earth_import_trigger.json
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: contains(github.event.head_commit.added, '.github/v16_5_earth_import_trigger.json')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Download the two original Box archive volumes
+        shell: bash
+        env:
+          BOX_Z01_URL: __BOX_Z01_URL__
+          BOX_ZIP_URL: __BOX_ZIP_URL__
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/earth-source
+          echo "::add-mask::$BOX_Z01_URL"
+          echo "::add-mask::$BOX_ZIP_URL"
+          curl --fail --location --silent --show-error --retry 1 "$BOX_Z01_URL" --output /tmp/earth-source/earth.z01
+          curl --fail --location --silent --show-error --retry 1 "$BOX_ZIP_URL" --output /tmp/earth-source/earth.zip
+          echo "8ac2649d80888fa44942ad49d6520309ab9ee0fb423c38ea724d6dfdffffc231  /tmp/earth-source/earth.z01" | sha256sum --check
+          echo "63487b148c78d6ecf53e74146ec7cb391be211f368c1227402aa7200d6f3e285  /tmp/earth-source/earth.zip" | sha256sum --check
+
+      - name: Rebuild multipart ZIP and verify 48 PNG frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/earth-source
+          zip -FF earth.zip --out earth-fixed.zip
+          unzip -t earth-fixed.zip
+          python3 - <<'PY'
+          import csv, hashlib, pathlib, struct, zipfile
+          archive = pathlib.Path("/tmp/earth-source/earth-fixed.zip")
+          stage = pathlib.Path("/tmp/earth-stage")
+          stage.mkdir(parents=True, exist_ok=True)
+          expected = [f"{h:02d}{m:02d}.png" for h in range(24) for m in (0, 30)]
+          with zipfile.ZipFile(archive) as zf:
+              names = zf.namelist()
+              if len(names) != 48 or set(names) != set(expected):
+                  raise SystemExit(f"Expected exactly 48 half-hour frames; found {len(names)} entries")
+              rows = []
+              for name in expected:
+                  data = zf.read(name)
+                  if not data.startswith(bytes.fromhex("89504e470d0a1a0a")):
+                      raise SystemExit(f"Invalid PNG signature: {name}")
+                  if data[12:16] != b"IHDR":
+                      raise SystemExit(f"Missing PNG IHDR: {name}")
+                  width, height = struct.unpack(">II", data[16:24])
+                  bit_depth, color_type = data[24], data[25]
+                  if (width, height, bit_depth, color_type) != (2000, 2000, 8, 6):
+                      raise SystemExit(f"Unexpected image format for {name}: {(width,height,bit_depth,color_type)}")
+                  (stage / name).write_bytes(data)
+                  digest = hashlib.sha256(data).hexdigest()
+                  local_time = name[:2] + ":" + name[2:4]
+                  gh_path = "assets/earth/half-hour/" + name
+                  raw_url = "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/" + gh_path
+                  rows.append([local_time, name, gh_path, raw_url, len(data), digest])
+          with (stage / "earth_frames.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+              writer = csv.writer(stream)
+              writer.writerow(["local_device_time","filename","github_path","github_raw_url","size_bytes","sha256"])
+              writer.writerows(rows)
+          (stage / "README.md").write_text(
+              "# Earth half-hour frames — v16.5\n\n"
+              "48 original PNG frames, one for each local-device half-hour (HHMM.png). "
+              "The site selects the current frame at :00 and :30.\n",
+              encoding="utf-8"
+          )
+          print("Verified 48 PNG frames: 2000x2000, 8-bit RGBA.")
+          print("Generated catalog manifest with 48 direct GitHub Raw URLs.")
+          PY
+
+      - name: Commit only the Earth image catalog to the release branch
+        shell: bash
+        env:
+          TARGET_BRANCH: release/site-v16.5-earth-half-hourly
+        run: |
+          set -euo pipefail
+          git fetch origin "$TARGET_BRANCH"
+          git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+          mkdir -p assets/earth/half-hour
+          for path in /tmp/earth-stage/*.png /tmp/earth-stage/earth_frames.csv /tmp/earth-stage/README.md; do
+            name="$(basename "$path")"
+            target="assets/earth/half-hour/$name"
+            if [[ -f "$target" ]] && ! cmp -s "$path" "$target"; then
+              echo "Refusing to overwrite different existing file: $target" >&2
+              exit 1
+            fi
+            cp "$path" "$target"
+          done
+          git add assets/earth/half-hour
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add Earth half-hour frames for site v16.5"
+            git push origin HEAD:"$TARGET_BRANCH"
+          else
+            echo "All Earth catalog files already match."
+          fi
+          count="$(git ls-files 'assets/earth/half-hour/*.png' | wc -l)"
+          test "$count" -eq 48
+          echo "Earth image catalog count: $count"
+          echo "Catalog commit: $(git rev-parse HEAD)"
+
+  cleanup:
+    if: always() && contains(github.event.head_commit.added, '.github/v16_5_earth_import_trigger.json')
+    needs: import
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main and remove the temporary public transfer workflow
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Remove one-time workflow and trigger
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git reset --hard origin/main
+          rm -f .github/workflows/temporary-import-earth-v16-5.yml .github/v16_5_earth_import_trigger.json
+          git add -A .github
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Remove one-time Earth import trigger and workflow"
+            git push origin HEAD:main
+          fi
+          echo "Temporary workflow and trigger removed from the current main tree. The commit containing the signed URLs remains in public Git history."
