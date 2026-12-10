@@ -1,0 +1,78 @@
+name: Import Earth half-hour frames from Box
+
+on:
+  push:
+    branches:
+      - release/site-v16.5-earth-half-hourly
+    paths:
+      - "box-import.json"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.event.head_commit.message == 'Queue one-time Box import'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - name: Download one-time Box parts and verify SHA-1
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, hashlib, subprocess, pathlib
+          m=json.loads(pathlib.Path("box-import.json").read_text())
+          out=pathlib.Path("joined.zip")
+          with out.open("wb") as dst:
+              for i,p in enumerate(m["parts"]):
+                  tmp=pathlib.Path(f"part-{i}.bin")
+                  subprocess.run(["curl","--fail","--location","--silent","--show-error","--proto","=https","--proto-redir","=https",p["url"],"-o",str(tmp)],check=True)
+                  got=hashlib.sha1(tmp.read_bytes()).hexdigest()
+                  if got != p["sha1"]: raise SystemExit(f"SHA-1 mismatch for part {i}: {got}")
+                  with tmp.open("rb") as src:
+                      while True:
+                          b=src.read(1024*1024)
+                          if not b: break
+                          dst.write(b)
+                  tmp.unlink()
+          print("Both Box parts downloaded and SHA-1 verified.")
+          PY
+      - name: Extract and validate 48 PNG frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/earth/half-hour
+          python3 - <<'PY'
+          import zipfile, pathlib, re
+          z=zipfile.ZipFile("joined.zip")
+          bad=z.testzip()
+          if bad: raise SystemExit(f"ZIP CRC failure: {bad}")
+          names=[]
+          for i in z.infolist():
+              if i.is_dir(): continue
+              n=pathlib.PurePosixPath(i.filename)
+              if n.is_absolute() or ".." in n.parts or len(n.parts)!=1: raise SystemExit(f"Unsafe archive path: {i.filename}")
+              if not re.fullmatch(r"(?:[01][0-9]|2[0-3])(?:00|30)\.png", n.name): raise SystemExit(f"Unexpected frame name: {n.name}")
+              if i.file_size > 20*1024*1024: raise SystemExit(f"Unexpected large file: {n.name}")
+              with z.open(i) as src, open(pathlib.Path("assets/earth/half-hour")/n.name,"xb") as dst:
+                  dst.write(src.read())
+              names.append(n.name)
+          expected=[f"{h:02d}{m:02d}.png" for h in range(24) for m in (0,30)]
+          if sorted(names)!=expected: raise SystemExit(f"Expected 48 frames, found {len(names)}")
+          print("Validated all 48 half-hour frames.")
+          PY
+      - name: Remove one-time manifest and commit assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f box-import.json joined.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- assets/earth/half-hour box-import.json joined.zip
+          git commit -m "Import Earth half-hour frames from Box"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
