@@ -1,0 +1,295 @@
+{
+  "timezone": "visitor-local",
+  "interval_minutes": 30,
+  "count": 48,
+  "frames": [
+    {
+      "time": "0000",
+      "file": "0000.png",
+      "path": "assets/earth/half-hour/0000.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0000.png"
+    },
+    {
+      "time": "0030",
+      "file": "0030.png",
+      "path": "assets/earth/half-hour/0030.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0030.png"
+    },
+    {
+      "time": "0100",
+      "file": "0100.png",
+      "path": "assets/earth/half-hour/0100.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0100.png"
+    },
+    {
+      "time": "0130",
+      "file": "0130.png",
+      "path": "assets/earth/half-hour/0130.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0130.png"
+    },
+    {
+      "time": "0200",
+      "file": "0200.png",
+      "path": "assets/earth/half-hour/0200.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0200.png"
+    },
+    {
+      "time": "0230",
+      "file": "0230.png",
+      "path": "assets/earth/half-hour/0230.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0230.png"
+    },
+    {
+      "time": "0300",
+      "file": "0300.png",
+      "path": "assets/earth/half-hour/0300.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0300.png"
+    },
+    {
+      "time": "0330",
+      "file": "0330.png",
+      "path": "assets/earth/half-hour/0330.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0330.png"
+    },
+    {
+      "time": "0400",
+      "file": "0400.png",
+      "path": "assets/earth/half-hour/0400.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0400.png"
+    },
+    {
+      "time": "0430",
+      "file": "0430.png",
+      "path": "assets/earth/half-hour/0430.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0430.png"
+    },
+    {
+      "time": "0500",
+      "file": "0500.png",
+      "path": "assets/earth/half-hour/0500.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0500.png"
+    },
+    {
+      "time": "0530",
+      "file": "0530.png",
+      "path": "assets/earth/half-hour/0530.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0530.png"
+    },
+    {
+      "time": "0600",
+      "file": "0600.png",
+      "path": "assets/earth/half-hour/0600.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0600.png"
+    },
+    {
+      "time": "0630",
+      "file": "0630.png",
+      "path": "assets/earth/half-hour/0630.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0630.png"
+    },
+    {
+      "time": "0700",
+      "file": "0700.png",
+      "path": "assets/earth/half-hour/0700.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0700.png"
+    },
+    {
+      "time": "0730",
+      "file": "0730.png",
+      "path": "assets/earth/half-hour/0730.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0730.png"
+    },
+    {
+      "time": "0800",
+      "file": "0800.png",
+      "path": "assets/earth/half-hour/0800.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0800.png"
+    },
+    {
+      "time": "0830",
+      "file": "0830.png",
+      "path": "assets/earth/half-hour/0830.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0830.png"
+    },
+    {
+      "time": "0900",
+      "file": "0900.png",
+      "path": "assets/earth/half-hour/0900.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0900.png"
+    },
+    {
+      "time": "0930",
+      "file": "0930.png",
+      "path": "assets/earth/half-hour/0930.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/0930.png"
+    },
+    {
+      "time": "1000",
+      "file": "1000.png",
+      "path": "assets/earth/half-hour/1000.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1000.png"
+    },
+    {
+      "time": "1030",
+      "file": "1030.png",
+      "path": "assets/earth/half-hour/1030.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1030.png"
+    },
+    {
+      "time": "1100",
+      "file": "1100.png",
+      "path": "assets/earth/half-hour/1100.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1100.png"
+    },
+    {
+      "time": "1130",
+      "file": "1130.png",
+      "path": "assets/earth/half-hour/1130.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1130.png"
+    },
+    {
+      "time": "1200",
+      "file": "1200.png",
+      "path": "assets/earth/half-hour/1200.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1200.png"
+    },
+    {
+      "time": "1230",
+      "file": "1230.png",
+      "path": "assets/earth/half-hour/1230.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1230.png"
+    },
+    {
+      "time": "1300",
+      "file": "1300.png",
+      "path": "assets/earth/half-hour/1300.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1300.png"
+    },
+    {
+      "time": "1330",
+      "file": "1330.png",
+      "path": "assets/earth/half-hour/1330.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1330.png"
+    },
+    {
+      "time": "1400",
+      "file": "1400.png",
+      "path": "assets/earth/half-hour/1400.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1400.png"
+    },
+    {
+      "time": "1430",
+      "file": "1430.png",
+      "path": "assets/earth/half-hour/1430.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1430.png"
+    },
+    {
+      "time": "1500",
+      "file": "1500.png",
+      "path": "assets/earth/half-hour/1500.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1500.png"
+    },
+    {
+      "time": "1530",
+      "file": "1530.png",
+      "path": "assets/earth/half-hour/1530.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1530.png"
+    },
+    {
+      "time": "1600",
+      "file": "1600.png",
+      "path": "assets/earth/half-hour/1600.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1600.png"
+    },
+    {
+      "time": "1630",
+      "file": "1630.png",
+      "path": "assets/earth/half-hour/1630.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1630.png"
+    },
+    {
+      "time": "1700",
+      "file": "1700.png",
+      "path": "assets/earth/half-hour/1700.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1700.png"
+    },
+    {
+      "time": "1730",
+      "file": "1730.png",
+      "path": "assets/earth/half-hour/1730.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1730.png"
+    },
+    {
+      "time": "1800",
+      "file": "1800.png",
+      "path": "assets/earth/half-hour/1800.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1800.png"
+    },
+    {
+      "time": "1830",
+      "file": "1830.png",
+      "path": "assets/earth/half-hour/1830.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1830.png"
+    },
+    {
+      "time": "1900",
+      "file": "1900.png",
+      "path": "assets/earth/half-hour/1900.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1900.png"
+    },
+    {
+      "time": "1930",
+      "file": "1930.png",
+      "path": "assets/earth/half-hour/1930.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/1930.png"
+    },
+    {
+      "time": "2000",
+      "file": "2000.png",
+      "path": "assets/earth/half-hour/2000.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2000.png"
+    },
+    {
+      "time": "2030",
+      "file": "2030.png",
+      "path": "assets/earth/half-hour/2030.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2030.png"
+    },
+    {
+      "time": "2100",
+      "file": "2100.png",
+      "path": "assets/earth/half-hour/2100.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2100.png"
+    },
+    {
+      "time": "2130",
+      "file": "2130.png",
+      "path": "assets/earth/half-hour/2130.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2130.png"
+    },
+    {
+      "time": "2200",
+      "file": "2200.png",
+      "path": "assets/earth/half-hour/2200.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2200.png"
+    },
+    {
+      "time": "2230",
+      "file": "2230.png",
+      "path": "assets/earth/half-hour/2230.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2230.png"
+    },
+    {
+      "time": "2300",
+      "file": "2300.png",
+      "path": "assets/earth/half-hour/2300.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2300.png"
+    },
+    {
+      "time": "2330",
+      "file": "2330.png",
+      "path": "assets/earth/half-hour/2330.png",
+      "url": "https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/2330.png"
+    }
+  ]
+}
