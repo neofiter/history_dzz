@@ -6,6 +6,7 @@ on:
     paths:
       - site-source.zip
       - site-source-v13-full.tar.xz
+      - release-inbox/v17.3/site-source-v17.3.tar.xz
       - assets/min/**
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
@@ -31,7 +32,10 @@ jobs:
       - name: Prepare site from release archive
         run: |
           mkdir -p _site
-          if [ -f site-source-v13-full.tar.xz ]; then
+          if [ -f release-inbox/v17.3/site-source-v17.3.tar.xz ]; then
+            xz -t release-inbox/v17.3/site-source-v17.3.tar.xz
+            tar -xJf release-inbox/v17.3/site-source-v17.3.tar.xz -C _site
+          elif [ -f site-source-v13-full.tar.xz ]; then
             xz -t site-source-v13-full.tar.xz
             tar -xJf site-source-v13-full.tar.xz -C _site
           elif [ -f site-source.zip ]; then
