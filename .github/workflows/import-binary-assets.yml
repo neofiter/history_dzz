@@ -1,4 +1,4 @@
-name: Import binary assets from Dropbox
+name: Import binary assets
 
 on:
   workflow_dispatch:
@@ -170,6 +170,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$DESTINATION_PATH"
+          if [[ "$GITHUB_REF" != refs/heads/* || "$GITHUB_REF_NAME" == "main" ]]; then
+            echo "Refusing to write to main or a non-branch ref. Select a dedicated working/release branch." >&2
+            exit 1
+          fi
           if git diff --cached --quiet; then
             echo "No changes: all destination files already match."
           else
