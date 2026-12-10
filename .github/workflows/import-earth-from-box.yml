@@ -59,7 +59,8 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf box-import.json Сутки.z01 Сутки.zip extracted
-          git add -A -- assets/earth/half-hour box-import.json
+          git add -A -- assets/earth/half-hour
+          if git ls-files --error-unmatch box-import.json >/dev/null 2>&1; then git rm -f -- box-import.json; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Import Earth half-hour frames from Box"
