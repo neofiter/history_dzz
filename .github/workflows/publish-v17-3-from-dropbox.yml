@@ -1,0 +1,132 @@
+name: Publish V17.3 site from Dropbox (temporary commit trigger)
+
+on:
+  push:
+    branches:
+      - release/site-v17.3-earth-clock
+    paths:
+      - .github/import-v173-trigger.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-v17-3-dropbox
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: \${{ github.event.deleted == false && (contains(github.event.head_commit.added, '.github/import-v173-trigger.json') || contains(github.event.head_commit.modified, '.github/import-v173-trigger.json')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout release branch
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Read and mask one-time Dropbox URL
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, re, urllib.parse
+          p = pathlib.Path(".github/import-v173-trigger.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          url = d.get("url", "")
+          expected = str(d.get("sha256", "")).lower()
+          if not re.fullmatch(r"[0-9a-f]{64}", expected):
+              raise SystemExit("Invalid SHA-256 in trigger manifest.")
+          u = urllib.parse.urlparse(url)
+          host = (u.hostname or "").lower()
+          if u.scheme != "https" or not (host.endswith("dropboxusercontent.com") or host == "dropbox.com" or host.endswith(".dropbox.com")):
+              raise SystemExit("Trigger URL is not an HTTPS Dropbox download URL.")
+          print(f"::add-mask::{url}")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              f.write("SOURCE_URL=" + url + "\n")
+              f.write("EXPECTED_SHA256=" + expected + "\n")
+          print("Trigger manifest validated; bearer URL masked.")
+          PY
+
+      - name: Download archive once and verify SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' "$SOURCE_URL" -o "$RUNNER_TEMP/site-v17.3.zip"
+          actual="$(sha256sum "$RUNNER_TEMP/site-v17.3.zip" | awk '{print $1}')"
+          if [[ "$actual" != "$EXPECTED_SHA256" ]]; then
+            echo "Archive SHA-256 mismatch: $actual" >&2
+            exit 1
+          fi
+          echo "Archive SHA-256 verified: $actual"
+
+      - name: Validate ZIP and extract site-v16 payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, zipfile, stat, shutil, os
+          archive = pathlib.Path(os.environ["RUNNER_TEMP"]) / "site-v17.3.zip"
+          work = pathlib.Path(os.environ["RUNNER_TEMP"]) / "site-v17.3-extract"
+          expected_prefix = "SITE_V17_3_EARTH_CLOCK_IMMEDIATE_2026-12-10/"
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              names = z.namelist()
+              if not names or any(not n.startswith(expected_prefix) for n in names):
+                  raise SystemExit("Unexpected ZIP root structure.")
+              for info in z.infolist():
+                  raw = info.filename
+                  p = pathlib.PurePosixPath(raw)
+                  mode = (info.external_attr >> 16) & 0xffff
+                  if p.is_absolute() or "\\" in raw or any(x in ("..", ".") for x in p.parts) or stat.S_ISLNK(mode):
+                      raise SystemExit(f"Unsafe ZIP member: {raw}")
+              site_prefix = expected_prefix + "site-v16/"
+              selected = [i for i in z.infolist() if i.filename.startswith(site_prefix) and not i.is_dir()]
+              if not selected:
+                  raise SystemExit("No site-v16 files found in ZIP.")
+              for info in selected:
+                  rel = pathlib.PurePosixPath(info.filename[len(site_prefix):])
+                  target = work.joinpath(*rel.parts)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as src, target.open("xb") as dst:
+                      shutil.copyfileobj(src, dst)
+          required = ["index.html", "cosmic/tag-filter-v16.js", "collections/goroda-zolotogo-koltsa.html"]
+          missing = [x for x in required if not (work / x).is_file()]
+          if missing:
+              raise SystemExit("Missing required site files: " + ", ".join(missing))
+          html = list(work.rglob("*.html"))
+          if len(html) < 20:
+              raise SystemExit(f"Unexpectedly few HTML pages: {len(html)}")
+          print(f"Validated ZIP; staged {sum(1 for p in work.rglob('*') if p.is_file())} site files and {len(html)} HTML pages.")
+          PY
+
+      - name: Replace release branch site files and remove public trigger
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -a "$RUNNER_TEMP/site-v17.3-extract/" "$GITHUB_WORKSPACE/"
+          rm -f .github/import-v173-trigger.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No site changes detected."
+          else
+            git commit -m "Publish verified V17.3.2 site build"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+          echo "Release commit: $(git rev-parse HEAD)"
+          test ! -e .github/import-v173-trigger.json
+
+      - name: Verify release tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f cosmic/tag-filter-v16.js
+          test -f collections/goroda-zolotogo-koltsa.html
+          test ! -e .github/import-v173-trigger.json
+          echo "Release site files present; temporary trigger file removed from branch."
