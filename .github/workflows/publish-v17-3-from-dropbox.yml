@@ -110,7 +110,16 @@ jobs:
           mkdir -p release-inbox/v17.3
           tar -cJf release-inbox/v17.3/site-source-v17.3.tar.xz -C "$RUNNER_TEMP/site-v17.3-extract" .
           xz -t release-inbox/v17.3/site-source-v17.3.tar.xz
-          tar -tJf release-inbox/v17.3/site-source-v17.3.tar.xz | grep -q '^\./index.html
+          python3 - <<'PY'
+          import tarfile
+          p = "release-inbox/v17.3/site-source-v17.3.tar.xz"
+          with tarfile.open(p, "r:xz") as t:
+              names = set(t.getnames())
+          required = {"./index.html", "./cosmic/index.html"}
+          if not required.issubset(names):
+              raise SystemExit("Deployment TAR is missing required site entry points.")
+          print("Deployment TAR structure verified.")
+          PY
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
