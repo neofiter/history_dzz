@@ -16,14 +16,14 @@ concurrency:
 
 jobs:
   publish:
-    if: \${{ github.event.deleted == false && (contains(github.event.head_commit.added, '.github/import-v173-trigger.json') || contains(github.event.head_commit.modified, '.github/import-v173-trigger.json')) }}
+    if: ${{ github.event.deleted == false && (contains(github.event.head_commit.added, '.github/import-v173-trigger.json') || contains(github.event.head_commit.modified, '.github/import-v173-trigger.json')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout release branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
           persist-credentials: true
 
       - name: Read and mask one-time Dropbox URL
