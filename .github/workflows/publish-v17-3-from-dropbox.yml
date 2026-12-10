@@ -120,6 +120,7 @@ jobs:
               raise SystemExit("Deployment TAR is missing required site entry points.")
           print("Deployment TAR structure verified.")
           PY
+          git rm -f --ignore-unmatch .github/import-v173-trigger.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
