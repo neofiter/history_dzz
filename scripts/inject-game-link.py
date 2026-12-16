@@ -29,11 +29,8 @@ header_css = r'''<style id="v17.9-exact-home-header">
 /* Direct copy of the COSMIC ATLAS v17.9 homepage header parameters. */
 .top .wrap{max-width:1240px;margin:auto;padding:0 32px}
 .top .topin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:0;flex-direction:row;min-height:0;padding-top:0;padding-bottom:0}
-.top .brand{font:700 13px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px;white-space:nowrap}
-.top .brandmark{width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);box-shadow:0 0 20px #c5a5ff77,inset 0 0 9px #c5a5ff55;position:relative;flex:0 0 auto}
-.top .brandmark:before{content:'';position:absolute;width:38px;height:15px;border:1px solid var(--accent);border-radius:50%;left:-6px;top:5px;transform:rotate(-35deg)}
+.top .brand{font:700 13px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .top .nav{display:flex;gap:23px;flex-wrap:nowrap;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.top .nav a:hover{color:var(--accent)}
 .top .v16-partner-logos{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 1 auto}
 .top .v16-partner-logos img{display:block;height:36px;width:auto;max-width:145px;object-fit:contain;background:#fff;padding:3px 6px;border-radius:7px;box-sizing:border-box}
 @media(max-width:850px){.top .v16-partner-logos{gap:7px}.top .v16-partner-logos img{height:28px;max-width:110px}}
