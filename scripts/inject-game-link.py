@@ -115,3 +115,20 @@ for page in files:
     page.write_bytes(text.encode('utf-8'))
 
 print(f'Applied the homepage header to {len(files)} collection pages; UTF-8, document structure, and DOCTYPE checks passed. Game files were not touched.')
+
+# Preserve the game entry as an ordinary theme card on the collections index.
+index = collections_dir / 'index.html'
+index_text = index.read_bytes().decode('utf-8', errors='strict')
+game_url = 'https://neofiter.github.io/history_dzz/game/index.html'
+game_card = f"""
+<a class="theme-card game-theme-card" href="{game_url}" aria-label="Открыть настольную игру Взгляд из космоса">
+  <small>Настольная игра</small>
+  <strong>Игра «Взгляд из космоса»</strong>
+</a>
+"""
+grid = re.search(r'(<div\s+class="theme-grid"[^>]*>)(.*?)(</div\s*>)', index_text, re.I | re.S)
+if not grid:
+    raise SystemExit("Theme-card grid not found in collections/index.html; refusing to publish without game entry.")
+if game_url not in grid.group(2):
+    index_text = index_text[:grid.start()] + grid.group(1) + grid.group(2) + game_card + grid.group(3) + index_text[grid.end():]
+index.write_bytes(index_text.encode('utf-8'))
