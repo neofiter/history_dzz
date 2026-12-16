@@ -10,6 +10,8 @@ on:
       - release-inbox/v17.9/dropbox-download-url.txt
       - release-inbox/v17.9/site-source-v17.9-review.tar.xz
       - assets/min/**
+      - game/**
+      - scripts/inject-game-link.py
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 
@@ -49,16 +51,12 @@ jobs:
             esac
             curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' "$url" -o "$V179_ARCHIVE"
             xz -t "$V179_ARCHIVE"
-
-            # Persist the exact archive, then remove the one-time bearer URL from the current tree.
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git rm --quiet "$URL_FILE"
             git add "$V179_ARCHIVE"
             git commit -m "Archive V17.9 site source; remove temporary Dropbox URL"
             git push origin HEAD:main
-
-            # Dropbox TAR contains a single v179_work/ root directory.
             tar -xJf "$V179_ARCHIVE" --strip-components=1 -C _site
           elif [ -f "$V179_ARCHIVE" ]; then
             xz -t "$V179_ARCHIVE"
@@ -80,6 +78,11 @@ jobs:
           test -f _site/cosmic/index.html
           mkdir -p _site/assets/min
           if [ -d assets/min ]; then cp -a assets/min/. _site/assets/min/; fi
+          if [ -d game ]; then
+            mkdir -p _site/game
+            cp -a game/. _site/game/
+          fi
+          python3 scripts/inject-game-link.py _site
           touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
