@@ -1,0 +1,94 @@
+name: Import game 1.1.2 via temporary public URL
+
+on:
+  push:
+    branches: [game-v1.1.2-integration]
+    paths:
+      - release-inbox/game-v1.1.2/dropbox-download-url.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: game-1-1-2-import
+  cancel-in-progress: false
+
+jobs:
+  import-game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: game-v1.1.2-integration
+          persist-credentials: true
+      - name: Download and verify one-time Box URL
+        shell: bash
+        env:
+          URL_FILE: release-inbox/game-v1.1.2/dropbox-download-url.txt
+          EXPECTED_SHA256: ded0f54dac880d0fd0ddd79e0f40de1d0be27522c9b9831be5c28f6547b0daa0
+        run: |
+          set -euo pipefail
+          url="$(tr -d '\r\n' < "$URL_FILE")"
+          case "$url" in
+            https://public.boxcloud.com/*) ;;
+            *) echo "Unexpected Box download host" >&2; exit 1 ;;
+          esac
+          echo "::add-mask::$url"
+          curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' "$url" -o "$RUNNER_TEMP/game-1.1.2.zip"
+          echo "$EXPECTED_SHA256  $RUNNER_TEMP/game-1.1.2.zip" | sha256sum --check -
+          unzip -t "$RUNNER_TEMP/game-1.1.2.zip"
+      - name: Extract game and validate files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, shutil, stat, zipfile, os
+          archive = pathlib.Path(os.environ["RUNNER_TEMP"]) / "game-1.1.2.zip"
+          stage = pathlib.Path(os.environ["RUNNER_TEMP"]) / "game-stage"
+          stage.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive) as z:
+              z.testzip()
+              seen=set()
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  mode=(i.external_attr >> 16) & 0xffff
+                  if p.is_absolute() or any(x in ("..",".") for x in p.parts) or "\\" in i.filename or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe archive entry: "+i.filename)
+                  if i.is_dir(): continue
+                  if not p.parts or p.parts[0] != "vzglyad_full":
+                      raise SystemExit("Unexpected archive root: "+i.filename)
+                  rel=pathlib.PurePosixPath(*p.parts[1:])
+                  if not rel.parts or rel.parts[0] == "source-assets":
+                      continue
+                  if rel.as_posix() in seen: raise SystemExit("Duplicate path: "+str(rel))
+                  seen.add(rel.as_posix())
+                  out=stage.joinpath(*rel.parts); out.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(i) as src, out.open("xb") as dst: shutil.copyfileobj(src,dst)
+          required=["index.html","app.js","cards-data.js","duel-answers.js","style.css","manifest.webmanifest","sw.js"]
+          for f in required:
+              if not (stage/f).is_file(): raise SystemExit("Missing required game file: "+f)
+          for folder in ["cards","photos"]:
+              count=sum(1 for p in (stage/folder).glob("*.webp"))
+              if count != 156: raise SystemExit(f"{folder}: expected 156 WEBP, found {count}")
+          dest=pathlib.Path("game")
+          if dest.exists(): shutil.rmtree(dest)
+          shutil.copytree(stage,dest)
+          files=sorted(p for p in dest.rglob("*") if p.is_file())
+          lines=[]
+          for p in files:
+              lines.append(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.as_posix())
+          (dest/"IMPORT_SHA256SUMS.txt").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          print(f"Validated {len(files)} game files; 156 cards and 156 duel photos.")
+          PY
+      - name: Remove temporary URL and commit verified game
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm --quiet release-inbox/game-v1.1.2/dropbox-download-url.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game
+          git commit -m "Add game Vzglyad iz kosmosa 1.1.2"
+          git push origin HEAD:game-v1.1.2-integration
