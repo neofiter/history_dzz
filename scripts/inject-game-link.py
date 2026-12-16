@@ -3,90 +3,115 @@ from pathlib import Path
 import re, sys
 
 root = Path(sys.argv[1])
-collections_dir = root / "collections"
-if not collections_dir.is_dir():
-    raise SystemExit("Collections directory not found; refusing to publish.")
+collections_dir = root / 'collections'
+home_path = root / 'cosmic' / 'index.html'
+if not home_path.is_file() or not collections_dir.is_dir():
+    raise SystemExit('Missing v17.9 homepage or collections directory.')
+home = home_path.read_bytes().decode('utf-8', errors='strict')
+header_match = re.search(r'<header\b[^>]*class=["\']top["\'][^>]*>.*?</header\s*>', home, re.I | re.S)
+if not header_match:
+    raise SystemExit('Could not locate the authoritative homepage header.')
 
-pages = sorted(collections_dir.glob("*.html"))
-if not pages:
-    raise SystemExit("No collection pages found; refusing to publish.")
+# Clone the homepage header exactly; change only relative destinations for the
+# collections directory. Structure, classes, attributes, and logo order remain identical.
+header = header_match.group(0)
+header = header.replace('href="index.html"', 'href="../cosmic/index.html"')
+header = header.replace('href="month-11.html"', 'href="../cosmic/month-11.html"')
+header = header.replace('href="../collections/index.html"', 'href="index.html"')
+header = header.replace('href="search.html"', 'href="../cosmic/search.html"')
+header = header.replace('src="assets/logos/', 'src="../cosmic/assets/logos/')
 
-# Match the main COSMIC page: fixed header, reserved body space and a stable
-# single-row navigation. Legacy collection CSS changed the header into a
-# vertical column on mobile, unlike the homepage.
-header_fix = r"""<style id="v17-9-collections-header-alignment">
-html{scroll-padding-top:88px}
-body{padding-top:76px!important}
-.top{
- position:fixed!important;top:0!important;left:0!important;right:0!important;
- width:100%!important;z-index:10000!important;align-self:auto!important;box-sizing:border-box!important;
- background:linear-gradient(90deg,#08091d 0%,#191239 50%,#080a1f 100%)!important;
- border-bottom:1px solid rgba(174,151,255,.36)!important;
- box-shadow:0 8px 40px rgba(3,3,18,.38),0 1px 0 rgba(255,255,255,.04)!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important
-}
-.topin{
- height:76px!important;min-height:76px!important;padding-top:0!important;padding-bottom:0!important;
- display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
- align-items:center!important;justify-content:space-between!important;gap:18px!important
-}
-.brand{display:flex!important;align-items:center!important;flex:0 0 auto!important;white-space:nowrap!important}
-.nav{
- display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
- align-items:center!important;justify-content:flex-end!important;gap:clamp(8px,1.5vw,19px)!important;
- min-width:0!important;white-space:nowrap!important;font-size:10px!important;letter-spacing:.12em!important
-}
-.v16-partner-logos{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 1 auto!important;min-width:0!important;gap:7px!important}
-.v16-partner-logos img{display:block!important;height:28px!important;width:auto!important;max-width:90px!important;object-fit:contain!important}
-@media(max-width:850px){
- .v16-partner-logos{display:none!important}
- .topin{gap:12px!important}
- .nav{gap:10px!important}
-}
-@media(max-width:560px){
- body{padding-top:64px!important}
- html{scroll-padding-top:74px}
- .topin{height:64px!important;min-height:64px!important;gap:7px!important}
- .brand{gap:8px!important;font-size:10px!important;letter-spacing:.10em!important}
- .brandmark{width:24px!important;height:24px!important;flex:0 0 24px!important}
- .brandmark:before{width:32px!important;height:13px!important;left:-5px!important;top:4px!important}
- .nav{gap:6px!important;font-size:8px!important;letter-spacing:.045em!important}
- .nav a{white-space:nowrap!important}
-}
-@media(max-width:370px){
- .brand{font-size:9px!important;letter-spacing:.06em!important;gap:6px!important}
- .nav{gap:4px!important;font-size:7px!important;letter-spacing:0!important}
-}
-</style>"""
-
-for page in pages:
-    html = page.read_text(encoding="utf-8")
-    # Repair duplicated DOCTYPEs inherited from the V17.9 archive.
-    html = re.sub(r"(?:\s*<!DOCTYPE\s+html\s*>\s*)+", "<!DOCTYPE html>\n", html, count=1, flags=re.I)
-    html = re.sub(
-        r'<style\s+id=["\']v17-9-collections-header-alignment["\']\s*>.*?</style>\s*',
-        "", html, flags=re.I | re.S
-    )
-    if not re.search(r"</head\s*>", html, re.I):
-        raise SystemExit(f"No closing head in {page}; refusing partial repair.")
-    html = re.sub(r"</head\s*>", header_fix + "\n</head>", html, count=1, flags=re.I)
-    page.write_text(html, encoding="utf-8")
-
-# Keep the game link as a native theme card on the collections index only.
-index = collections_dir / "index.html"
-html = index.read_text(encoding="utf-8")
-game_url = "https://neofiter.github.io/history_dzz/game/index.html"
-game_card = f'''
-<a class="theme-card game-theme-card" href="{game_url}" aria-label="Открыть настольную игру Взгляд из космоса">
-  <small>Настольная игра</small>
-  <strong>Игра «Взгляд из космоса»</strong>
-</a>
+# This is the same header rule set as cosmic/index.html, scoped only to the
+# header wrapper so that the collection page's content .wrap is not affected.
+# The shared v17.9 global stylesheet is loaded after this block and retains its
+# exact 850/700/650/560/370px responsive behavior (including mobile logo/nav grid).
+header_css = r'''<style id="v17.9-exact-home-header">
+/* Direct copy of the COSMIC ATLAS v17.9 homepage header parameters. */
+.top .wrap{max-width:1240px;margin:auto;padding:0 32px}
+.top .topin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:0;flex-direction:row;min-height:0;padding-top:0;padding-bottom:0}
+.top .brand{font:700 13px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.top .brandmark{width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);box-shadow:0 0 20px #c5a5ff77,inset 0 0 9px #c5a5ff55;position:relative;flex:0 0 auto}
+.top .brandmark:before{content:'';position:absolute;width:38px;height:15px;border:1px solid var(--accent);border-radius:50%;left:-6px;top:5px;transform:rotate(-35deg)}
+.top .nav{display:flex;gap:23px;flex-wrap:nowrap;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.top .nav a:hover{color:var(--accent)}
+.top .v16-partner-logos{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 1 auto}
+.top .v16-partner-logos img{display:block;height:36px;width:auto;max-width:145px;object-fit:contain;background:#fff;padding:3px 6px;border-radius:7px;box-sizing:border-box}
+@media(max-width:850px){.top .v16-partner-logos{gap:7px}.top .v16-partner-logos img{height:28px;max-width:110px}}
+@media(max-width:700px){.top .v16-partner-logos{gap:5px}.top .v16-partner-logos img{height:23px;max-width:66px;padding:2px 4px}}
+@media(max-width:560px){.top .wrap{padding:0 16px}.top .topin{height:64px}.top .nav{gap:12px;font-size:9px}}
+</style>
 '''
-grid = re.search(r'(<div\s+class="theme-grid"[^>]*>)(.*?)(</div\s*>)', html, re.I | re.S)
-if not grid:
-    raise SystemExit("Theme-card grid not found in collections/index.html; refusing to publish.")
-if game_url not in grid.group(2):
-    html = html[:grid.start()] + grid.group(1) + grid.group(2) + game_card + grid.group(3) + html[grid.end():]
-index.write_text(html, encoding="utf-8")
 
-print(f"Aligned header and normalized DOCTYPE on {len(pages)} collection pages; game card retained.")
+# Known UTF-8 mojibake signatures. These are checked in addition to strict UTF-8
+# decoding and replacement-character checks, without rewriting legitimate text.
+MOJIBAKE = ('\ufffd', 'Рџ', 'Рё', 'Р°', 'Рµ', 'РЎ', 'Ð°', 'Ñ€', 'Ã', 'â€', '╨', '╤')
+files = sorted(collections_dir.glob('*.html'))
+if len(files) != 9:
+    raise SystemExit(f'Expected the collections index plus 8 thematic pages; found {len(files)}.')
+
+for page in files:
+    raw = page.read_bytes()
+    try:
+        text = raw.decode('utf-8', errors='strict')
+    except UnicodeDecodeError as exc:
+        raise SystemExit(f'Non-UTF-8 content in {page.name}: {exc}')
+    bad = {mark: text.count(mark) for mark in MOJIBAKE if mark in text}
+    if bad:
+        raise SystemExit(f'Possible mojibake in {page.name}: {bad}')
+    if '\x00' in text:
+        raise SystemExit(f'NUL byte found in {page.name}')
+
+    # Collapse adjacent duplicate DOCTYPE declarations at the file start.
+    text = re.sub(r'\A\s*(?:<!doctype\s+html\s*>\s*)+', '<!DOCTYPE html>\n', text, count=1, flags=re.I)
+    if not re.match(r'\A<!DOCTYPE html>', text, re.I):
+        text = '<!DOCTYPE html>\n' + text.lstrip()
+    text = re.sub(r'\A(<!DOCTYPE html>\s*)(?:<!doctype\s+html\s*>\s*)+', r'\1', text, count=1, flags=re.I)
+
+    # Replace any prior one-off header CSS patches, including the previous
+    # custom alignment override, then install the homepage-matched header block.
+    text = re.sub(r'<style\s+id=["\'](?:v17-9-collections-header-alignment|v17\.9-exact-home-header)["\']\s*>.*?</style>\s*', '', text, flags=re.I | re.S)
+
+    # The archive is the canonical v17.9 source. Replace only the header element.
+    text, n = re.subn(r'<header\b[^>]*class=["\']top["\'][^>]*>.*?</header\s*>', lambda _m: header, text, count=1, flags=re.I | re.S)
+    if n != 1:
+        raise SystemExit(f'Expected exactly one header to replace in {page.name}, found {n}.')
+    if re.search(r'<header\b[^>]*class=["\']top["\'][^>]*>.*?</header\s*>', text, re.I | re.S) is None:
+        raise SystemExit(f'Header replacement validation failed in {page.name}.')
+
+    # Insert the copied header CSS immediately before the same global theme CSS
+    # imported by the homepage. This preserves the homepage's responsive rules.
+    global_link = re.compile(r'(<link\b(?=[^>]*rel=["\']stylesheet["\'])(?=[^>]*href=["\']\.\./cosmic/assets/css/site-global-theme\.css["\'])[^>]*>)', re.I)
+    if 'site-global-theme.css' not in text:
+        raise SystemExit(f'Missing shared v17.9 theme stylesheet in {page.name}.')
+    if not global_link.search(text):
+        raise SystemExit(f'Could not identify shared theme stylesheet link in {page.name}.')
+    text = global_link.sub(lambda m: header_css + m.group(1), text, count=1)
+
+    # Ensure a single UTF-8 declaration and a single document skeleton.
+    charset_matches = list(re.finditer(r'<meta\b[^>]*charset\s*=\s*["\']?([^\s"\'/ >]+)', text, re.I))
+    if len(charset_matches) == 0:
+        text = re.sub(r'<head\b[^>]*>', lambda m: m.group(0) + '\n<meta charset="utf-8"/>', text, count=1, flags=re.I)
+    elif len(charset_matches) > 1:
+        for match in reversed(charset_matches[1:]):
+            tag_start = text.rfind('<meta', 0, match.start())
+            tag_end = text.find('>', match.end())
+            if tag_start >= 0 and tag_end >= 0:
+                text = text[:tag_start] + text[tag_end+1:]
+        first = re.search(r'<meta\b[^>]*charset\s*=\s*["\']?([^\s"\'/ >]+)', text, re.I)
+        if first and first.group(1).lower() != 'utf-8':
+            text = text[:first.start(1)] + 'utf-8' + text[first.end(1):]
+    else:
+        m = charset_matches[0]
+        if m.group(1).lower() != 'utf-8':
+            text = text[:m.start(1)] + 'utf-8' + text[m.end(1):]
+
+    if len(re.findall(r'<!doctype\s+html\s*>', text, re.I)) != 1:
+        raise SystemExit(f'DOCTYPE validation failed in {page.name}.')
+    if len(re.findall(r'<html\b', text, re.I)) != 1 or len(re.findall(r'<head\b', text, re.I)) != 1 or len(re.findall(r'</head\s*>', text, re.I)) != 1 or len(re.findall(r'<body\b', text, re.I)) != 1:
+        raise SystemExit(f'HTML document structure validation failed in {page.name}.')
+    if len(re.findall(r'<style\s+id=["\']v17\.9-exact-home-header["\']', text, re.I)) != 1:
+        raise SystemExit(f'Header CSS insertion validation failed in {page.name}.')
+
+    page.write_bytes(text.encode('utf-8'))
+
+print(f'Applied the homepage header to {len(files)} collection pages; UTF-8, document structure, and DOCTYPE checks passed. Game files were not touched.')
