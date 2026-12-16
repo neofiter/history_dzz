@@ -1,0 +1,43 @@
+/* v1.1.2 — compact duel layout, stacked grading controls, highlighted menu. */
+#chains .round-board { width:100%; overflow-x:hidden !important; }
+#chains .duel-grid {
+  width:100% !important;
+  min-width:0 !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,.82fr) minmax(0,1fr) !important;
+  gap:6px !important;
+}
+#chains .answer-cell, #chains .photo-cell { padding:6px !important; min-width:0 !important; }
+#chains .photo-cell img {
+  width:100% !important;
+  height:70px !important;
+  max-height:70px !important;
+  object-fit:contain !important;
+}
+#chains .judge-controls {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:5px !important;
+  width:100% !important;
+}
+#chains .judge-controls.hidden { display:none !important; }
+#chains .judge-button { width:100% !important; flex:0 0 auto !important; min-height:30px !important; white-space:normal !important; }
+#menu {
+  background:linear-gradient(115deg,#eac15e,#c99138) !important;
+  border:1px solid #f0ce7c !important;
+  color:#152333 !important;
+  box-shadow:0 0 0 1px #eac15e33,0 3px 14px #d29a3d38 !important;
+  font-weight:700 !important;
+}
+#menu:hover, #menu:focus-visible {
+  background:linear-gradient(115deg,#f4d47e,#dfaa50) !important;
+  box-shadow:0 0 0 2px #f0ce7c66,0 4px 18px #d29a3d55 !important;
+  outline:none !important;
+}
+@media (max-width:520px) {
+  #chains .duel-grid { grid-template-columns:minmax(0,.95fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.95fr) !important; gap:4px !important; }
+  #chains .answer-cell, #chains .photo-cell { padding:4px !important; }
+  #chains .answer-input { padding:6px 4px !important; min-height:36px !important; }
+  #chains .answer-label { font-size:11px !important; }
+  #chains .photo-cell img { height:70px !important; }
+}

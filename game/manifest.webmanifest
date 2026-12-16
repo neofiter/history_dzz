@@ -1,0 +1,9 @@
+{
+  "name": "Взгляд из космоса",
+  "short_name": "Взгляд из космоса",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b1d",
+  "theme_color": "#090b1d",
+  "icons": []
+}

@@ -1,0 +1,159 @@
+/* Version 0.7 — verified interface corrections; preserve 0.6 gameplay and 300px duel minimum */
+:root { --duel-row-height: 76px; --duel-gap: 4px; }
+
+/* Match the subtle shadow treatment used for the hero lead across all named lines. */
+.hero-kicker,
+.hero p,
+.hero-rule b,
+.hero-caption,
+.section-overline,
+.game-toolbar strong,
+#modeLabel,
+#turn,
+#progress,
+.field {
+  text-shadow: 0 2px 12px rgba(0,0,0,.72), 0 0 18px rgba(197,165,255,.30) !important;
+}
+
+/* The reveal action must remain solid against the dark image and background. */
+#show.button-primary,
+.button-primary {
+  background: linear-gradient(110deg, #c5a5ff 0%, #ffbdcf 100%) !important;
+  color: #17122b !important;
+  border: 1px solid #e8d4ff !important;
+  opacity: 1 !important;
+  box-shadow: 0 5px 20px rgba(197,165,255,.24), 0 2px 8px rgba(0,0,0,.40) !important;
+}
+#show.button-primary:hover,
+.button-primary:hover {
+  background: linear-gradient(110deg, #d7c0ff 0%, #ffd1de 100%) !important;
+  color: #17122b !important;
+}
+
+/* Entering a game removes the landing hero so the play controls can fit at once. */
+.site-frame.is-game-active .hero { display: none !important; }
+.site-frame.is-game-active .shell { padding-top: 7px; padding-bottom: 10px; }
+.site-frame.is-game-active .game-toolbar { margin: 0 0 6px; padding-bottom: 6px; }
+.site-frame.is-game-active .stats { margin: 3px 0 5px; }
+.site-frame.is-game-active .scoreboard { margin: 4px 0 6px; gap: 7px; }
+.site-frame.is-game-active .score { padding: 6px 10px; }
+.site-frame.is-game-active .round-actions { margin-top: 5px; padding: 6px 0 2px; gap: 7px; }
+.site-frame.is-game-active .round-actions .hint { margin: 0; min-width: 0; font-size: 10px; line-height: 1.25; }
+.site-frame.is-game-active .round-actions .button { min-height: 34px; padding: 8px 13px; }
+
+/* Level 1: the face, reveal/decision buttons and player score fit within the viewport. */
+.site-frame.is-level1 .cardbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 3px auto 4px;
+  overflow: visible;
+}
+.site-frame.is-level1 .cardbox #face {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: var(--l1-image-max-height, 60dvh) !important;
+  object-fit: contain;
+  flex: 0 1 auto;
+}
+.site-frame.is-level1 .cardbox .answer { width: 100%; padding: 8px 12px; font-size: clamp(12px, 1.5vw, 18px); }
+.site-frame.is-level1 .actions { margin: 4px 0; gap: 6px; }
+.site-frame.is-level1 .actions .button { min-height: 36px; padding: 8px 14px; }
+.site-frame.is-level1 .scores { margin: 5px 0 2px; gap: 7px; }
+.site-frame.is-level1 .scores .score { padding: 6px 10px; }
+
+/* Level 2: each photo is at least 300 px tall; narrow screens scroll rather than shrink below the minimum. */
+#chains { width: 100%; min-width: 0; }
+.round-board { width: 100%; min-width: 0; overflow-x: auto !important; overflow-y: visible !important; padding: 0 0 8px !important; }
+.duel-grid {
+  width: 100%; min-width: 766px !important;
+  grid-template-columns: minmax(130px,.92fr) minmax(253px,1.08fr) minmax(253px,1.08fr) minmax(130px,.92fr) !important;
+  grid-template-rows: auto repeat(5, minmax(300px, var(--duel-row-height))) !important;
+  gap: var(--duel-gap) !important;
+  align-items: stretch;
+}
+.duel-heading {
+  min-width: 0; padding: 3px 2px !important;
+  font-size: clamp(6px, .72vw, 10px) !important;
+  line-height: 1.1; letter-spacing: .06em !important;
+  overflow-wrap: anywhere;
+}
+.answer-cell,
+.photo-cell {
+  min-width: 0 !important; min-height: 300px !important;
+  height: 100%; max-height: none;
+  padding: 3px !important; gap: 2px !important;
+  overflow: hidden;
+  border-radius: 6px !important;
+}
+.answer-cell { justify-content: center; }
+.answer-label { font-size: clamp(6px, .66vw, 9px) !important; line-height: 1.05; letter-spacing: 0 !important; overflow-wrap: anywhere; }
+.answer-input {
+  min-width: 0; width: 100%; min-height: 0 !important;
+  height: clamp(17px, calc(var(--duel-row-height) * .23), 30px);
+  padding: 2px 4px !important; border-radius: 5px !important;
+  font-size: clamp(7px, .78vw, 11px) !important; line-height: 1.05;
+}
+.auto-verdict { min-height: 0; font-size: clamp(5.5px, .58vw, 8px) !important; line-height: 1.05; overflow-wrap: anywhere; }
+.judge-controls { display: flex; flex-wrap: nowrap; gap: 2px !important; }
+.judge-button {
+  min-width: 0; min-height: 0; padding: 3px 1px !important;
+  font-size: clamp(5px, .55vw, 8px) !important; line-height: 1.05;
+  letter-spacing: 0 !important; text-transform: none !important;
+}
+.photo-cell { display: flex; align-items: center; justify-content: center; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.photo-cell img {
+  display: block; width: auto !important; height: var(--duel-photo-height, 300px) !important;
+  max-width: 100% !important; max-height: none !important;
+  min-width: 0; min-height: 300px; aspect-ratio: 754 / 895;
+  object-fit: contain !important; aspect-ratio: 754 / 895 !important;
+  background: transparent !important; border: 0 !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.22) !important;
+}
+
+@media (max-width: 650px) {
+  .site-frame.is-game-active .topin { min-height: 60px; height: auto; }
+  .site-frame.is-game-active .shell { padding-left: 8px; padding-right: 8px; }
+  .site-frame.is-game-active .round-actions .hint { font-size: 8px; }
+  .duel-heading { letter-spacing: 0 !important; }
+  .answer-label { font-size: 6px !important; }
+}
+@media (max-height: 620px) {
+  .site-frame.is-game-active .topin { min-height: 48px; height: 48px; }
+  .site-frame.is-game-active .shell { padding-top: 3px; padding-bottom: 4px; }
+  .site-frame.is-game-active .game-toolbar { margin-bottom: 2px; padding-bottom: 3px; }
+  .site-frame.is-game-active .stats { margin: 1px 0 2px; }
+}
+
+
+/* VERSION 0.7 — visible overrides, loaded after the site's 17.9 styles */
+/* Setup glass panel: 30% transparency, with the original border and shadow retained. */
+#setup.panel.setup-panel, .setup-panel {
+  background: linear-gradient(145deg, rgba(23,27,58,.70), rgba(16,19,41,.70)) !important;
+}
+/* Player turn is inline with the reveal button, not in the progress row. */
+#l1actions { display:flex !important; align-items:center !important; justify-content:center !important; gap:14px !important; }
+#l1actions #turn.turn-inline { display:inline-block !important; color:#f4f1ff !important; font-size:clamp(14px,1.3vw,18px) !important; font-weight:700 !important; text-shadow:0 2px 12px #000 !important; margin:0 6px 0 0 !important; }
+/* Double the original compact 9px/10px text to 18px/20px. */
+#chains .answer-label { font-size:18px !important; line-height:1.2 !important; letter-spacing:.02em !important; }
+#level2 .round-actions #roundStatus { font-size:20px !important; line-height:1.3 !important; }
+/* Explicitly hide accessibility skip banner: nothing is rendered above the header. */
+.skip-link, a.skip-link { display:none !important; visibility:hidden !important; }
+/* Level 1 image has a hard 550px maximum even on tall displays. */
+.site-frame.is-level1 .cardbox #face { max-height:min(550px,var(--l1-image-max-height,550px)) !important; cursor:zoom-in !important; }
+/* Same site lightbox behavior for every image: viewport-fit, black backdrop at 80% opacity. */
+#lightbox.lightbox { background:rgba(0,0,0,.80) !important; }
+#lightboxStage { overflow:auto !important; }
+#lightboxImage { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+#start span { display:none !important; }
+
+/* 0.8 — site 17.9 image viewer: screen-fitted image, natural-size zoom, 20% transparent dark overlay. */
+#lightbox.lightbox{position:fixed!important;inset:0!important;z-index:5000!important;background:rgba(0,0,0,.80)!important;display:flex;flex-direction:column;padding:12px 16px 14px!important}
+#lightboxStage.lightbox-stage{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:center;padding:12px}
+#lightboxImage{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+#lightboxStage.original-size{justify-content:flex-start;align-items:flex-start}
+#lightboxStage.original-size #lightboxImage{max-width:none;max-height:none;cursor:zoom-out}
