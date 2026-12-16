@@ -66,7 +66,7 @@ for page in files:
 
     # Replace any prior one-off header CSS patches, including the previous
     # custom alignment override, then install the homepage-matched header block.
-    text = re.sub(r'<style\s+id=["\'](?:v17-9-collections-header-alignment|v17\.9-exact-home-header)["\']\s*>.*?</style>\s*', '', text, flags=re.I | re.S)
+    text = re.sub(r'<style\s+id=["\'](?:v17-9-collections-header-alignment|v17\.9-exact-home-header|v17\.9-collections-body-offset-fix)["\']\s*>.*?</style>\s*', '', text, flags=re.I | re.S)
 
     # The archive is the canonical v17.9 source. Replace only the header element.
     text, n = re.subn(r'<header\b[^>]*class=["\']top["\'][^>]*>.*?</header\s*>', lambda _m: header, text, count=1, flags=re.I | re.S)
@@ -82,7 +82,13 @@ for page in files:
         raise SystemExit(f'Missing shared v17.9 theme stylesheet in {page.name}.')
     if not global_link.search(text):
         raise SystemExit(f'Could not identify shared theme stylesheet link in {page.name}.')
-    text = global_link.sub(lambda m: header_css + m.group(1), text, count=1)
+    body_offset_fix_css = r'''<style id="v17.9-collections-body-offset-fix">
+/* The shared stylesheet reserves an obsolete 80px mobile top offset.
+   These pages use a sticky header, so clear that offset after the global CSS. */
+body[data-page="collection"],body[data-page="thematic-collection"]{padding-top:0!important}
+</style>
+'''
+    text = global_link.sub(lambda m: header_css + m.group(1) + body_offset_fix_css, text, count=1)
 
     # Ensure a single UTF-8 declaration and a single document skeleton.
     charset_matches = list(re.finditer(r'<meta\b[^>]*charset\s*=\s*["\']?([^\s"\'/ >]+)', text, re.I))
@@ -108,10 +114,14 @@ for page in files:
         raise SystemExit(f'HTML document structure validation failed in {page.name}.')
     if len(re.findall(r'<style\s+id=["\']v17\.9-exact-home-header["\']', text, re.I)) != 1:
         raise SystemExit(f'Header CSS insertion validation failed in {page.name}.')
+    if len(re.findall(r'<style\s+id=["\']v17\.9-collections-body-offset-fix["\']', text, re.I)) != 1:
+        raise SystemExit(f'Collection body offset fix insertion validation failed in {page.name}.')
+    if re.search(r'<link[^>]+site-global-theme\.css[^>]*>\s*<style id="v17\.9-collections-body-offset-fix"', text, re.I) is None:
+        raise SystemExit(f'Collection body offset fix must follow the global stylesheet in {page.name}.')
 
     page.write_bytes(text.encode('utf-8'))
 
-print(f'Applied the homepage header to {len(files)} collection pages; UTF-8, document structure, and DOCTYPE checks passed. Game files were not touched.')
+print(f'Applied the homepage header and cleared the mobile body offset on {len(files)} collection pages; UTF-8, document structure, and DOCTYPE checks passed. Game files were not touched.')
 
 # Preserve the game entry as an ordinary theme card on the collections index.
 index = collections_dir / 'index.html'
