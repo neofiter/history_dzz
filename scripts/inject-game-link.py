@@ -20,26 +20,33 @@ if not candidates:
 
 target = sorted(candidates, key=lambda p: (0 if p.name.lower() == "index.html" else 1, len(p.parts)))[0]
 html = target.read_text(encoding="utf-8")
-if "Игра «Взгляд из космоса»" in html:
-    print(f"Game link already present: {target.relative_to(root)}")
-    raise SystemExit(0)
 
-button = """
-<section class="game-entry-link" aria-label="Настольная игра">
-  <a href="https://neofiter.github.io/history_dzz/game/index.html">Игра «Взгляд из космоса»</a>
-</section>
-<style>
-.game-entry-link{display:flex;justify-content:center;margin:2rem auto 3rem;padding:0 1rem}
-.game-entry-link a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:16px;text-decoration:none;text-align:center;font-weight:700;letter-spacing:.02em;color:#fff;background:linear-gradient(120deg,#123b70,#087eaa 55%,#164b86);border:1px solid rgba(126,205,255,.55);box-shadow:0 8px 26px rgba(0,0,0,.24);transition:filter .2s ease,transform .2s ease}
-.game-entry-link a:hover{filter:brightness(1.13);transform:translateY(-2px)}
-@media(max-width:600px){.game-entry-link a{width:100%;padding:14px 16px}}
-</style>
-"""
-if re.search(r"</main\s*>", html, re.I):
-    html = re.sub(r"</main\s*>", button + "\n</main>", html, count=1, flags=re.I)
-elif re.search(r"</body\s*>", html, re.I):
-    html = re.sub(r"</body\s*>", button + "\n</body>", html, count=1, flags=re.I)
-else:
-    raise SystemExit(f"No insertion point found in {target}")
+# Remove the previous standalone blue game-entry block, if present.
+html = re.sub(
+    r'<section class="game-entry-link".*?</section>\s*<style>.*?</style>\s*',
+    '',
+    html,
+    count=1,
+    flags=re.I | re.S,
+)
+
+game_card = '''
+<a class="theme-card game-theme-card" href="https://neofiter.github.io/history_dzz/game/index.html" aria-label="Открыть настольную игру Взгляд из космоса">
+  <small>Настольная игра</small>
+  <strong>Игра «Взгляд из космоса»</strong>
+</a>
+'''
+
+# The collections page already defines the visual language for every section
+# button through .theme-grid > .theme-card. Reuse it instead of introducing
+# a separate button style.
+grid = re.search(r'(<div\s+class="theme-grid"[^>]*>)(.*?)(</div\s*>)', html, re.I | re.S)
+if not grid:
+    raise SystemExit(f"Theme-card grid not found in {target}; refusing to add a differently styled control.")
+
+if 'href="https://neofiter.github.io/history_dzz/game/index.html"' not in grid.group(2):
+    replacement = grid.group(1) + grid.group(2) + game_card + grid.group(3)
+    html = html[:grid.start()] + replacement + html[grid.end():]
+
 target.write_text(html, encoding="utf-8")
-print(f"Inserted game link in {target.relative_to(root)}")
+print(f"Game entry uses the native .theme-card design in {target.relative_to(root)}")
