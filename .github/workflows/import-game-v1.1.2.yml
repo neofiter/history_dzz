@@ -86,6 +86,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git pull --rebase origin game-v1.1.2-integration
           git rm --quiet release-inbox/game-v1.1.2/dropbox-download-url.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
