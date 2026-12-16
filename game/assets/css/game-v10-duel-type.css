@@ -1,0 +1,12 @@
+/* v1.1.1 — duel typography and horizontal menu placement. */
+#chains .answer-label { font-size: 13px !important; line-height: 1.2 !important; }
+#chains .answer-input { font-size: 14px !important; line-height: 1.25 !important; min-height: 42px !important; height: auto !important; padding: 8px 10px !important; }
+#chains .auto-verdict { font-size: 12px !important; line-height: 1.2 !important; font-weight: 700 !important; }
+#chains .judge-controls { gap: 6px !important; }
+#chains .judge-button { font-size: 12px !important; line-height: 1.2 !important; font-weight: 700 !important; padding: 7px 4px !important; min-height: 36px !important; letter-spacing: 0 !important; }
+.game-toolbar { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 14px !important; }
+#menu { order: 1; flex: 0 0 auto; }
+.game-toolbar-label { order: 2; min-width: 0; }
+@media (max-width: 650px) {
+  .game-toolbar { flex-direction: row !important; align-items: center !important; gap: 10px !important; }
+}
