@@ -44,9 +44,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, pathlib, shutil, stat, zipfile
-          archive = pathlib.Path("$RUNNER_TEMP/game-1.1.2.zip")
-          stage = pathlib.Path("$RUNNER_TEMP/game-stage")
+          import hashlib, pathlib, shutil, stat, zipfile, os
+          archive = pathlib.Path(os.environ["RUNNER_TEMP"]) / "game-1.1.2.zip"
+          stage = pathlib.Path(os.environ["RUNNER_TEMP"]) / "game-stage"
           stage.mkdir(parents=True, exist_ok=True)
           with zipfile.ZipFile(archive) as z:
               z.testzip()
