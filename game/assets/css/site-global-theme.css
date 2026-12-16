@@ -248,7 +248,7 @@ main,.foot{position:relative;z-index:2}
     height: 15px !important;
     max-width: 100% !important;
   }
-  body { padding-top: 80px !important; }
+  /* Removed obsolete 80px mobile body offset: the sticky header needs no spacer. */
 }
 @media (max-width: 370px) {
   .topin { column-gap: 6px !important; }
