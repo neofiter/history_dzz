@@ -1,0 +1,143 @@
+name: Export filtered site source archive
+
+on:
+  push:
+    branches:
+      - release/v18.0.2
+    paths:
+      - .github/workflows/export-filtered-site-archive.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the selected release branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - name: Create filtered versioned source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/site-archive"
+          DEST="$ROOT/history_dzz_v18.0.2"
+          mkdir -p "$ROOT"
+
+          python3 - <<'PY'
+          import fnmatch
+          import os
+          import pathlib
+          import shutil
+
+          source = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          destination = pathlib.Path(os.environ["RUNNER_TEMP"]) / "site-archive" / "history_dzz_v18.0.2"
+
+          def ignore(directory, names):
+              current = pathlib.Path(directory).relative_to(source)
+              blocked = set()
+              for name in names:
+                  p = current / name
+                  lower_parts = [part.lower() for part in p.parts]
+                  lower_name = name.lower()
+
+                  if name == ".git" or name == ".github":
+                      blocked.add(name)
+                      continue
+
+                  # Full-size/minified satellite image trees and any named BIG image.
+                  if len(lower_parts) >= 2 and lower_parts[0] == "assets" and lower_parts[1] in {"min", "big"}:
+                      blocked.add(name)
+                      continue
+                  if lower_name in {"min", "big"} and current.parts and current.parts[0].lower() == "assets":
+                      blocked.add(name)
+                      continue
+                  if fnmatch.fnmatchcase(lower_name, "*_big.*"):
+                      blocked.add(name)
+                      continue
+
+                  # Game card faces and their paired image deck are intentionally omitted.
+                  if len(lower_parts) >= 2 and lower_parts[0] == "game" and lower_parts[1] in {"cards", "photos"}:
+                      blocked.add(name)
+                      continue
+
+                  # Do not embed previous site packages or the temporary release inbox inside this snapshot.
+                  if not current.parts and name in {
+                      "site-source.zip",
+                      "site-source-v13-full.tar.xz",
+                      "release-inbox",
+                  }:
+                      blocked.add(name)
+
+              return blocked
+
+          shutil.copytree(source, destination, ignore=ignore, dirs_exist_ok=True)
+          PY
+
+          cat > "$DEST/ARCHIVE_SCOPE.txt" <<'EOF'
+          Project: history_dzz
+          Version: 18.0.2
+          Source branch: release/v18.0.2
+
+          This is a source snapshot, not a deploy-ready media-complete mirror.
+
+          Excluded:
+          - assets/min/**
+          - assets/big/** (if present)
+          - any file named *_BIG.* (including Telegram full-size duplicates)
+          - game/cards/** (game card face images)
+          - game/photos/** (game card image deck)
+          - .git/** and .github/** (repository internals and workflows)
+          - release-inbox/** and the historical root site-source archives
+            (to avoid embedding older nested archives that could contain excluded media)
+
+          Preserved:
+          - current website source, styles, scripts, and text/data files
+          - game source, card metadata, answer data, PWA files and QA/release notes
+          - non-BIG Telegram images and their mapping/index files
+          - logos and other small site resources
+
+          The game code and data remain, but the omitted game image directories must be restored
+          separately before the game can display the complete card deck.
+          EOF
+
+          cd "$ROOT"
+          zip -qr "$RUNNER_TEMP/history_dzz_v18.0.2_without_min_big_game_cards.zip" "history_dzz_v18.0.2"
+
+          unzip -t "$RUNNER_TEMP/history_dzz_v18.0.2_without_min_big_game_cards.zip"
+          python3 - <<'PY'
+          import pathlib, zipfile
+          archive = pathlib.Path(__import__("os").environ["RUNNER_TEMP"]) / "history_dzz_v18.0.2_without_min_big_game_cards.zip"
+          with zipfile.ZipFile(archive) as z:
+              names = z.namelist()
+              forbidden = [
+                  n for n in names
+                  if "/assets/min/" in n
+                  or "/assets/big/" in n
+                  or "/game/cards/" in n
+                  or "/game/photos/" in n
+                  or n.lower().endswith("_big.jpg")
+              ]
+              if forbidden:
+                  raise SystemExit("Forbidden content found: " + ", ".join(forbidden[:20]))
+              print(f"Validated {len(names)} archive entries; excluded media paths are absent.")
+          PY
+
+          sha256sum "$RUNNER_TEMP/history_dzz_v18.0.2_without_min_big_game_cards.zip" | tee "$RUNNER_TEMP/archive.sha256"
+          ls -lh "$RUNNER_TEMP/history_dzz_v18.0.2_without_min_big_game_cards.zip"
+
+      - name: Publish archive as a downloadable workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: history_dzz_v18.0.2_without_min_big_game_cards
+          path: |
+            ${{ runner.temp }}/history_dzz_v18.0.2_without_min_big_game_cards.zip
+            ${{ runner.temp }}/archive.sha256
+          if-no-files-found: error
+          retention-days: 90
