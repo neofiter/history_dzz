@@ -122,7 +122,7 @@ function buildCard68Face(card){
     ctx.fillStyle='#f2f0e8';ctx.fillRect(72,910,684,388);
     for(let y=916;y<1294;y+=11)for(let x=78;x<752;x+=13){const seed=(x*31+y*17)%101;if(seed<13){ctx.fillStyle=seed%2?'rgba(75,91,107,.20)':'rgba(170,178,180,.28)';ctx.fillRect(x+(seed%5),y+(seed%3),1+(seed%2),1)}}
     ctx.fillStyle='#050505';ctx.textAlign='left';ctx.font='700 52px Arial,sans-serif';ctx.fillText('68',86,967);ctx.textAlign='center';ctx.font='43px Arial,sans-serif';
-    ctx.fillText('Как называется',414,1080);ctx.fillText('столица',414,1142);ctx.fillText('Люксембурга?',414,1204);
+    ctx.fillText('Какой город является',414,1110);ctx.fillText('столицей Люксембурга?',414,1173);
     ctx.save();ctx.translate(19,1268);ctx.rotate(-Math.PI/2);ctx.textAlign='left';ctx.font='700 17px Arial,sans-serif';ctx.fillStyle='#d9bd87';ctx.fillText('68',0,0);ctx.restore();
     ctx.fillStyle='#d5b477';ctx.fillRect(0,0,6,1298);ctx.fillRect(820,0,6,1298);
     card68DataUrl=canvas.toDataURL('image/webp',.94);resolve(card68DataUrl);
