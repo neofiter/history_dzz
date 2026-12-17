@@ -11,6 +11,7 @@ on:
       - release-inbox/v17.9/site-source-v17.9-review.tar.xz
       - assets/min/**
       - game/**
+      - '!game/achievements/**'
       - scripts/inject-game-link.py
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
