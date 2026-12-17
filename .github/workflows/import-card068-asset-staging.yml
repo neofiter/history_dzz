@@ -119,7 +119,6 @@ jobs:
               'game/sw.js', 'game/assets/css/game-v11-duel-layout.css',
               'game/ACHIEVEMENTS_API.md', 'game/achievements/achievements.json',
               'game/GAME_RELEASE_18.0.3.md', 'V18_0_3_BUILD_NOTES_RU.md',
-              '.github/workflows/game-achievements-sync.yml'
           ]
           for rel in files:
               src, dst = staging / rel, site / rel
@@ -150,22 +149,6 @@ jobs:
               raise SystemExit('Missing solo menu control')
           PY
 
-      - name: Exclude mirror-only achievements commits from Pages deployments
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          from pathlib import Path
-          p = Path('site/.github/workflows/deploy-pages.yml')
-          text = p.read_text(encoding='utf-8')
-          positive = '      - game/**\n'
-          negative = "      - '!game/achievements/**'\n"
-          if positive not in text:
-              raise SystemExit('Could not locate game/** path filter in Pages workflow')
-          if negative not in text:
-              p.write_text(text.replace(positive, positive + negative, 1), encoding='utf-8')
-          PY
-
       - name: Commit and push version 18.0.3 to main
         working-directory: site
         shell: bash
@@ -175,7 +158,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A game/cards/068.webp game/cards/068.svg game/cards-data.js game/app.js game/index.html game/style.css game/sw.js game/assets/css/game-v11-duel-layout.css game/ACHIEVEMENTS_API.md game/achievements/achievements.json game/GAME_RELEASE_18.0.3.md V18_0_3_BUILD_NOTES_RU.md .github/workflows/game-achievements-sync.yml .github/workflows/deploy-pages.yml
+          git add -A game/cards/068.webp game/cards/068.svg game/cards-data.js game/app.js game/index.html game/style.css game/sw.js game/assets/css/game-v11-duel-layout.css game/ACHIEVEMENTS_API.md game/achievements/achievements.json game/GAME_RELEASE_18.0.3.md V18_0_3_BUILD_NOTES_RU.md
           git commit -m 'Release game v18.0.3 with card 068 and cloud achievements'
           git push origin HEAD:main
           gh workflow run deploy-pages.yml --repo neofiter/history_dzz --ref main
