@@ -46,7 +46,7 @@ function soloNext(){
  if(!soloStarted||soloFinished)return;
  if(soloIndex>=soloDeck.length||soloSeconds<=0){finishSolo();return}
  soloInputLocked=false;$('soloAnswer').disabled=false;$('soloSubmit').disabled=false;$('soloSkip').disabled=false;
- const c=soloDeck[soloIndex];$('soloFace').src=soloKind==='questions'?c.face:c.photo;$('soloFace').alt=(soloKind==='questions'?'Карточка ':'Снимок ')+(soloIndex+1);
+ const c=soloDeck[soloIndex];const imageSrc=soloKind==='questions'?(c.face||c.card||c.photo):c.photo;$('soloFace').src=imageSrc;$('soloFace').alt=soloKind==='questions'?'Полная карточка с вопросом '+(c.id??soloIndex+1):'Спутниковый снимок '+(c.id??soloIndex+1);$('soloFace').style.objectFit='contain';$('soloFace').style.width='auto';$('soloFace').style.height='auto';
  $('soloProgress').textContent='Верных: '+soloScore+' · Рекорд: '+soloRecord+' · '+(soloIndex+1)+'/'+soloDeck.length;
  $('soloAnswer').value='';$('soloFeedback').textContent='';$('soloAnswer').focus();
 }
@@ -55,7 +55,7 @@ function submitSolo(skipped=false){
  const c=soloDeck[soloIndex];if(!c){finishSolo();return}
  soloInputLocked=true;$('soloAnswer').disabled=true;$('soloSubmit').disabled=true;$('soloSkip').disabled=true;
  const answer=$('soloAnswer').value.trim(),expected=duelAnswerFor(c),ok=!skipped&&answerMatches(answer,expected);
- if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?c.face:c.photo,skipped:!!skipped});
+ if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?(c.face||c.card||c.photo):c.photo,skipped:!!skipped});
  soloIndex++;$('soloFeedback').textContent=ok?'Верно!':(skipped?'Пропущено. Правильный ответ: ':'Правильный ответ: ')+expected;
  if(soloIndex>=soloDeck.length||soloSeconds<=0){finishSolo();return}
  if(soloAdvanceTimeout)clearTimeout(soloAdvanceTimeout);
@@ -137,7 +137,7 @@ $('show').onclick=()=>{show('answer');hide('l1actions');show('judge');scheduleAd
 $('l1right').onclick=()=>{scores[turn]++;idx++;turn=(turn+1)%players.length;renderL1();scheduleAdaptiveFit();persistGame()};
 $('l1wrong').onclick=()=>{idx++;turn=(turn+1)%players.length;renderL1();scheduleAdaptiveFit();persistGame()};
 async function startSolo(kind='photos'){
- soloKind=kind;$('soloModeTitle').textContent=kind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
+ soloKind=kind;$('solo').classList.toggle('is-question-mode',kind==='questions');$('soloModeTitle').textContent=kind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
  hide('game');hide('level1');hide('level2');show('solo');hide('finish');hide('soloReview');
  soloDeck=shuffle(DATA.filter(c=>c.archive!==false));soloIndex=0;soloScore=0;soloErrors=[];soloSeconds=60;soloStarted=false;soloFinished=false;soloInputLocked=false;soloCloudReady=false;
  if(soloAdvanceTimeout){clearTimeout(soloAdvanceTimeout);soloAdvanceTimeout=null}
