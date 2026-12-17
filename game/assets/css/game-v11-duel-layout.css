@@ -99,18 +99,25 @@
  #chains .player-duel-grid .duel-pair .photo-cell img{height:clamp(105px,32vw,180px)!important}
 }
 
-/* 18.0.3.1 — show the complete question card in single-player question mode */
+/* 18.0.3.2 — question cards must retain their full natural proportions.
+   Do not constrain image height or use a fixed aspect ratio: allow page scrolling. */
 #solo.is-question-mode .solo-photo {
+  display: flex !important;
+  width: 100% !important;
   max-height: none !important;
+  height: auto !important;
   overflow: visible !important;
   align-items: flex-start !important;
+  justify-content: center !important;
 }
 #solo.is-question-mode .solo-photo img {
   display: block !important;
-  width: auto !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 754px !important;
   height: auto !important;
-  max-width: 100% !important;
-  max-height: min(72dvh, 820px) !important;
-  object-fit: contain !important;
-  object-position: center top !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: unset !important;
+  object-position: initial !important;
 }
