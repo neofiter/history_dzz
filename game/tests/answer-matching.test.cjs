@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const source=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
+const start=source.indexOf('const norm='),end=source.indexOf('function shuffle(a)',start);
+assert.ok(start>=0&&end>start,'matcher code is present');
+const match=vm.runInNewContext('(function(){'+source.slice(start,end)+';return answerMatches;})()');
+const yes=[['Эльбрус','Гора Эльбрус'],['Кижи','о.Кижи, Онежское озеро'],['Лимпопо','река Лимпопо'],['Байконур','Космодром Байконур'],['Ключевская сопка (Ключевской)','Вулкан Ключевская Сопка'],['Ключевской','Вулкан Ключевская Сопка'],['Уральские','Уральские горы'],['Фонтан короля Фахда','Джидда, Фонтан короля Фахда'],['Михайловское','Усадьба «Михайловское»'],['Нарын-Кала','Цитадель Нарын-Кала'],['Люксембурк','Люксембург']];
+const no=[['по','река Лимпопо'],['попо','река Лимпопо'],['город','город Люксембург'],['Люкс','Люксембург'],['','гора Эльбрус']];
+for(const [a,b] of yes)assert.equal(match(a,b),true,a);
+for(const [a,b] of no)assert.equal(match(a,b),false,a);
+console.log('OK: '+yes.length+' positive and '+no.length+' negative answer cases');
