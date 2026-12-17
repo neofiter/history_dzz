@@ -98,3 +98,19 @@
  #chains .player-duel-grid .duel-pair .answer-cell,#chains .player-duel-grid .duel-pair .photo-cell{min-height:150px!important}
  #chains .player-duel-grid .duel-pair .photo-cell img{height:clamp(105px,32vw,180px)!important}
 }
+
+/* 18.0.3.1 — show the complete question card in single-player question mode */
+#solo.is-question-mode .solo-photo {
+  max-height: none !important;
+  overflow: visible !important;
+  align-items: flex-start !important;
+}
+#solo.is-question-mode .solo-photo img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: min(72dvh, 820px) !important;
+  object-fit: contain !important;
+  object-position: center top !important;
+}
