@@ -1,0 +1,63 @@
+name: Sync game achievements mirror
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: game-achievements-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Download achievements from Cloudflare D1 API
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p game/achievements
+          curl --fail --location --silent --show-error \
+            https://history-dzz-game-api.neofiter.workers.dev/api/export \
+            -o game/achievements/achievements.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('game/achievements/achievements.json')
+          data=json.loads(p.read_text(encoding='utf-8'))
+          if data.get('schemaVersion') != 1 or not isinstance(data.get('entries'), list):
+              raise SystemExit('Unexpected achievements export schema')
+          for item in data['entries']:
+              if item.get('mode') not in ('photos','questions'):
+                  raise SystemExit('Unexpected achievement mode')
+              if not isinstance(item.get('name'),str) or not item['name'].strip():
+                  raise SystemExit('Missing player name')
+              if not isinstance(item.get('bestScore'),int) or item['bestScore'] < 0:
+                  raise SystemExit('Invalid best score')
+          p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(f"Validated {len(data['entries'])} achievement entries")
+          PY
+
+      - name: Commit only when mirror changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add game/achievements/achievements.json
+          if git diff --cached --quiet; then
+            echo "Achievements mirror is already current"
+            exit 0
+          fi
+          git commit -m 'Sync game achievements mirror from Cloudflare'
+          git push origin HEAD:main
