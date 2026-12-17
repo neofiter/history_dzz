@@ -121,11 +121,25 @@ jobs:
               shutil.copy2(src, dst)
 
           data = (site / 'game/cards-data.js').read_text(encoding='utf-8')
-          if data.count('face:"cards/068.webp"') != 1:
+          if data.count('"face":"cards/068.webp"') != 1:
               raise SystemExit('The card data must point exactly once to cards/068.webp')
           if 'cards/068.svg' in data:
               raise SystemExit('A stale card 068 SVG reference remains')
           (site / 'game/cards/068.svg').unlink(missing_ok=True)
+          PY
+          node --check site/game/app.js
+          node --check site/game/cards-data.js
+          node --check site/game/sw.js
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          html=Path('site/game/index.html').read_text(encoding='utf-8')
+          if 'id="soloMenu"' not in html or 'id="soloCloudStatus"' not in html:
+              raise SystemExit('Missing solo menu/cloud status controls')
+          if 'value="4"' not in html:
+              raise SystemExit('Missing solo card-question mode selector')
+          if 'id="soloMenu"' not in html:
+              raise SystemExit('Missing solo menu control')
           PY
 
       - name: Exclude mirror-only achievements commits from Pages deployments
