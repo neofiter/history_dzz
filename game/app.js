@@ -46,7 +46,7 @@ function soloNext(){
  if(!soloStarted||soloFinished)return;
  if(soloIndex>=soloDeck.length||soloSeconds<=0){finishSolo();return}
  soloInputLocked=false;$('soloAnswer').disabled=false;$('soloSubmit').disabled=false;$('soloSkip').disabled=false;
- const c=soloDeck[soloIndex];const imageSrc=soloKind==='questions'?(c.face||c.card||c.photo):c.photo;$('soloFace').src=imageSrc;$('soloFace').alt=soloKind==='questions'?'Полная карточка с вопросом '+(c.id??soloIndex+1):'Спутниковый снимок '+(c.id??soloIndex+1);$('soloFace').style.objectFit='contain';$('soloFace').style.width='auto';$('soloFace').style.height='auto';
+ const c=soloDeck[soloIndex];const imageSrc=soloKind==='questions'?c.face:c.photo;if(soloKind==='questions'&&!imageSrc)console.error('У карточки отсутствует полный файл face:',c.id);$('soloFace').src=imageSrc;$('soloFace').alt=soloKind==='questions'?'Полная карточка с вопросом '+(c.id??soloIndex+1):'Спутниковый снимок '+(c.id??soloIndex+1);$('soloFace').style.objectFit='contain';$('soloFace').style.width='auto';$('soloFace').style.height='auto';
  $('soloProgress').textContent='Верных: '+soloScore+' · Рекорд: '+soloRecord+' · '+(soloIndex+1)+'/'+soloDeck.length;
  $('soloAnswer').value='';$('soloFeedback').textContent='';$('soloAnswer').focus();
 }
