@@ -5,7 +5,7 @@ Cloudflare Worker: https://history-dzz-game-api.neofiter.workers.dev
 База: Cloudflare D1 `history-dzz-game-achievements` (юрисдикция EU).
 
 ## Методы
-- `GET /api/health` — проверка службы.
+- `GET /health` — проверка службы.
 - `GET /api/player?deviceId=<UUID>` — профиль и личные рекорды браузера.
 - `POST /api/register` — регистрация/обновление имени игрока.
 - `POST /api/submit` — передача результата одиночного режима.
