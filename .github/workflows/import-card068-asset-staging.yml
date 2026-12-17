@@ -1,0 +1,163 @@
+name: Import game card 068 and prepare release 18.0.3
+
+on:
+  push:
+    branches:
+      - work/card068-asset-staging
+    paths:
+      - .github/workflows/import-card068-asset-staging.yml
+      - game/**
+      - V18_0_3_BUILD_NOTES_RU.md
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: import-card068-asset-staging
+  cancel-in-progress: false
+
+jobs:
+  import-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+          persist-credentials: true
+
+      - name: Checkout release staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: staging
+
+      - name: Build card 068 WebP from original game photo in the shared card design
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+
+          site = Path('site')
+          template_path = site / 'game/cards/067.webp'
+          photo_path = site / 'game/photos/068.webp'
+          if not template_path.is_file() or not photo_path.is_file():
+              raise SystemExit('Missing card 067 template or original card 068 photo asset')
+
+          template = Image.open(template_path).convert('RGB')
+          photo = Image.open(photo_path).convert('RGB')
+          if template.size != (826, 1298):
+              raise SystemExit(f'Unexpected common card template size: {template.size}')
+          if photo.size != (754, 895):
+              raise SystemExit(f'Unexpected card 068 photo asset size: {photo.size}')
+
+          canvas = template.copy()
+          # The photo asset contains the full upper frame and is centered between
+          # the same outer rails used by the neighbouring game cards.
+          canvas.paste(photo, (36, 0))
+
+          # Reuse the unobstructed paper grain at the right edge of card 067.
+          strip = template.crop((708, 910, 756, 1298))
+          paper = Image.new('RGB', (684, 388))
+          for x in range(0, 684, 48):
+              paper.paste(strip.crop((0, 0, min(48, 684 - x), 388)), (x, 0))
+          noise = Image.effect_noise((684, 388), 8).convert('L')
+          noise_rgb = Image.merge('RGB', (noise, noise, noise))
+          paper = Image.blend(paper, noise_rgb, 0.025)
+          canvas.paste(paper, (72, 910))
+
+          draw = ImageDraw.Draw(canvas)
+          # Replace the number on the left rail without disturbing its decoration.
+          draw.rectangle((5, 951, 27, 1022), fill=(0, 0, 0))
+          small_font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 18)
+          draw.text((7, 955), '6', font=small_font, fill=(213, 180, 119))
+          draw.text((7, 976), '8', font=small_font, fill=(213, 180, 119))
+
+          question_font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 43)
+          for line, y in [('Как называется', 1038), ('столица Люксембурга?', 1105)]:
+              bounds = draw.textbbox((0, 0), line, font=question_font)
+              x = (826 - (bounds[2] - bounds[0])) // 2
+              draw.text((x, y), line, font=question_font, fill=(7, 7, 7))
+
+          output = site / 'game/cards/068.webp'
+          canvas.save(output, 'WEBP', quality=94, method=6)
+          with Image.open(output) as final:
+              final.load()
+              if final.format != 'WEBP' or final.mode != 'RGB' or final.size != (826, 1298):
+                  raise SystemExit('Card 068 WebP validation failed')
+              if final.getbbox() is None:
+                  raise SystemExit('Card 068 WebP is blank')
+          digest = hashlib.sha256(output.read_bytes()).hexdigest()
+          print(f'Created {output}: {output.stat().st_size} bytes, 826x1298 RGB WebP, SHA-256 {digest}')
+          PY
+
+      - name: Copy the reviewed 18.0.3 game release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          staging = Path('staging')
+          site = Path('site')
+          files = [
+              'game/app.js', 'game/index.html', 'game/cards-data.js', 'game/style.css',
+              'game/sw.js', 'game/assets/css/game-v11-duel-layout.css',
+              'game/ACHIEVEMENTS_API.md', 'game/achievements/achievements.json',
+              'game/GAME_RELEASE_18.0.3.md', 'V18_0_3_BUILD_NOTES_RU.md',
+              '.github/workflows/game-achievements-sync.yml'
+          ]
+          for rel in files:
+              src, dst = staging / rel, site / rel
+              if not src.is_file():
+                  raise SystemExit(f'Missing reviewed release file: {rel}')
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+
+          data = (site / 'game/cards-data.js').read_text(encoding='utf-8')
+          if data.count('face:"cards/068.webp"') != 1:
+              raise SystemExit('The card data must point exactly once to cards/068.webp')
+          if 'cards/068.svg' in data:
+              raise SystemExit('A stale card 068 SVG reference remains')
+          (site / 'game/cards/068.svg').unlink(missing_ok=True)
+          PY
+
+      - name: Exclude mirror-only achievements commits from Pages deployments
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('site/.github/workflows/deploy-pages.yml')
+          text = p.read_text(encoding='utf-8')
+          positive = '      - game/**\\n'
+          negative = "      - '!game/achievements/**'\\n"
+          if positive not in text:
+              raise SystemExit('Could not locate game/** path filter in Pages workflow')
+          if negative not in text:
+              p.write_text(text.replace(positive, positive + negative, 1), encoding='utf-8')
+          PY
+
+      - name: Commit and push version 18.0.3 to main
+        working-directory: site
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A game/cards/068.webp game/cards/068.svg game/cards-data.js game/app.js game/index.html \\
+            game/style.css game/sw.js game/assets/css/game-v11-duel-layout.css \\
+            game/ACHIEVEMENTS_API.md game/achievements/achievements.json game/GAME_RELEASE_18.0.3.md \\
+            V18_0_3_BUILD_NOTES_RU.md .github/workflows/game-achievements-sync.yml \\
+            .github/workflows/deploy-pages.yml
+          git commit -m 'Release game v18.0.3 with card 068 and cloud achievements'
+          git push origin HEAD:main
+          gh workflow run deploy-pages.yml --repo neofiter/history_dzz --ref main
