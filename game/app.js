@@ -124,6 +124,18 @@ function returnToSetup(force=false){
  hide('game');hide('finish');hide('solo');hide('soloReview');show('setup');document.querySelector('.site-frame').classList.remove('is-game-active','is-level1','is-level2')
 }
 $('menu').onclick=()=>returnToSetup(false);$('soloMenu').onclick=()=>returnToSetup(false);$('again').onclick=()=>returnToSetup(true);
+function startL1(){hide('level2');show('level1');const selected=$('deckCount').value;const count=selected==='all'?DATA.length:Number(selected);deck=shuffle(DATA).slice(0,count);idx=0;turn=0;renderL1()}
+function renderL1(){
+ if(idx>=deck.length){finish();return}
+ const c=deck[idx],face=$('face');face.onload=scheduleAdaptiveFit;face.alt='Карточка '+String(c.id??(idx+1));
+ face.src=c.face;
+ face.dataset.caption='Карточка '+(c.id??(idx+1));face.onclick=()=>window.openGamePhoto(face.src,face.dataset.caption,face);face.style.cursor='zoom-in';
+ $('answer').textContent=c.answer;hide('answer');show('l1actions');hide('judge');$('turn').textContent='Ход: '+players[turn];
+ $('progress').textContent='Карточка '+(idx+1)+' из '+deck.length;$('score1').innerHTML=scoreHTML();scheduleAdaptiveFit();persistGame()
+}
+$('show').onclick=()=>{show('answer');hide('l1actions');show('judge');scheduleAdaptiveFit();persistGame()};
+$('l1right').onclick=()=>{scores[turn]++;idx++;turn=(turn+1)%players.length;renderL1();scheduleAdaptiveFit();persistGame()};
+$('l1wrong').onclick=()=>{idx++;turn=(turn+1)%players.length;renderL1();scheduleAdaptiveFit();persistGame()};
 async function startSolo(kind='photos'){
  soloKind=kind;$('soloModeTitle').textContent=kind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
  hide('game');hide('level1');hide('level2');show('solo');hide('finish');hide('soloReview');
