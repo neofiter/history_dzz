@@ -8,6 +8,12 @@ on:
       - .github/workflows/import-card068-asset-staging.yml
       - game/**
       - V18_0_3_BUILD_NOTES_RU.md
+  pull_request:
+    branches:
+      - main
+    paths:
+      - game/**
+      - V18_0_3_BUILD_NOTES_RU.md
 
 permissions:
   contents: write
@@ -30,8 +36,10 @@ jobs:
 
       - name: Checkout release staging branch
         uses: actions/checkout@v4
+        env:
+          STAGING_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ env.STAGING_REF }}
           path: staging
 
       - name: Build card 068 WebP from original game photo in the shared card design
