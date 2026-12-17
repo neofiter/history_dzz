@@ -111,7 +111,7 @@ function buildCard68Face(card){
   source.onload=()=>{
    try{
     const canvas=document.createElement('canvas');canvas.width=826;canvas.height=1298;
-    const ctx=canvas.getContext('2d');if(!ctx){resolve(card.photo);return}
+    const ctx=canvas.getContext('2d');if(!ctx){resolve(card.face||card.photo);return}
     ctx.fillStyle='#050505';ctx.fillRect(0,0,826,1298);
     const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill()};
     for(let y=5;y<1290;y+=38){ctx.fillStyle='#f2f0e8';rounded(33,y,28,24,7);rounded(765,y,28,24,7);ctx.fillStyle='#d5b477';ctx.fillRect(3,y+11,25,4);ctx.fillRect(3,y+20,17,4);ctx.fillRect(798,y+11,25,4);ctx.fillRect(806,y+20,17,4)}
@@ -126,9 +126,9 @@ function buildCard68Face(card){
     ctx.save();ctx.translate(19,1268);ctx.rotate(-Math.PI/2);ctx.textAlign='left';ctx.font='700 17px Arial,sans-serif';ctx.fillStyle='#d9bd87';ctx.fillText('68',0,0);ctx.restore();
     ctx.fillStyle='#d5b477';ctx.fillRect(0,0,6,1298);ctx.fillRect(820,0,6,1298);
     card68DataUrl=canvas.toDataURL('image/webp',.94);resolve(card68DataUrl);
-   }catch(e){console.warn('Не удалось сформировать карточку 68',e);resolve(card.photo)}
+   }catch(e){console.warn('Не удалось сформировать карточку 68',e);resolve(card.face||card.photo)}
   };
-  source.onerror=()=>resolve(card.photo);source.src=card.photo;
+  source.onerror=()=>resolve(card.face||card.photo);source.src=card.photo;
  });
 }
 
