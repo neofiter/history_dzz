@@ -55,7 +55,7 @@ function submitSolo(skipped=false){
  const c=soloDeck[soloIndex];if(!c){finishSolo();return}
  soloInputLocked=true;$('soloAnswer').disabled=true;$('soloSubmit').disabled=true;$('soloSkip').disabled=true;
  const answer=$('soloAnswer').value.trim(),expected=duelAnswerFor(c),ok=!skipped&&answerMatches(answer,expected);
- if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?(c.face||c.card||c.photo):c.photo,skipped:!!skipped});
+ if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?c.face:c.photo,skipped:!!skipped});
  soloIndex++;$('soloFeedback').textContent=ok?'Верно!':(skipped?'Пропущено. Правильный ответ: ':'Правильный ответ: ')+expected;
  if(soloIndex>=soloDeck.length||soloSeconds<=0){finishSolo();return}
  if(soloAdvanceTimeout)clearTimeout(soloAdvanceTimeout);
