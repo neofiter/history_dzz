@@ -82,3 +82,19 @@
  .site-frame.is-game-active #level2 .round-actions #roundStatus{font-size:11px!important;line-height:1.3!important}
 }
 .site-frame.is-game-active #level2 .round-actions #roundStatus{font-size:clamp(11px,1vw,14px)!important;line-height:1.3!important}
+
+/* 18.0.3 — each duel tab shows one player's paired answer/card columns */
+#chains .player-duel-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;min-width:0!important;gap:12px!important}
+#chains .player-duel-grid .player-duel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;align-content:start;gap:7px!important;min-width:0}
+#chains .player-duel-grid .player-duel .duel-heading{grid-row:1;min-width:0}
+#chains .player-duel-grid .duel-pair{display:grid!important;grid-column:1/-1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;min-width:0}
+#chains .player-duel-grid .duel-pair .answer-cell,#chains .player-duel-grid .duel-pair .photo-cell{min-width:0!important;min-height:145px!important;height:auto!important}
+#chains .player-duel-grid .duel-pair .photo-cell img{height:clamp(100px,13vw,160px)!important;max-height:none!important}
+@media(max-width:650px){
+ #chains .player-duel-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}
+ #chains .player-duel-grid .player-duel{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #chains .player-duel-grid .duel-pair{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #chains .player-duel-grid[data-active-player="0"] .player-duel[data-player="1"],#chains .player-duel-grid[data-active-player="1"] .player-duel[data-player="0"]{display:none!important}
+ #chains .player-duel-grid .duel-pair .answer-cell,#chains .player-duel-grid .duel-pair .photo-cell{min-height:150px!important}
+ #chains .player-duel-grid .duel-pair .photo-cell img{height:clamp(105px,32vw,180px)!important}
+}

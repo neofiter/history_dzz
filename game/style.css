@@ -50,3 +50,8 @@ body{font-family:Georgia,'Times New Roman',serif;background:#07091c;color:#f4f1f
 /* v0.9: larger duel answer feedback and manual grade controls (2x). */
 .auto-verdict{font-size:1.4rem!important;line-height:1.25;font-weight:700}
 .judge-button{font-size:1.36rem!important;line-height:1.2;padding:10px 5px!important}
+
+/* 18.0.3 — single-player mode toolbar */
+.solo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.solo-toolbar strong{font-size:clamp(12px,2.4vw,16px);letter-spacing:.08em;color:#e5b64e}
+#soloCloudStatus{min-height:1.4em}
