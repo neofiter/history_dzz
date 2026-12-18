@@ -203,6 +203,10 @@ HEADER_WIDTH_CSS = r"""/* HEADER_WIDTH_ADAPTATION_V1
     max-width: clamp(66px, 11vw, 120px) !important;
   }
 }
+
+/* Header labels use a semibold/bold weight on every viewport. */
+.top .topin > .brand > span:not(.brandmark),
+.top .topin > .nav > a { font-weight: 700 !important; }
 """
 responsive_css_path = root / 'assets' / 'css' / 'header-width-adaptation.css'
 responsive_css_path.parent.mkdir(parents=True, exist_ok=True)
@@ -219,7 +223,7 @@ for page in sorted(root.rglob('*.html')):
         r'\s*<link\b(?=[^>]*href=["\'][^"\']*header-width-adaptation\.css(?:\?[^"\']*)?["\'])[^>]*>\s*',
         '\n', page_text, flags=re.I
     )
-    link = f'<link rel="stylesheet" href="{relative_css}?v=20261218-width1" data-header-width-adaptation="v1">\n'
+    link = f'<link rel="stylesheet" href="{relative_css}?v=20261218-width2" data-header-width-adaptation="v2">\n'
     page_text, link_count = re.subn(r'</head\s*>', lambda match: link + match.group(0), page_text, count=1, flags=re.I)
     if link_count != 1:
         raise SystemExit(f'Could not insert responsive header CSS in {page}.')
