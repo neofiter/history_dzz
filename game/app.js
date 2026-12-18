@@ -66,7 +66,7 @@ function startSoloTimer(){
   soloTotalSeconds=Math.max(0,Math.ceil((soloDeadline-now)/1000));
   soloSeconds=Math.max(0,Math.ceil((soloQuestionDeadline-now)/1000));
   updateSoloTimer();
-  if(soloTotalSeconds<=0){finishSolo();return}
+  if(soloTotalSeconds<=0){if(!soloInputLocked)finishSolo();return}
   if(soloSeconds<=0){submitSolo(true);return}
   saveSoloState();
  };
@@ -90,7 +90,7 @@ function soloNext(preserveAnswer='',keepQuestionDeadline=false){
  image.style.objectFit='contain';image.style.width='auto';image.style.height='auto';
  $('soloAnswer').value=preserveAnswer;
  updateSoloProgress();updateSoloTimer();
- $('soloFeedback').textContent='';
+ $('soloFeedback').textContent='';$('soloFeedback').classList.remove('solo-feedback-correct','solo-feedback-incorrect');
  saveSoloState();scheduleAdaptiveFit();
 }
 function submitSolo(skipped=false){
@@ -105,14 +105,16 @@ function submitSolo(skipped=false){
  $('soloAnswer').value='';
  if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?(c.face||('cards/'+String(c.id).padStart(3,'0')+'.webp')):c.photo,skipped:countedAsSkip});
  soloIndex++;
- $('soloFeedback').textContent=ok?'Верно!':(countedAsSkip?(timedOut?'Время на ответ истекло. Неверно. Правильный ответ: ':'Пропущено. Неверно. Правильный ответ: '):'Неверно. Правильный ответ: ')+expected;
- if(soloIndex>=soloDeck.length||Date.now()>=soloDeadline){finishSolo();return}
+ const feedback=$('soloFeedback');
+ feedback.classList.remove('solo-feedback-correct','solo-feedback-incorrect');
+ feedback.classList.add(ok?'solo-feedback-correct':'solo-feedback-incorrect');
+ feedback.textContent=ok?'Верно!':(countedAsSkip?(timedOut?'Время на ответ истекло. Неверно. Правильный ответ: ':'Пропущено. Неверно. Правильный ответ: '):'Неверно. Правильный ответ: ')+expected;
  soloQuestionDeadline=Math.min(Date.now()+40000,soloDeadline);
  soloSeconds=Math.max(0,Math.ceil((soloQuestionDeadline-Date.now())/1000));
  soloTotalSeconds=Math.max(0,Math.ceil((soloDeadline-Date.now())/1000));
  updateSoloTimer();saveSoloState();
  if(soloAdvanceTimeout)clearTimeout(soloAdvanceTimeout);
- soloAdvanceTimeout=setTimeout(()=>{soloAdvanceTimeout=null;soloNext('',true)},ok?450:950);
+ soloAdvanceTimeout=setTimeout(()=>{soloAdvanceTimeout=null;if(soloIndex>=soloDeck.length||Date.now()>=soloDeadline){finishSolo();return}soloNext('',true)},2000);
 }
 function finishSolo(){
  if(soloFinished)return;soloFinished=true;stopSoloTimer();clearSoloSavedGame();soloDeadline=0;soloQuestionDeadline=0;soloSeconds=0;soloTotalSeconds=0;
