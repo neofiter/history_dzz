@@ -247,10 +247,13 @@ function renderRound(restoring=false){if(round>=totalRounds||(!roundData.length&
 function renderDuelGrid(){
  let html='<div class="round-board"><div class="duel-grid player-duel-grid">';
  for(let p=0;p<2;p++){
-  html+='<section class="player-duel" data-player="'+p+'"><div class="duel-heading">ОТВЕТЫ · '+esc(players[p]).toUpperCase()+'</div><div class="duel-heading">КАРТОЧКИ · '+esc(players[p]).toUpperCase()+'</div>';
+  const firstHeading=p===1?'КАРТОЧКИ':'ОТВЕТЫ',secondHeading=p===1?'ОТВЕТЫ':'КАРТОЧКИ';
+  html+='<section class="player-duel" data-player="'+p+'"><div class="duel-heading">'+firstHeading+' · '+esc(players[p]).toUpperCase()+'</div><div class="duel-heading">'+secondHeading+' · '+esc(players[p]).toUpperCase()+'</div>';
   for(let row=0;row<5;row++){
    const card=roundData[p].cards[row];
-   html+='<div class="duel-pair"><div class="answer-cell"><div class="answer-label">'+esc(players[p])+' · ответ '+(row+1)+'</div><input class="answer-input" type="text" autocomplete="off" data-player="'+p+'" data-card="'+row+'" aria-label="Ответ '+esc(players[p])+', карточка '+(row+1)+'" placeholder="Ответ '+(row+1)+'"><div class="auto-verdict" id="verdict-'+p+'-'+row+'"></div><div class="judge-controls hidden" id="judge-'+p+'-'+row+'"><button class="judge-button" data-grade="1" data-player="'+p+'" data-card="'+row+'">Верно</button><button class="judge-button" data-grade="0" data-player="'+p+'" data-card="'+row+'">Неверно</button></div></div><div class="photo-cell"><img src="'+esc(card.photo)+'" alt="Карточка '+(row+1)+' для '+esc(players[p])+'" loading="eager" data-lightbox="'+esc(card.photo)+'" data-caption="'+esc(players[p])+' · карточка '+(row+1)+'"></div></div>';
+   const answerCell='<div class="answer-cell"><div class="answer-label">'+esc(players[p])+' · ответ '+(row+1)+'</div><input class="answer-input" type="text" autocomplete="off" data-player="'+p+'" data-card="'+row+'" aria-label="Ответ '+esc(players[p])+', карточка '+(row+1)+'" placeholder="Ответ '+(row+1)+'"><div class="auto-verdict" id="verdict-'+p+'-'+row+'"></div><div class="judge-controls hidden" id="judge-'+p+'-'+row+'"><button class="judge-button" data-grade="1" data-player="'+p+'" data-card="'+row+'">Верно</button><button class="judge-button" data-grade="0" data-player="'+p+'" data-card="'+row+'">Неверно</button></div></div>';
+   const photoCell='<div class="photo-cell"><img src="'+esc(card.photo)+'" alt="Карточка '+(row+1)+' для '+esc(players[p])+'" loading="eager" data-lightbox="'+esc(card.photo)+'" data-caption="'+esc(players[p])+' · карточка '+(row+1)+'"></div>';
+   html+='<div class="duel-pair" data-player="'+p+'" data-card="'+row+'">'+(p===1?photoCell+answerCell:answerCell+photoCell)+'</div>';
   }
   html+='</section>';
  }
