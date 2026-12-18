@@ -148,3 +148,16 @@
 /* 18.0.3.5 — solo menu button is identical in placement and sizing to the main menu button. */
 #solo .game-toolbar #soloMenu{order:1;flex:0 0 auto;white-space:nowrap}
 #solo .game-toolbar .game-toolbar-label{order:2;min-width:0}
+
+
+/* 18.0.3.6 — separate current-answer and total-session timers. */
+#solo .solo-timer-pair{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,2vw,22px);min-width:0}
+#solo .solo-timer-pair>span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#solo .solo-timer-pair small{font-size:clamp(10px,1vw,12px);font-weight:600;opacity:.82}
+#solo .solo-timer-pair b{font-variant-numeric:tabular-nums;font-size:clamp(15px,1.35vw,19px);font-weight:800;letter-spacing:.03em}
+#solo .solo-timer-current.is-low-time b{color:#ff8d8d}
+@media(max-width:480px){
+ #solo .solo-stats{align-items:flex-start!important;gap:8px!important;flex-wrap:wrap}
+ #solo .solo-timer-pair{width:100%;justify-content:space-between}
+ #solo .solo-timer-pair>span{gap:5px}
+}
