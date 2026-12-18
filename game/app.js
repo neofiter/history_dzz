@@ -69,21 +69,19 @@ function soloNext(preserveAnswer=''){
  if(soloIndex>=soloDeck.length||soloSeconds<=0){finishSolo();return}
  soloInputLocked=false;$('soloAnswer').disabled=false;$('soloSubmit').disabled=false;$('soloSkip').disabled=false;
  const c=soloDeck[soloIndex];
- // Question mode always uses the complete card face from game/cards/*.webp.
- // It must never fall back to photos/*.webp, which is the duel/guess-the-photo asset.
+ // Question mode uses the complete card face, matching the main level-1 card display.
  const cardId=String(c.id).padStart(3,'0');
  const imageSrc=soloKind==='questions'?(c.face||('cards/'+cardId+'.webp')):c.photo;
  const image=$('soloFace');
+ image.onload=scheduleAdaptiveFit;
  if(!imageSrc){image.removeAttribute('src');console.error('Не найден файл изображения карточки',c.id,soloKind)}
  else image.src=imageSrc;
  image.alt=soloKind==='questions'?'Полная карточка с вопросом '+(c.id??soloIndex+1):'Спутниковый снимок '+(c.id??soloIndex+1);
- image.style.objectFit=soloKind==='questions'?'contain':'contain';
- image.style.width=soloKind==='questions'?'100%':'auto';
- image.style.height='auto';
+ image.style.objectFit='contain';image.style.width='auto';image.style.height='auto';
  $('soloAnswer').value=preserveAnswer;
  updateSoloProgress();
  $('soloFeedback').textContent='';
- saveSoloState();
+ saveSoloState();scheduleAdaptiveFit();
 }
 function submitSolo(skipped=false){
  if(!soloStarted||soloFinished||soloInputLocked)return;
@@ -110,7 +108,7 @@ function finishSolo(){
  else $('soloReview').innerHTML='<h3>Отлично! Ошибок нет.</h3>';
  if(soloCloudReady){sendSoloAchievement(name,soloKind,soloScore).then(saved=>{const best=Math.max(Number(saved.bestScore)||0,record.record);saveSoloRecord(name,best,soloKind);const status=$('soloSaveStatus');if(status)status.textContent='Достижение сохранено на сервере. Общий рекорд: '+best+'.'}).catch(error=>{const status=$('soloSaveStatus');if(status)status.textContent='Не удалось передать результат в общую таблицу: '+error.message+'. Локальная копия сохранена.';});}
 }
-function scheduleAdaptiveFit(){if(fitRaf)return;fitRaf=requestAnimationFrame(()=>{fitRaf=0;if(level===1)fitLevel1Card();else if(level===2)fitDuelTable()})}
+function scheduleAdaptiveFit(){if(fitRaf)return;fitRaf=requestAnimationFrame(()=>{fitRaf=0;if(level===1)fitLevel1Card();else if(level===2)fitDuelTable();else if(soloStarted&&soloKind==='questions')fitSoloQuestionCard()})}
 function fitLevel1Card(){
  const face=$('face'),frame=document.querySelector('.site-frame'),box=document.querySelector('.cardbox');
  if(!face||!box||!frame.classList.contains('is-level1')||$('level1').classList.contains('hidden')||!face.complete||!face.naturalWidth)return;
@@ -121,6 +119,16 @@ function fitLevel1Card(){
  const margin=10;
  const maxHeight=Math.min(550,Math.max(72,Math.floor(viewportBottom-imgRect.top-tail-margin)));
  face.style.setProperty('--l1-image-max-height',maxHeight+'px');
+}
+function fitSoloQuestionCard(){
+ const face=$('soloFace'),box=$('soloCardbox'),frame=document.querySelector('.site-frame'),actions=$('soloActions');
+ if(!face||!box||!actions||!soloStarted||soloKind!=='questions'||$('solo').classList.contains('hidden')||!face.complete||!face.naturalWidth)return;
+ face.style.setProperty('--solo-image-max-height','none');
+ const imgRect=face.getBoundingClientRect(),actionRect=actions.getBoundingClientRect();
+ const viewport=window.visualViewport,viewportTop=viewport?viewport.offsetTop:0,viewportBottom=viewportTop+(viewport?viewport.height:window.innerHeight);
+ const tail=Math.max(0,actionRect.bottom-imgRect.bottom),margin=10;
+ const maxHeight=Math.min(550,Math.max(72,Math.floor(viewportBottom-imgRect.top-tail-margin)));
+ face.style.setProperty('--solo-image-max-height',maxHeight+'px');
 }
 function fitDuelTable(){
  const grid=document.querySelector('.duel-grid'),actions=document.querySelector('.round-actions');
@@ -157,7 +165,7 @@ function restoreSoloGame(){
   soloStarted=true;soloFinished=false;soloInputLocked=false;soloCloudReady=false;soloCloudName='';
   if(soloAdvanceTimeout){clearTimeout(soloAdvanceTimeout);soloAdvanceTimeout=null}
   players=[String(state.name||'Игрок')];scores=[soloScore];
-  $('p1').value=players[0];$('solo').classList.toggle('is-question-mode',soloKind==='questions');
+  $('p1').value=players[0];applySoloPageLayout();
   $('soloModeTitle').textContent=soloKind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
   hide('setup');hide('game');hide('finish');hide('soloReview');show('solo');
   document.querySelector('.site-frame').classList.add('is-game-active');
@@ -219,6 +227,13 @@ async function syncSoloCloud(name,kind){
   setSoloCloudStatus('Нет связи с сервером достижений. Игра доступна офлайн; результат сохранится в этом браузере.');
  }
 }
+function applySoloPageLayout(){
+ const questions=soloKind==='questions',frame=document.querySelector('.site-frame'),cardBox=$('soloCardbox');
+ $('solo').classList.toggle('is-question-mode',questions);
+ if(cardBox){cardBox.classList.toggle('cardbox',questions);cardBox.classList.toggle('solo-photo',!questions)}
+ frame.classList.toggle('is-level1',questions);
+ frame.classList.toggle('is-level2',false);
+}
 function bindSoloControls(){
  $('soloSubmit').onclick=()=>submitSolo(false);
  $('soloSkip').onclick=()=>submitSolo(true);
@@ -227,7 +242,7 @@ function bindSoloControls(){
 }
 function startSolo(kind='photos'){
  soloKind=kind;
- $('solo').classList.toggle('is-question-mode',kind==='questions');
+ applySoloPageLayout();
  $('soloModeTitle').textContent=kind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
  hide('game');hide('level1');hide('level2');show('solo');hide('finish');hide('soloReview');
  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
