@@ -165,11 +165,11 @@ function restoreSoloGame(){
   soloStarted=true;soloFinished=false;soloInputLocked=false;soloCloudReady=false;soloCloudName='';
   if(soloAdvanceTimeout){clearTimeout(soloAdvanceTimeout);soloAdvanceTimeout=null}
   players=[String(state.name||'Игрок')];scores=[soloScore];
-  $('p1').value=players[0];applySoloPageLayout();
+  $('p1').value=players[0];
   $('soloModeTitle').textContent=soloKind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
   hide('setup');hide('game');hide('finish');hide('soloReview');show('solo');
-  document.querySelector('.site-frame').classList.add('is-game-active');
-  document.querySelector('.site-frame').classList.remove('is-level1','is-level2');
+  const frame=document.querySelector('.site-frame');frame.classList.add('is-game-active');frame.classList.remove('is-level1','is-level2');
+  applySoloPageLayout();
   setSoloCloudStatus('Восстановлена незавершённая одиночная игра.');
   bindSoloControls();updateSoloTimer();
   if(soloSeconds<=0){finishSolo();return true}
