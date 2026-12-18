@@ -105,7 +105,7 @@ function submitSolo(skipped=false){
  $('soloAnswer').value='';
  if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?(c.face||('cards/'+String(c.id).padStart(3,'0')+'.webp')):c.photo,skipped:countedAsSkip});
  soloIndex++;
- $('soloFeedback').textContent=ok?'Верно!':(countedAsSkip?(timedOut?'Время на ответ истекло. Правильный ответ: ':'Пропущено. Правильный ответ: '):'Правильный ответ: ')+expected;
+ $('soloFeedback').textContent=ok?'Верно!':(countedAsSkip?(timedOut?'Время на ответ истекло. Неверно. Правильный ответ: ':'Пропущено. Неверно. Правильный ответ: '):'Неверно. Правильный ответ: ')+expected;
  if(soloIndex>=soloDeck.length||Date.now()>=soloDeadline){finishSolo();return}
  soloQuestionDeadline=Math.min(Date.now()+40000,soloDeadline);
  soloSeconds=Math.max(0,Math.ceil((soloQuestionDeadline-Date.now())/1000));
