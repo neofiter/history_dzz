@@ -161,3 +161,18 @@
  #solo .solo-timer-pair{width:100%;justify-content:space-between}
  #solo .solo-timer-pair>span{gap:5px}
 }
+
+/* 18.0.3.7 — solo menu button uses the same highlighted gold treatment as group mode. */
+#solo .game-toolbar #soloMenu{
+  background:linear-gradient(115deg,#eac15e,#c99138)!important;
+  border:1px solid #f0ce7c!important;
+  color:#152333!important;
+  box-shadow:0 0 0 1px #eac15e33,0 3px 14px #d29a3d38!important;
+  font-weight:700!important;
+}
+#solo .game-toolbar #soloMenu:hover,
+#solo .game-toolbar #soloMenu:focus-visible{
+  background:linear-gradient(115deg,#f4d47e,#dfaa50)!important;
+  box-shadow:0 0 0 2px #f0ce7c66,0 4px 18px #d29a3d55!important;
+  outline:none!important;
+}
