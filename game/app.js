@@ -108,7 +108,7 @@ function finishSolo(){
  else $('soloReview').innerHTML='<h3>Отлично! Ошибок нет.</h3>';
  if(soloCloudReady){sendSoloAchievement(name,soloKind,soloScore).then(saved=>{const best=Math.max(Number(saved.bestScore)||0,record.record);saveSoloRecord(name,best,soloKind);const status=$('soloSaveStatus');if(status)status.textContent='Достижение сохранено на сервере. Общий рекорд: '+best+'.'}).catch(error=>{const status=$('soloSaveStatus');if(status)status.textContent='Не удалось передать результат в общую таблицу: '+error.message+'. Локальная копия сохранена.';});}
 }
-function scheduleAdaptiveFit(){if(fitRaf)return;fitRaf=requestAnimationFrame(()=>{fitRaf=0;if(level===1)fitLevel1Card();else if(level===2)fitDuelTable();else if(soloStarted&&soloKind==='questions')fitSoloQuestionCard()})}
+function scheduleAdaptiveFit(){if(fitRaf)return;fitRaf=requestAnimationFrame(()=>{fitRaf=0;if(level===1)fitLevel1Card();else if(level===2)fitDuelTable();else if(soloStarted)fitSoloCard()})}
 function fitLevel1Card(){
  const face=$('face'),frame=document.querySelector('.site-frame'),box=document.querySelector('.cardbox');
  if(!face||!box||!frame.classList.contains('is-level1')||$('level1').classList.contains('hidden')||!face.complete||!face.naturalWidth)return;
@@ -120,9 +120,9 @@ function fitLevel1Card(){
  const maxHeight=Math.min(550,Math.max(72,Math.floor(viewportBottom-imgRect.top-tail-margin)));
  face.style.setProperty('--l1-image-max-height',maxHeight+'px');
 }
-function fitSoloQuestionCard(){
+function fitSoloCard(){
  const face=$('soloFace'),box=$('soloCardbox'),frame=document.querySelector('.site-frame'),actions=$('soloActions');
- if(!face||!box||!actions||!soloStarted||soloKind!=='questions'||$('solo').classList.contains('hidden')||!face.complete||!face.naturalWidth)return;
+ if(!face||!box||!actions||!soloStarted||$('solo').classList.contains('hidden')||!face.complete||!face.naturalWidth)return;
  face.style.setProperty('--solo-image-max-height','none');
  const imgRect=face.getBoundingClientRect(),actionRect=actions.getBoundingClientRect();
  const viewport=window.visualViewport,viewportTop=viewport?viewport.offsetTop:0,viewportBottom=viewportTop+(viewport?viewport.height:window.innerHeight);
@@ -228,11 +228,13 @@ async function syncSoloCloud(name,kind){
  }
 }
 function applySoloPageLayout(){
- const questions=soloKind==='questions',frame=document.querySelector('.site-frame'),cardBox=$('soloCardbox');
- $('solo').classList.toggle('is-question-mode',questions);
- if(cardBox){cardBox.classList.toggle('cardbox',questions);cardBox.classList.toggle('solo-photo',!questions)}
- frame.classList.toggle('is-level1',questions);
- frame.classList.toggle('is-level2',false);
+ const frame=document.querySelector('.site-frame'),cardBox=$('soloCardbox');
+ $('solo').classList.toggle('is-question-mode',soloKind==='questions');
+ $('solo').classList.toggle('is-photo-mode',soloKind==='photos');
+ // Both solo modes share the same card container and the main level-1 layout.
+ if(cardBox){cardBox.classList.add('cardbox');cardBox.classList.remove('solo-photo')}
+ frame.classList.add('is-level1');
+ frame.classList.remove('is-level2');
 }
 function bindSoloControls(){
  $('soloSubmit').onclick=()=>submitSolo(false);
