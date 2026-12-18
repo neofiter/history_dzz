@@ -176,3 +176,21 @@
   box-shadow:0 0 0 2px #f0ce7c66,0 4px 18px #d29a3d55!important;
   outline:none!important;
 }
+
+/* 18.0.3.8 — keep the answer verdict visible for two seconds with a clear status color. */
+#solo #soloFeedback.solo-feedback-correct{
+ color:#168a43!important;
+ background:rgba(34,197,94,.14)!important;
+ border:1px solid rgba(34,197,94,.48)!important;
+ border-radius:10px!important;
+ padding:10px 14px!important;
+ font-weight:800!important;
+}
+#solo #soloFeedback.solo-feedback-incorrect{
+ color:#d52f36!important;
+ background:rgba(239,68,68,.13)!important;
+ border:1px solid rgba(239,68,68,.5)!important;
+ border-radius:10px!important;
+ padding:10px 14px!important;
+ font-weight:800!important;
+}
