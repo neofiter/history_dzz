@@ -71,7 +71,7 @@ function startSoloTimer(){
   saveSoloState();
  };
  tick();
- if(soloStarted&&!soloFinished)soloTimerId=setInterval(tick,250);
+ if(soloStarted&&!soloFinished)soloTimerId=setInterval(tick,1000);
 }
 function soloNext(preserveAnswer='',keepQuestionDeadline=false){
  if(!soloStarted||soloFinished)return;
