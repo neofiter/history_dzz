@@ -121,3 +121,24 @@
   object-fit: unset !important;
   object-position: initial !important;
 }
+
+
+/* 18.0.3.4 — solo screens share the main game toolbar and level-1 card layout. */
+#solo .game-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #34365d}
+#solo .game-toolbar strong{display:block;margin-top:3px}
+#soloCloudStatus{min-height:1.4em;margin:4px 0 6px;font-size:clamp(10px,1vw,13px)}
+#solo .stats{margin:3px 0 5px}
+#solo .solo-photo{display:block;width:100%;max-width:754px;margin:12px auto 16px;overflow:visible}
+#solo .solo-photo img{display:block;width:auto!important;max-width:100%;height:auto!important;max-height:none!important;margin:0 auto;object-fit:contain}
+#solo.is-question-mode .cardbox{display:flex;flex-direction:column;align-items:center;width:fit-content;max-width:100%;margin:3px auto 4px;overflow:visible}
+#solo.is-question-mode .cardbox #soloFace{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:min(550px,var(--solo-image-max-height,550px))!important;object-fit:contain!important;flex:0 1 auto}
+#solo.is-question-mode .solo-answer-field{max-width:390px;margin:8px auto}
+#solo.is-question-mode #soloFeedback{text-align:center;margin:5px auto;max-width:390px}
+#solo.is-question-mode #soloActions{margin:4px 0;gap:6px}
+#solo.is-question-mode #soloActions .button{min-height:36px;padding:8px 14px}
+@media(max-width:650px){
+ #solo .game-toolbar{gap:8px}
+ #solo .game-toolbar-label{min-width:0}
+ #solo .game-toolbar-label strong{font-size:clamp(11px,3vw,15px)}
+ #solo.is-question-mode .solo-answer-field{max-width:100%}
+}
