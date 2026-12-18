@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="style.css?v=18.0.3"><link rel="stylesheet" href="assets/css/cosmic-page-v17.9.css?v=17.9"><link rel="stylesheet" href="assets/css/site-global-theme.css?v=17.9"><link rel="stylesheet" href="assets/css/game-v04-overrides.css?v=0.4"><link rel="stylesheet" href="assets/css/game-v05-fit.css?v=18.0.1">
-  <title>Взгляд из космоса — версия 18.0.3.3.3</title>
+  <title>Взгляд из космоса — версия 18.0.3.4</title>
   <link rel="stylesheet" href="photo-viewer.css?v=0.9">
   <link rel="stylesheet" href="assets/css/game-v10-duel-type.css?v=1.1.1">
-  <link rel="stylesheet" href="assets/css/game-v11-duel-layout.css?v=18.0.3.3">
+  <link rel="stylesheet" href="assets/css/game-v11-duel-layout.css?v=18.0.3.4">
 </head>
 <body>
   <div class="site-frame">
@@ -43,7 +43,7 @@
       <section id="setup" class="panel setup-panel">
         <div class="section-heading"><span class="section-index">01</span><div><div class="section-overline">ПОДГОТОВКА</div><h2>Новая игра</h2></div></div>
         <label class="field">Режим игры
-          <select id="level"><option value="1">Вопросы по карточкам</option><option value="2">Дуэль · угадай снимок</option><option value="3">Один игрок · угадай снимок</option><option value="4">Один игрок · вопросы по карточкам</option></select>
+          <select id="level"><option value="1">Вопросы по карточкам</option><option value="2">Дуэль · угадай снимок</option><option value="4">Один игрок · вопросы по карточкам</option><option value="3">Один игрок · угадай снимок</option></select>
         </label>
         <div id="l1DeckSetup">
           <label class="field">Количество карточек для игры
@@ -87,14 +87,17 @@
         </section>
       </section>
 
-      <section id="solo" class="panel solo-panel hidden">
-        <div class="solo-toolbar"><strong id="soloModeTitle">УГАДАЙ СНИМОК</strong><button id="soloMenu" class="button button-quiet" type="button">В меню</button></div>
-        <p id="soloCloudStatus" class="hint" aria-live="polite">Имя и достижения сохраняются для этого браузера.</p>
+      <section id="solo" class="solo-game hidden">
+        <div class="game-toolbar">
+          <button id="soloMenu" class="button button-quiet" type="button">В меню</button>
+          <div class="game-toolbar-label"><div class="section-overline">ТЕКУЩАЯ ПАРТИЯ</div><strong id="soloModeTitle">УГАДАЙ СНИМОК</strong></div>
+        </div>
         <div class="stats"><span id="soloProgress">Счёт: 0</span><span id="soloTimer">01:00</span></div>
-        <div class="solo-photo"><img id="soloFace" alt="Спутниковый снимок"></div>
-        <label class="field">Ваш ответ<input id="soloAnswer" maxlength="80" autocomplete="off" placeholder="Введите название места"></label>
+        <p id="soloCloudStatus" class="hint" aria-live="polite">Имя и достижения сохраняются для этого браузера.</p>
+        <div id="soloCardbox" class="solo-photo"><img id="soloFace" alt="Спутниковый снимок"></div>
+        <label class="field solo-answer-field">Ваш ответ<input id="soloAnswer" maxlength="80" autocomplete="off" placeholder="Введите название места"></label>
         <div id="soloFeedback" class="hint" aria-live="polite"></div>
-        <div class="actions"><button id="soloSubmit" class="button button-primary">Ответить</button><button id="soloSkip" class="button button-quiet">Пропустить</button></div>
+        <div class="actions" id="soloActions"><button id="soloSubmit" class="button button-primary">Ответить</button><button id="soloSkip" class="button button-quiet">Пропустить</button></div>
       </section>
 
       <section id="finish" class="panel finish-panel hidden"><div class="section-overline">ИТОГ ПАРТИИ</div><h2>Игра завершена</h2><div id="finalText"></div><div id="soloReview" class="solo-review hidden"></div><button id="again" class="button button-primary">Новая игра</button></section>
@@ -106,7 +109,7 @@
 
   <script src="cards-data.js?v=18.0.3"></script><script src="duel-answers.js?v=18.0.3"></script>
   <script src="photo-viewer.js?v=0.9"></script>
-  <script src="app.js?v=18.0.3.3"></script>
+  <script src="app.js?v=18.0.3.4"></script>
   <script>if((location.protocol==='https:'||location.protocol==='http:')&&'serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body>
 </html>
