@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import os
 import re, sys
 
 root = Path(sys.argv[1])
@@ -139,3 +140,98 @@ if not grid:
 if game_url not in grid.group(2):
     index_text = index_text[:grid.start()] + grid.group(1) + grid.group(2) + game_card + grid.group(3) + index_text[grid.end():]
 index.write_bytes(index_text.encode('utf-8'))
+
+
+# Shared width-only header adaptation. Keep the existing desktop row and the
+# already-established <=650px mobile grid exactly as they are; scale only the
+# horizontal footprint between 651px and 1200px.
+HEADER_WIDTH_CSS = r"""/* HEADER_WIDTH_ADAPTATION_V1
+   Width-responsive sizing only. No change to ordering, layout mode,
+   header position, row height, or vertical spacing. */
+@media (min-width: 651px) and (max-width: 1200px) {
+  .top .wrap {
+    padding-left: clamp(14px, 2.6vw, 32px) !important;
+    padding-right: clamp(14px, 2.6vw, 32px) !important;
+  }
+  .top .topin > .brand {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    gap: clamp(5px, .7vw, 10px) !important;
+    font-size: clamp(9px, 1.08vw, 13px) !important;
+    letter-spacing: clamp(.06em, .14vw, .24em) !important;
+  }
+  .top .topin > .brand > span:not(.brandmark) {
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+  .top .topin > .brand .brandmark {
+    width: clamp(20px, 2.5vw, 28px) !important;
+    height: clamp(20px, 2.5vw, 28px) !important;
+    min-width: clamp(20px, 2.5vw, 28px) !important;
+    flex: 0 0 auto !important;
+  }
+  .top .topin > .brand .brandmark:before {
+    width: clamp(27px, 3.4vw, 38px) !important;
+    height: clamp(11px, 1.35vw, 15px) !important;
+    left: clamp(-6px, -.5vw, -4px) !important;
+    top: clamp(4px, .45vw, 5px) !important;
+  }
+  .top .topin > .nav {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    gap: clamp(4px, .9vw, 12px) !important;
+    font-size: clamp(8px, .9vw, 10px) !important;
+    letter-spacing: clamp(.04em, .11vw, .18em) !important;
+  }
+  .top .topin > .nav > a {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    white-space: nowrap !important;
+  }
+  .top .topin > .v16-partner-logos {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    gap: clamp(3px, .5vw, 8px) !important;
+  }
+  .top .topin > .v16-partner-logos > a {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+  }
+  .top .topin > .v16-partner-logos img {
+    width: auto !important;
+    height: clamp(18px, 2.4vw, 28px) !important;
+    max-width: clamp(66px, 11vw, 120px) !important;
+  }
+}
+"""
+responsive_css_path = root / 'assets' / 'css' / 'header-width-adaptation.css'
+responsive_css_path.parent.mkdir(parents=True, exist_ok=True)
+responsive_css_path.write_text(HEADER_WIDTH_CSS, encoding='utf-8')
+
+header_pages = []
+for page in sorted(root.rglob('*.html')):
+    page_text = page.read_bytes().decode('utf-8', errors='strict')
+    if not re.search(r'<header\b[^>]*class=["\'][^"\']*\btop\b[^"\']*["\']', page_text, re.I):
+        continue
+    relative_css = Path(os.path.relpath(responsive_css_path, page.parent)).as_posix()
+    # Remove a previous copy so the script remains idempotent on repeated deploys.
+    page_text = re.sub(
+        r'\s*<link\b(?=[^>]*href=["\'][^"\']*header-width-adaptation\.css(?:\?[^"\']*)?["\'])[^>]*>\s*',
+        '\n', page_text, flags=re.I
+    )
+    link = f'<link rel="stylesheet" href="{relative_css}?v=20261218-width1" data-header-width-adaptation="v1">\n'
+    page_text, link_count = re.subn(r'</head\s*>', lambda match: link + match.group(0), page_text, count=1, flags=re.I)
+    if link_count != 1:
+        raise SystemExit(f'Could not insert responsive header CSS in {page}.')
+    if page_text.count('data-header-width-adaptation="v1"') != 1:
+        raise SystemExit(f'Responsive header CSS link count failed in {page}.')
+    page.write_bytes(page_text.encode('utf-8'))
+    header_pages.append(page)
+
+if len(header_pages) < 24:
+    raise SystemExit(f'Expected at least 24 pages with the shared header; found {len(header_pages)}.')
+
+print(
+    f'Applied shared width-only header adaptation to {len(header_pages)} pages. '
+    'Existing element order, layout modes, header positioning and vertical spacing were preserved.'
+)
