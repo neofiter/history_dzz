@@ -218,17 +218,18 @@ for page in sorted(root.rglob('*.html')):
     if not re.search(r'<header\b[^>]*class=["\'][^"\']*\btop\b[^"\']*["\']', page_text, re.I):
         continue
     relative_css = Path(os.path.relpath(responsive_css_path, page.parent)).as_posix()
-    # Remove a previous copy so the script remains idempotent on repeated deploys.
+    # Remove previous copies by href or marker; tolerate any attribute ordering.
     page_text = re.sub(
-        r'\s*<link\b(?=[^>]*href=["\'][^"\']*header-width-adaptation\.css(?:\?[^"\']*)?["\'])[^>]*>\s*',
+        r'<link\b(?=[^>]*(?:header-width-adaptation\.css|data-header-width-adaptation))[^>]*>\s*',
         '\n', page_text, flags=re.I
     )
     link = f'<link rel="stylesheet" href="{relative_css}?v=20261218-width2" data-header-width-adaptation="v2">\n'
     page_text, link_count = re.subn(r'</head\s*>', lambda match: link + match.group(0), page_text, count=1, flags=re.I)
     if link_count != 1:
         raise SystemExit(f'Could not insert responsive header CSS in {page}.')
-    if page_text.count('data-header-width-adaptation="v1"') != 1:
-        raise SystemExit(f'Responsive header CSS link count failed in {page}.')
+    header_links = re.findall(r'<link\b(?=[^>]*data-header-width-adaptation=["\']v2["\'])[^>]*>', page_text, re.I)
+    if len(header_links) != 1:
+        raise SystemExit(f'Responsive header CSS link count failed in {page}: found {len(header_links)} tags.')
     page.write_bytes(page_text.encode('utf-8'))
     header_pages.append(page)
 
