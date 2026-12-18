@@ -18,10 +18,10 @@ function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).class
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function scoreHTML(){return players.map((p,i)=>`<div class="score"><b>${esc(p)}</b>: ${scores[i]} ${level===1?'карт.':'очк.'}</div>`).join('')}
 let fitRaf=0;
-let soloDeck=[],soloIndex=0,soloScore=0,soloErrors=[],soloSeconds=60,soloTimerId=null,soloStarted=false,soloRecord=0,soloAdvanceTimeout=null,soloInputLocked=false,soloFinished=false,soloKind='photos';
+let soloDeck=[],soloIndex=0,soloScore=0,soloErrors=[],soloSeconds=40,soloTotalSeconds=600,soloTimerId=null,soloStarted=false,soloRecord=0,soloAdvanceTimeout=null,soloInputLocked=false,soloFinished=false,soloKind='photos';
 const SOLO_RECORDS_KEY='vzglyad-solo-records-v1',SOLO_LAST_NAME_KEY='vzglyad-solo-last-name';
 const SOLO_SAVE_KEY='vzglyad-solo-active-v1';
-let soloDeadline=0;
+let soloDeadline=0,soloQuestionDeadline=0;
 const GAME_API='https://history-dzz-game-api.neofiter.workers.dev';
 const DEVICE_ID_KEY='vzglyad-device-id-v1';
 let soloCloudReady=false,soloCloudName='';
@@ -43,61 +43,79 @@ function getSoloRecords(){try{return JSON.parse(localStorage.getItem(SOLO_RECORD
 function soloRecordKey(name,kind){return (kind==='questions'?'questions:':'photos:')+(norm(name)||'игрок')}
 function saveSoloRecord(name,score,kind=soloKind){const clean=String(name||'Игрок').trim()||'Игрок',key=soloRecordKey(clean,kind);try{localStorage.setItem(SOLO_LAST_NAME_KEY,clean);const records=getSoloRecords(),old=records[key]||{name:clean,record:0};records[key]={name:clean,record:Math.max(Number(old.record)||0,Number(score)||0)};localStorage.setItem(SOLO_RECORDS_KEY,JSON.stringify(records));return records[key]}catch(e){console.warn('Не удалось сохранить личный рекорд',e);return {name:clean,record:Number(score)||0}}}
 function stopSoloTimer(){if(soloTimerId){clearInterval(soloTimerId);soloTimerId=null}}
-function updateSoloTimer(){const m=String(Math.floor(soloSeconds/60)).padStart(2,'0'),sec=String(soloSeconds%60).padStart(2,'0');$('soloTimer').textContent=m+':'+sec;}
+function formatSoloTime(value){const n=Math.max(0,Number(value)||0),m=String(Math.floor(n/60)).padStart(2,'0'),s=String(n%60).padStart(2,'0');return m+':'+s}
+function updateSoloTimer(){
+ $('soloTimer').textContent=formatSoloTime(soloSeconds);
+ const total=$('soloTotalTimer');if(total)total.textContent=formatSoloTime(soloTotalSeconds);
+ const current=$('soloTimer').closest('.solo-timer-current');
+ if(current)current.classList.toggle('is-low-time',soloSeconds<=10);
+}
 function updateSoloProgress(){ $('soloProgress').textContent='Верных: '+soloScore+' · Рекорд: '+soloRecord+' · '+Math.min(soloIndex+1,soloDeck.length)+'/'+soloDeck.length; }
 function clearSoloSavedGame(){try{localStorage.removeItem(SOLO_SAVE_KEY)}catch(e){}}
 function saveSoloState(){
- if(!soloStarted||soloFinished||!soloDeck.length||!soloDeadline)return;
+ if(!soloStarted||soloFinished||!soloDeck.length||!soloDeadline||!soloQuestionDeadline)return;
  try{
-  const state={v:1,kind:soloKind,deck:soloDeck.map(c=>c.id),index:soloIndex,score:soloScore,errors:soloErrors,deadline:soloDeadline,name:$('p1').value.trim()||'Игрок',answer:$('soloAnswer').value||'',savedAt:Date.now()};
+  const state={v:2,kind:soloKind,deck:soloDeck.map(c=>c.id),index:soloIndex,score:soloScore,errors:soloErrors,totalDeadline:soloDeadline,questionDeadline:soloQuestionDeadline,name:$('p1').value.trim()||'Игрок',answer:$('soloAnswer').value||'',savedAt:Date.now()};
   localStorage.setItem(SOLO_SAVE_KEY,JSON.stringify(state));
  }catch(e){console.warn('Не удалось сохранить одиночную партию',e)}
 }
 function startSoloTimer(){
  stopSoloTimer();
  const tick=()=>{
-  soloSeconds=Math.max(0,Math.ceil((soloDeadline-Date.now())/1000));
+  const now=Date.now();
+  soloTotalSeconds=Math.max(0,Math.ceil((soloDeadline-now)/1000));
+  soloSeconds=Math.max(0,Math.ceil((soloQuestionDeadline-now)/1000));
   updateSoloTimer();
-  if(soloSeconds<=0){finishSolo();return}
+  if(soloTotalSeconds<=0){finishSolo();return}
+  if(soloSeconds<=0){submitSolo(true);return}
   saveSoloState();
  };
  tick();
- if(soloStarted&&!soloFinished)soloTimerId=setInterval(tick,1000);
+ if(soloStarted&&!soloFinished)soloTimerId=setInterval(tick,250);
 }
-function soloNext(preserveAnswer=''){
+function soloNext(preserveAnswer='',keepQuestionDeadline=false){
  if(!soloStarted||soloFinished)return;
- if(soloIndex>=soloDeck.length||soloSeconds<=0){finishSolo();return}
+ if(Date.now()>=soloDeadline||soloIndex>=soloDeck.length){finishSolo();return}
+ if(!keepQuestionDeadline||!soloQuestionDeadline)soloQuestionDeadline=Math.min(Date.now()+40000,soloDeadline);
+ soloSeconds=Math.max(0,Math.ceil((soloQuestionDeadline-Date.now())/1000));
+ soloTotalSeconds=Math.max(0,Math.ceil((soloDeadline-Date.now())/1000));
  soloInputLocked=false;$('soloAnswer').disabled=false;$('soloSubmit').disabled=false;$('soloSkip').disabled=false;
  const c=soloDeck[soloIndex];
- // Question mode uses the complete card face, matching the main level-1 card display.
  const cardId=String(c.id).padStart(3,'0');
  const imageSrc=soloKind==='questions'?(c.face||('cards/'+cardId+'.webp')):c.photo;
- const image=$('soloFace');
- image.onload=scheduleAdaptiveFit;
+ const image=$('soloFace');image.onload=scheduleAdaptiveFit;
  if(!imageSrc){image.removeAttribute('src');console.error('Не найден файл изображения карточки',c.id,soloKind)}
  else image.src=imageSrc;
  image.alt=soloKind==='questions'?'Полная карточка с вопросом '+(c.id??soloIndex+1):'Спутниковый снимок '+(c.id??soloIndex+1);
  image.style.objectFit='contain';image.style.width='auto';image.style.height='auto';
  $('soloAnswer').value=preserveAnswer;
- updateSoloProgress();
+ updateSoloProgress();updateSoloTimer();
  $('soloFeedback').textContent='';
  saveSoloState();scheduleAdaptiveFit();
 }
 function submitSolo(skipped=false){
  if(!soloStarted||soloFinished||soloInputLocked)return;
+ const now=Date.now();
+ if(now>=soloDeadline){finishSolo();return}
+ const timedOut=now>=soloQuestionDeadline;
+ const countedAsSkip=!!skipped||timedOut;
  const c=soloDeck[soloIndex];if(!c){finishSolo();return}
  soloInputLocked=true;$('soloAnswer').disabled=true;$('soloSubmit').disabled=true;$('soloSkip').disabled=true;
- const answer=$('soloAnswer').value.trim(),expected=duelAnswerFor(c),ok=!skipped&&answerMatches(answer,expected);
+ const answer=countedAsSkip?'':$('soloAnswer').value.trim(),expected=duelAnswerFor(c),ok=!countedAsSkip&&answerMatches(answer,expected);
  $('soloAnswer').value='';
- if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?(c.face||('cards/'+String(c.id).padStart(3,'0')+'.webp')):c.photo,skipped:!!skipped});
- soloIndex++;$('soloFeedback').textContent=ok?'Верно!':(skipped?'Пропущено. Правильный ответ: ':'Правильный ответ: ')+expected;
- if(soloIndex>=soloDeck.length||soloSeconds<=0){finishSolo();return}
- saveSoloState();
+ if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?(c.face||('cards/'+String(c.id).padStart(3,'0')+'.webp')):c.photo,skipped:countedAsSkip});
+ soloIndex++;
+ $('soloFeedback').textContent=ok?'Верно!':(countedAsSkip?(timedOut?'Время на ответ истекло. Правильный ответ: ':'Пропущено. Правильный ответ: '):'Правильный ответ: ')+expected;
+ if(soloIndex>=soloDeck.length||Date.now()>=soloDeadline){finishSolo();return}
+ soloQuestionDeadline=Math.min(Date.now()+40000,soloDeadline);
+ soloSeconds=Math.max(0,Math.ceil((soloQuestionDeadline-Date.now())/1000));
+ soloTotalSeconds=Math.max(0,Math.ceil((soloDeadline-Date.now())/1000));
+ updateSoloTimer();saveSoloState();
  if(soloAdvanceTimeout)clearTimeout(soloAdvanceTimeout);
- soloAdvanceTimeout=setTimeout(()=>{soloAdvanceTimeout=null;soloNext()},ok?450:950);
+ soloAdvanceTimeout=setTimeout(()=>{soloAdvanceTimeout=null;soloNext('',true)},ok?450:950);
 }
 function finishSolo(){
- if(soloFinished)return;soloFinished=true;stopSoloTimer();clearSoloSavedGame();soloDeadline=0;
+ if(soloFinished)return;soloFinished=true;stopSoloTimer();clearSoloSavedGame();soloDeadline=0;soloQuestionDeadline=0;soloSeconds=0;soloTotalSeconds=0;
  if(soloAdvanceTimeout){clearTimeout(soloAdvanceTimeout);soloAdvanceTimeout=null}
  soloStarted=false;$('soloAnswer').disabled=true;$('soloSubmit').disabled=true;$('soloSkip').disabled=true;
  const name=$('p1').value.trim()||'Игрок',record=saveSoloRecord(name,soloScore,soloKind);
@@ -153,27 +171,30 @@ function restoreSoloGame(){
  try{
   const raw=localStorage.getItem(SOLO_SAVE_KEY);if(!raw)return false;
   const state=JSON.parse(raw);
-  if(state.v!==1||!['photos','questions'].includes(state.kind)||!Array.isArray(state.deck)||!state.deck.length||!Number.isFinite(Number(state.deadline))){clearSoloSavedGame();return false}
+  if(![1,2].includes(state.v)||!['photos','questions'].includes(state.kind)||!Array.isArray(state.deck)||!state.deck.length){clearSoloSavedGame();return false}
   const byId=new Map(DATA.map(c=>[String(c.id),c]));
   const restoredDeck=state.deck.map(id=>byId.get(String(id))).filter(Boolean);
   if(restoredDeck.length!==state.deck.length){clearSoloSavedGame();return false}
+  const now=Date.now();
   soloKind=state.kind;level=soloKind==='questions'?4:3;
   soloDeck=restoredDeck;soloIndex=Math.max(0,Math.min(Number(state.index)||0,soloDeck.length));
   soloScore=Math.max(0,Number(state.score)||0);soloErrors=Array.isArray(state.errors)?state.errors:[];
-  soloDeadline=Number(state.deadline);soloSeconds=Math.max(0,Math.ceil((soloDeadline-Date.now())/1000));
+  soloDeadline=Number(state.totalDeadline||state.deadline);
+  soloQuestionDeadline=Number(state.questionDeadline)||Math.min(now+40000,soloDeadline);
+  if(!Number.isFinite(soloDeadline)||!Number.isFinite(soloQuestionDeadline)){clearSoloSavedGame();return false}
+  soloTotalSeconds=Math.max(0,Math.ceil((soloDeadline-now)/1000));
+  soloSeconds=Math.max(0,Math.ceil((soloQuestionDeadline-now)/1000));
   soloRecord=Number(getSoloRecords()[soloRecordKey(state.name,soloKind)]?.record)||0;
   soloStarted=true;soloFinished=false;soloInputLocked=false;soloCloudReady=false;soloCloudName='';
   if(soloAdvanceTimeout){clearTimeout(soloAdvanceTimeout);soloAdvanceTimeout=null}
   players=[String(state.name||'Игрок')];scores=[soloScore];
-  $('p1').value=players[0];
-  $('soloModeTitle').textContent=soloKind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
+  $('p1').value=players[0];$('soloModeTitle').textContent=soloKind==='questions'?'ВОПРОСЫ ПО КАРТОЧКАМ':'УГАДАЙ СНИМОК';
   hide('setup');hide('game');hide('finish');hide('soloReview');show('solo');
   const frame=document.querySelector('.site-frame');frame.classList.add('is-game-active');frame.classList.remove('is-level1','is-level2');
-  applySoloPageLayout();
-  setSoloCloudStatus('Восстановлена незавершённая одиночная игра.');
+  applySoloPageLayout();setSoloCloudStatus('Восстановлена незавершённая одиночная игра.');
   bindSoloControls();updateSoloTimer();
-  if(soloSeconds<=0){finishSolo();return true}
-  soloNext(String(state.answer||''));startSoloTimer();syncSoloCloud(players[0],soloKind);
+  if(soloTotalSeconds<=0){finishSolo();return true}
+  soloNext(String(state.answer||''),true);startSoloTimer();syncSoloCloud(players[0],soloKind);
   return true;
  }catch(error){console.warn('Не удалось восстановить одиночную игру',error);clearSoloSavedGame();return false}
 }
@@ -185,7 +206,7 @@ async function startGame(){
  hide('setup');hide('finish');hide('soloReview');hide('solo');
  const frame=document.querySelector('.site-frame');frame.classList.add('is-game-active');frame.classList.remove('is-level1','is-level2');
  if(level===3||level===4){window.scrollTo(0,0);hide('game');await startSolo(level===4?'questions':'photos');return}
- clearSoloSavedGame();stopSoloTimer();soloStarted=false;soloDeadline=0;
+ clearSoloSavedGame();stopSoloTimer();soloStarted=false;soloDeadline=0;soloQuestionDeadline=0;soloSeconds=40;soloTotalSeconds=600;
  show('game');frame.classList.toggle('is-level1',level===1);frame.classList.toggle('is-level2',level===2);
  $('modeLabel').textContent=level===1?'Вопросы по карточкам':'Дуэль · угадай снимок';
  if(level===1)startL1();else{window.scrollTo(0,0);startL2();}
@@ -194,7 +215,7 @@ $('start').addEventListener('click',startGame);
 function returnToSetup(force=false){
  if(!force&&!window.confirm('Вернуться в меню? Текущий игровой прогресс будет сброшен.'))return;
  stopSoloTimer();if(soloAdvanceTimeout){clearTimeout(soloAdvanceTimeout);soloAdvanceTimeout=null}
- soloStarted=false;soloInputLocked=false;soloFinished=false;soloDeadline=0;clearSoloSavedGame();try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+ soloStarted=false;soloInputLocked=false;soloFinished=false;soloDeadline=0;soloQuestionDeadline=0;soloSeconds=40;soloTotalSeconds=600;clearSoloSavedGame();try{localStorage.removeItem(SAVE_KEY)}catch(e){}
  hide('game');hide('finish');hide('solo');hide('soloReview');show('setup');document.querySelector('.site-frame').classList.remove('is-game-active','is-level1','is-level2')
 }
 $('menu').onclick=()=>returnToSetup(false);$('soloMenu').onclick=()=>returnToSetup(false);$('again').onclick=()=>returnToSetup(true);
@@ -249,7 +270,7 @@ function startSolo(kind='photos'){
  hide('game');hide('level1');hide('level2');show('solo');hide('finish');hide('soloReview');
  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
  soloDeck=shuffle(DATA.filter(c=>c.archive!==false));
- soloIndex=0;soloScore=0;soloErrors=[];soloSeconds=60;soloDeadline=Date.now()+60000;
+ soloIndex=0;soloScore=0;soloErrors=[];const now=Date.now();soloDeadline=now+10*60*1000;soloQuestionDeadline=now+40*1000;soloSeconds=40;soloTotalSeconds=600;
  soloStarted=true;soloFinished=false;soloInputLocked=false;soloCloudReady=false;soloCloudName='';
  if(soloAdvanceTimeout){clearTimeout(soloAdvanceTimeout);soloAdvanceTimeout=null}
  const name=$('p1').value.trim()||'Игрок';$('p1').value=name;
