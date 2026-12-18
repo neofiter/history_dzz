@@ -146,5 +146,5 @@
 
 
 /* 18.0.3.5 — solo menu button is identical in placement and sizing to the main menu button. */
-#solo .game-toolbar #soloMenu{order:1;flex:0 0 auto;min-height:36px;white-space:nowrap}
+#solo .game-toolbar #soloMenu{order:1;flex:0 0 auto;white-space:nowrap}
 #solo .game-toolbar .game-toolbar-label{order:2;min-width:0}
