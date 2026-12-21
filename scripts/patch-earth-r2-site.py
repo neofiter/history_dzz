@@ -11,18 +11,18 @@ CSS_MARKER = "SITE V18.2 — responsive WebP Earth overlay delivered from Cloudf
 
 CSS = f"""
 /* {CSS_MARKER}. */
-#earth-clock-overlay{
+#earth-clock-overlay{{
   top:76px!important;
   padding:clamp(8px,2vw,20px)!important;
   box-sizing:border-box!important;
-}
-#earth-clock-overlay picture{
+}}
+#earth-clock-overlay picture{{
   display:block;
   width:min(76vw,760px,66svh);
   max-width:100%;
   max-height:calc(100svh - 108px);
-}
-#earth-clock-overlay picture img{
+}}
+#earth-clock-overlay picture img{{
   display:block;
   width:100%!important;
   max-width:100%!important;
@@ -31,20 +31,20 @@ CSS = f"""
   aspect-ratio:1 / 1;
   object-fit:contain!important;
   object-position:center!important;
-}
-@media(max-width:700px){
-  #earth-clock-overlay{top:64px!important;padding:8px 10px 12px!important;}
-  #earth-clock-overlay picture{
+}}
+@media(max-width:700px){{
+  #earth-clock-overlay{{top:64px!important;padding:8px 10px 12px!important;}}
+  #earth-clock-overlay picture{{
     width:min(90vw,640px,62svh);
     max-height:calc(100svh - 92px);
-  }
-}
-@media(max-height:500px){
-  #earth-clock-overlay picture{
+  }}
+}}
+@media(max-height:500px){{
+  #earth-clock-overlay picture{{
     width:min(58vw,58svh,620px);
     max-height:calc(100svh - 88px);
-  }
-}
+  }}
+}}
 """
 
 def patch_js(path: Path, source: Path) -> bool:
