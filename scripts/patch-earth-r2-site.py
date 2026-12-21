@@ -107,7 +107,7 @@ def main():
         if matches:
             for match in reversed(matches):
                 tag = match.group(0)
-                tag = re.sub(r"([?&]v=)[^&\"']+", r"\1" + VERSION, tag)
+                tag = re.sub(r"([?&]v=)[^&]+", lambda m: m.group(1) + VERSION, tag)
                 tag = re.sub(r'(data-earth-clock=)["\'][^"\']*["\']', r'\1"v18.1-r2"', tag)
                 text = text[:match.start()] + tag + text[match.end():]
                 script_tags += 1
