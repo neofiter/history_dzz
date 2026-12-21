@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build responsive WebP variants from the two-volume Earth frame ZIP."""
-# The archive is generated only on this staging branch; publication is a separate step.
+# Faster balanced WebP encoding; this derivative is generated only on the staging branch.
 from pathlib import Path
 from PIL import Image
 import hashlib
@@ -55,7 +55,7 @@ def main():
                 for width in SIZES:
                     resized = rgba.resize((width, width), Image.Resampling.LANCZOS)
                     buffer = io.BytesIO()
-                    resized.save(buffer, format="WEBP", quality=82, method=6)
+                    resized.save(buffer, format="WEBP", quality=82, method=4)
                     out_zip.writestr(f"{width}/{frame}.webp", buffer.getvalue())
         out_zip.close()
     finally:
