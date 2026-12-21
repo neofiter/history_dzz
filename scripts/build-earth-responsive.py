@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build responsive WebP variants from the two-volume Earth frame ZIP."""
+# The archive is generated only on this staging branch; publication is a separate step.
 from pathlib import Path
 from PIL import Image
 import hashlib
