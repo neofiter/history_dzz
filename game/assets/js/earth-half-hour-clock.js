@@ -3,6 +3,7 @@
   'use strict';
 
   const FRAME_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/frame/';
+  const WEBP_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/';
   const CHECK_INTERVAL_MS = 60 * 1000;
   const RETRY_INTERVAL_MS = 30 * 1000;
   const pad2 = n => String(n).padStart(2, '0');
@@ -11,6 +12,7 @@
   let pollTimer = 0;
   let retryTimer = 0;
   let requestSerial = 0;
+  let fallbackFrame = '';
 
   // The 48 source images represent local clock slots at :00 and :30.
   function frameAt(date) {
@@ -25,6 +27,13 @@
     overlay.setAttribute('aria-hidden', 'true');
     overlay.dataset.clock = 'v18.1-r2';
 
+    const picture = document.createElement('picture');
+    picture.style.display = 'block';
+    const source = document.createElement('source');
+    source.type = 'image/webp';
+    source.sizes = '(max-width: 700px) 90vw, 76vw';
+    picture.appendChild(source);
+
     const image = document.createElement('img');
     image.alt = '';
     image.decoding = 'async';
@@ -35,7 +44,8 @@
     image.height = 2000;
     image.sizes = '(max-width: 700px) 90vw, 76vw';
     image.referrerPolicy = 'no-referrer';
-    overlay.appendChild(image);
+    picture.appendChild(image);
+    overlay.appendChild(picture);
     document.body.insertBefore(overlay, document.body.firstChild);
 
     function updateFrame(force = false) {
@@ -66,6 +76,15 @@
       };
       image.onerror = () => {
         if (serial !== requestSerial) return;
+        if (fallbackFrame !== frame) {
+          fallbackFrame = frame;
+          source.removeAttribute('srcset');
+          fallbackFrame = '';
+      source.srcset = `${WEBP_BASE}${frame}/512.webp 512w, ${WEBP_BASE}${frame}/1024.webp 1024w, ${WEBP_BASE}${frame}/1600.webp 1600w`;
+      source.sizes = image.sizes;
+      image.src = FRAME_BASE + frame + '.png';
+          return;
+        }
         requestedFrame = '';
         overlay.dataset.state = 'retrying';
         if (retryTimer) clearTimeout(retryTimer);
