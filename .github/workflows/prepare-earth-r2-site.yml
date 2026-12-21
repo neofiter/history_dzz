@@ -1,0 +1,63 @@
+name: Prepare Earth block for Cloudflare R2 (staging only)
+
+on:
+  push:
+    branches:
+      - work/earth-r2-prep
+    paths:
+      - "scripts/patch-earth-r2-site.py"
+      - "game/assets/js/earth-half-hour-clock.js"
+      - "game/assets/css/site-global-theme.css"
+      - "game/index.html"
+      - "game/sw.js"
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/earth-r2-prep
+          persist-credentials: true
+
+      - name: Extract current V17.9 site source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="release-inbox/v17.9/site-source-v17.9-review.tar.xz"
+          test -s "$ARCHIVE"
+          xz -t "$ARCHIVE"
+          mkdir -p _site
+          tar -xJf "$ARCHIVE" --strip-components=1 -C _site
+          test -f _site/index.html
+          test -f _site/cosmic/index.html
+
+      - name: Patch Earth block to use Cloudflare R2
+        run: python3 scripts/patch-earth-r2-site.py _site game/assets/js/earth-half-hour-clock.js
+
+      - name: Repack site source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="release-inbox/v17.9/site-source-v17.9-review.tar.xz"
+          tar -cJf "$ARCHIVE.tmp" -C _site .
+          xz -t "$ARCHIVE.tmp"
+          mv "$ARCHIVE.tmp" "$ARCHIVE"
+
+      - name: Commit staging preparation only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release-inbox/v17.9/site-source-v17.9-review.tar.xz EARTH_R2_PREPARATION_REPORT.md
+          if git diff --cached --quiet; then
+            echo "No site-source changes to commit."
+            exit 0
+          fi
+          git commit -m "Prepare Earth overlay for Cloudflare R2"
+          git push origin HEAD:work/earth-r2-prep
