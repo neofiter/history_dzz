@@ -8,7 +8,7 @@
 - Browser behavior: local device time, refresh check every minute, retry on load failure, immutable CDN caching.
 - Publication: NOT performed. Changes are isolated to work/earth-r2-prep.
 
-- Earth JS files patched: 1 (changed: 1)
+- Earth JS files patched: 1 (changed: 0)
 - CSS files updated: 1
 - HTML pages updated: 24
 - Earth script tags inserted/updated: 24
