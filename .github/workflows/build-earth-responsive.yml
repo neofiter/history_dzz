@@ -1,0 +1,61 @@
+name: Build responsive Earth image archive (staging)
+
+on:
+  push:
+    branches:
+      - work/earth-r2-prep
+    paths:
+      - "scripts/build-earth-responsive.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/earth-r2-prep
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image processor
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Download original Earth archive parts from R2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/earth-source
+          curl --fail --location --silent --show-error \
+            "https://pub-7d72b9a652a84ae091f7764a7590686b.r2.dev/archives/Earth/%D0%A1%D1%83%D1%82%D0%BA%D0%B8.z01" \
+            -o /tmp/earth-source/Сутки.z01
+          curl --fail --location --silent --show-error \
+            "https://pub-7d72b9a652a84ae091f7764a7590686b.r2.dev/archives/Earth/%D0%A1%D1%83%D1%82%D0%BA%D0%B8.zip" \
+            -o /tmp/earth-source/Сутки.zip
+          test "$(stat -c%s /tmp/earth-source/Сутки.z01)" = "104857600"
+          test "$(stat -c%s /tmp/earth-source/Сутки.zip)" = "72682129"
+
+      - name: Build and verify responsive WebP variants
+        run: |
+          python scripts/build-earth-responsive.py \
+            /tmp/earth-source/Сутки.z01 \
+            /tmp/earth-source/Сутки.zip \
+            /tmp/earth-responsive-v1.zip
+
+      - name: Stage archive for one-time R2 transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp /tmp/earth-responsive-v1.zip release-inbox/v17.9/earth-responsive-v1.zip
+          sha256sum release-inbox/v17.9/earth-responsive-v1.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release-inbox/v17.9/earth-responsive-v1.zip
+          git commit -m "Stage responsive Earth WebP archive for R2 transfer"
+          git push origin HEAD:work/earth-r2-prep
