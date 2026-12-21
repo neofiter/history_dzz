@@ -58,4 +58,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add release-inbox/v17.9/earth-responsive-v1.zip
           git commit -m "Stage responsive Earth WebP archive for R2 transfer"
-          git push origin HEAD:work/earth-r2-prep
+          # Other staging workflows may update different files on this branch while images are being encoded.
+          for attempt in 1 2 3; do
+            git fetch origin work/earth-r2-prep
+            git rebase FETCH_HEAD
+            if git push origin HEAD:work/earth-r2-prep; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Could not push responsive archive after rebasing against the latest staging branch."
+          exit 1
