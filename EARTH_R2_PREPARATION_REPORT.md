@@ -1,6 +1,6 @@
 # Earth / Cloudflare R2 — staging preparation
 
-- Base site archive: release-inbox/v17.9/site-source-v17.9-review.tar.xz
+- Base site archive: Box file 2661095061451; R2 key archives/Earth/site-base/history_dzz_v18.0.2_full_site_without_min_big_game_images.zip (SHA-1 verified)
 - PNG fallback endpoint: https://history-dzz-independent-loader.neofiter.workers.dev/earth/frame/HHMM.png
 - Responsive WebP endpoints: /earth/variant/HHMM/512.webp, 1024.webp and 1600.webp.
 - Browser selects WebP width with srcset/sizes; PNG remains fallback.
@@ -9,10 +9,12 @@
 - Responsive presentation: 512/1024/1600 px WebP sources via picture/srcset, viewport sizing, aspect ratio preserved, mobile and short-height breakpoints.
 - Browser behavior: local device time, refresh check every minute, retry on load failure, immutable CDN caching.
 - Publication: NOT performed. Changes are isolated to work/earth-r2-prep.
+- Base archive SHA-1: 08d6791f9f9d9b53fefbfc9609b5786b6c333d5d.
+- Prepared archive target: release-inbox/v18.0.2/history_dzz_v18.0.2_earth_r2_prepared.zip.
 
-- Earth JS files patched: 1 (changed: 1)
-- CSS files updated: 1
-- HTML pages updated: 24
-- Earth script tags inserted/updated: 24
+- Earth JS files patched: 2 (changed: 2)
+- CSS files updated: 2
+- HTML pages updated: 25
+- Earth script tags inserted/updated: 25
 
 Original Box archives remain unchanged. The source archive is only modified in this staging branch.
