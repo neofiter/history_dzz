@@ -6,68 +6,53 @@ import re
 import sys
 
 WORKER_BASE = "https://history-dzz-independent-loader.neofiter.workers.dev/earth/frame/"
-VERSION = "18.1-earth-r2"
-CSS_MARKER = "SITE V18.1 — responsive Earth overlay delivered from Cloudflare R2"
+VERSION = "18.2-earth-r2-webp"
+CSS_MARKER = "SITE V18.2 — responsive WebP Earth overlay delivered from Cloudflare R2"
 
 CSS = f"""
 /* {CSS_MARKER}. */
-#earth-clock-overlay{{
+#earth-clock-overlay{
   top:76px!important;
   padding:clamp(8px,2vw,20px)!important;
   box-sizing:border-box!important;
-}}
-#earth-clock-overlay img{{
-  width:min(76vw,760px,66svh)!important;
+}
+#earth-clock-overlay picture{
+  display:block;
+  width:min(76vw,760px,66svh);
+  max-width:100%;
+  max-height:calc(100svh - 108px);
+}
+#earth-clock-overlay picture img{
+  display:block;
+  width:100%!important;
   max-width:100%!important;
-  max-height:calc(100svh - 108px)!important;
+  max-height:inherit!important;
   height:auto!important;
   aspect-ratio:1 / 1;
   object-fit:contain!important;
   object-position:center!important;
-}}
-@media(max-width:700px){{
-  #earth-clock-overlay{{top:64px!important;padding:8px 10px 12px!important;}}
-  #earth-clock-overlay img{{
-    width:min(90vw,640px,62svh)!important;
-    max-width:100%!important;
-    max-height:calc(100svh - 92px)!important;
-  }}
-}}
-@media(max-height:500px){{
-  #earth-clock-overlay img{{
-    width:min(58vw,58svh,620px)!important;
-    max-height:calc(100svh - 88px)!important;
-  }}
-}}
+}
+@media(max-width:700px){
+  #earth-clock-overlay{top:64px!important;padding:8px 10px 12px!important;}
+  #earth-clock-overlay picture{
+    width:min(90vw,640px,62svh);
+    max-height:calc(100svh - 92px);
+  }
+}
+@media(max-height:500px){
+  #earth-clock-overlay picture{
+    width:min(58vw,58svh,620px);
+    max-height:calc(100svh - 88px);
+  }
+}
 """
 
-def patch_js(path: Path) -> bool:
-    text = path.read_text(encoding="utf-8")
-    original = text
-    text, n = re.subn(
-        r"(const\s+FRAME_BASE\s*=\s*)['\"][^'\"]+['\"]",
-        lambda m: m.group(1) + "'" + WORKER_BASE + "'",
-        text,
-        count=1,
-    )
-    if n != 1 and WORKER_BASE not in original:
-        raise RuntimeError(f"Could not identify FRAME_BASE in {path}")
-    text = re.sub(
-        r"(image\.src\s*=\s*FRAME_BASE\s*\+\s*frame\s*\+\s*['\"]\.png)(?:\?[^'\"]*)?(['\"])",
-        r"\1\2",
-        text,
-    )
-    if "image.sizes =" not in text:
-        text = text.replace(
-            "image.draggable = false;",
-            "image.draggable = false;\n    image.width = 2000;\n    image.height = 2000;\n    image.sizes = '(max-width: 700px) 90vw, 76vw';",
-            1,
-        )
-    text = text.replace("overlay.dataset.clock = 'v17.3';", "overlay.dataset.clock = 'v18.1-r2';")
-    if text != original:
-        path.write_text(text, encoding="utf-8")
-        return True
-    return False
+def patch_js(path: Path, source: Path) -> bool:
+    data = source.read_bytes()
+    changed = not path.exists() or path.read_bytes() != data
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return changed
 
 def main():
     if len(sys.argv) != 3:
@@ -88,7 +73,7 @@ def main():
 
     patched_js = 0
     for path in js_files:
-        if patch_js(path):
+        if patch_js(path, game_js):
             patched_js += 1
 
     html_files = list(root.rglob("*.html"))
@@ -108,12 +93,12 @@ def main():
             for match in reversed(matches):
                 tag = match.group(0)
                 tag = re.sub(r"([?&]v=)[^&]+", lambda m: m.group(1) + VERSION, tag)
-                tag = re.sub(r'(data-earth-clock=)["\'][^"\']*["\']', r'\1"v18.1-r2"', tag)
+                tag = re.sub(r'(data-earth-clock=)["\'][^"\']*["\']', r'\1"v18.2-r2-webp"', tag)
                 text = text[:match.start()] + tag + text[match.end():]
                 script_tags += 1
         else:
             rel = os.path.relpath(js_files[0], path.parent).replace(os.sep, "/")
-            tag = f'<script defer src="{rel}?v={VERSION}" data-earth-clock="v18.1-r2"></script>'
+            tag = f'<script defer src="{rel}?v={VERSION}" data-earth-clock="v18.2-r2-webp"></script>'
             text = re.sub(r"</head>", "  " + tag + "\n</head>", text, count=1, flags=re.I)
             script_tags += 1
         path.write_text(text, encoding="utf-8")
@@ -148,10 +133,12 @@ def main():
         "# Earth / Cloudflare R2 — staging preparation",
         "",
         "- Base site archive: release-inbox/v17.9/site-source-v17.9-review.tar.xz",
-        f"- Worker frame endpoint: {WORKER_BASE}HHMM.png",
+        f"- PNG fallback endpoint: {WORKER_BASE}HHMM.png",
+        "- Responsive WebP endpoints: /earth/variant/HHMM/512.webp, 1024.webp and 1600.webp.",
+        "- Browser selects WebP width with srcset/sizes; PNG remains fallback.",
         "- Frame set: 48 local-time frames, every 30 minutes, 2000×2000 PNG.",
         "- Frame delivery: R2 archive range reads, ZIP extraction in Worker, CRC-32 and PNG signature checked before response.",
-        "- Responsive presentation: CSS viewport sizing, aspect ratio preserved, object-fit: contain, mobile and short-height breakpoints.",
+        "- Responsive presentation: 512/1024/1600 px WebP sources via picture/srcset, viewport sizing, aspect ratio preserved, mobile and short-height breakpoints.",
         "- Browser behavior: local device time, refresh check every minute, retry on load failure, immutable CDN caching.",
         "- Publication: NOT performed. Changes are isolated to work/earth-r2-prep.",
         "",
