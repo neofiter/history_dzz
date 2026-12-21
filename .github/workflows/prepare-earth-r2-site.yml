@@ -24,29 +24,34 @@ jobs:
           ref: work/earth-r2-prep
           persist-credentials: true
 
-      - name: Extract current V17.9 site source
+      - name: Download exact v18.0.2 base archive from Cloudflare R2
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="release-inbox/v17.9/site-source-v17.9-review.tar.xz"
-          test -s "$ARCHIVE"
-          xz -t "$ARCHIVE"
+          ARCHIVE_URL="https://pub-7d72b9a652a84ae091f7764a7590686b.r2.dev/archives/Earth/site-base/history_dzz_v18.0.2_full_site_without_min_big_game_images.zip"
+          curl --fail --location --retry 3 --retry-delay 2 "$ARCHIVE_URL" -o /tmp/site-v18.0.2-base.zip
+          echo "08d6791f9f9d9b53fefbfc9609b5786b6c333d5d  /tmp/site-v18.0.2-base.zip" | sha1sum --check
+          unzip -t /tmp/site-v18.0.2-base.zip
           mkdir -p _site
-          tar -xJf "$ARCHIVE" --strip-components=1 -C _site
+          unzip -q /tmp/site-v18.0.2-base.zip -d _site
           test -f _site/index.html
           test -f _site/cosmic/index.html
+          test -f _site/game/index.html
 
       - name: Patch Earth block to use Cloudflare R2
         run: python3 scripts/patch-earth-r2-site.py _site game/assets/js/earth-half-hour-clock.js
 
-      - name: Repack site source archive
+      - name: Repack prepared site archive
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="release-inbox/v17.9/site-source-v17.9-review.tar.xz"
-          tar -cJf "$ARCHIVE.tmp" -C _site .
-          xz -t "$ARCHIVE.tmp"
-          mv "$ARCHIVE.tmp" "$ARCHIVE"
+          mkdir -p release-inbox/v18.0.2
+          OUT="release-inbox/v18.0.2/history_dzz_v18.0.2_earth_r2_prepared.zip"
+          (cd _site && zip -qr "$GITHUB_WORKSPACE/$OUT" .)
+          unzip -t "$OUT"
+          test -f _site/index.html
+          test -f _site/cosmic/index.html
+          test -f _site/game/index.html
 
       - name: Commit staging preparation only
         shell: bash
@@ -54,10 +59,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add release-inbox/v17.9/site-source-v17.9-review.tar.xz EARTH_R2_PREPARATION_REPORT.md
+          git add release-inbox/v18.0.2/history_dzz_v18.0.2_earth_r2_prepared.zip EARTH_R2_PREPARATION_REPORT.md
           if git diff --cached --quiet; then
             echo "No site-source changes to commit."
             exit 0
           fi
-          git commit -m "Prepare Earth overlay for Cloudflare R2"
+          git commit -m "Prepare v18.0.2 Earth block for Cloudflare R2"
           git push origin HEAD:work/earth-r2-prep
