@@ -79,10 +79,7 @@
         if (fallbackFrame !== frame) {
           fallbackFrame = frame;
           source.removeAttribute('srcset');
-          fallbackFrame = '';
-      source.srcset = `${WEBP_BASE}${frame}/512.webp 512w, ${WEBP_BASE}${frame}/1024.webp 1024w, ${WEBP_BASE}${frame}/1600.webp 1600w`;
-      source.sizes = image.sizes;
-      image.src = FRAME_BASE + frame + '.png';
+          image.src = FRAME_BASE + frame + '.png';
           return;
         }
         requestedFrame = '';
@@ -90,6 +87,9 @@
         if (retryTimer) clearTimeout(retryTimer);
         retryTimer = setTimeout(() => updateFrame(true), RETRY_INTERVAL_MS);
       };
+      fallbackFrame = '';
+      source.srcset = `${WEBP_BASE}${frame}/512.webp 512w, ${WEBP_BASE}${frame}/1024.webp 1024w, ${WEBP_BASE}${frame}/1600.webp 1600w`;
+      source.sizes = image.sizes;
       image.src = FRAME_BASE + frame + '.png';
     }
 
