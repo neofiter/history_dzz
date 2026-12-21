@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const FRAME_BASE = 'https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/';
+  const FRAME_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/frame/';
   const CHECK_INTERVAL_MS = 60 * 1000;
   const RETRY_INTERVAL_MS = 30 * 1000;
   const pad2 = n => String(n).padStart(2, '0');
@@ -23,7 +23,7 @@
     const overlay = document.createElement('div');
     overlay.id = 'earth-clock-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.dataset.clock = 'v17.3';
+    overlay.dataset.clock = 'v18.1-r2';
 
     const image = document.createElement('img');
     image.alt = '';
@@ -31,6 +31,9 @@
     image.loading = 'eager';
     image.fetchPriority = 'high';
     image.draggable = false;
+    image.width = 2000;
+    image.height = 2000;
+    image.sizes = '(max-width: 700px) 90vw, 76vw';
     image.referrerPolicy = 'no-referrer';
     overlay.appendChild(image);
     document.body.insertBefore(overlay, document.body.firstChild);
@@ -68,7 +71,7 @@
         if (retryTimer) clearTimeout(retryTimer);
         retryTimer = setTimeout(() => updateFrame(true), RETRY_INTERVAL_MS);
       };
-      image.src = FRAME_BASE + frame + '.png?v=17.3';
+      image.src = FRAME_BASE + frame + '.png';
     }
 
     // Run synchronously as soon as the document body is available.
