@@ -132,7 +132,7 @@ def main():
     report = [
         "# Earth / Cloudflare R2 — staging preparation",
         "",
-        "- Base site archive: release-inbox/v17.9/site-source-v17.9-review.tar.xz",
+        "- Base site archive: Box file 2661095061451; R2 key archives/Earth/site-base/history_dzz_v18.0.2_full_site_without_min_big_game_images.zip (SHA-1 verified)",
         f"- PNG fallback endpoint: {WORKER_BASE}HHMM.png",
         "- Responsive WebP endpoints: /earth/variant/HHMM/512.webp, 1024.webp and 1600.webp.",
         "- Browser selects WebP width with srcset/sizes; PNG remains fallback.",
@@ -141,6 +141,8 @@ def main():
         "- Responsive presentation: 512/1024/1600 px WebP sources via picture/srcset, viewport sizing, aspect ratio preserved, mobile and short-height breakpoints.",
         "- Browser behavior: local device time, refresh check every minute, retry on load failure, immutable CDN caching.",
         "- Publication: NOT performed. Changes are isolated to work/earth-r2-prep.",
+        "- Base archive SHA-1: 08d6791f9f9d9b53fefbfc9609b5786b6c333d5d.",
+        "- Prepared archive target: release-inbox/v18.0.2/history_dzz_v18.0.2_earth_r2_prepared.zip.",
         "",
         f"- Earth JS files patched: {len(js_files)} (changed: {patched_js})",
         f"- CSS files updated: {len(css_files)}",
