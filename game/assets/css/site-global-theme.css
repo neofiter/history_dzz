@@ -291,3 +291,32 @@ main,.foot{position:relative;z-index:2}
     max-height:calc(100svh - 88px)!important;
   }
 }
+
+
+/* SITE V18.2 — responsive WebP picture sources for the Earth overlay. */
+#earth-clock-overlay picture{
+  display:block;
+  width:min(76vw,760px,66svh);
+  max-width:100%;
+  max-height:calc(100svh - 108px);
+}
+#earth-clock-overlay picture img{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  max-height:inherit!important;
+  height:auto!important;
+  object-fit:contain!important;
+}
+@media(max-width:700px){
+  #earth-clock-overlay picture{
+    width:min(90vw,640px,62svh);
+    max-height:calc(100svh - 92px);
+  }
+}
+@media(max-height:500px){
+  #earth-clock-overlay picture{
+    width:min(58vw,58svh,620px);
+    max-height:calc(100svh - 88px);
+  }
+}
