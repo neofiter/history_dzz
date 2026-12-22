@@ -1,0 +1,45 @@
+name: Build Earth R2 source package (v17.9 + game 18.0.3.8, no media)
+
+on:
+  push:
+    branches:
+      - work/earth-r2-prep-live-v17.9-game-18.0.3.8
+    paths:
+      - "scripts/build-earth-r2-source-package.py"
+      - "EARTH_R2_PREPARATION_REPORT_v17.9_game_18.0.3.8.md"
+      - ".github/workflows/build-earth-r2-source-package.yml"
+      - "game/assets/js/earth-half-hour-clock.js"
+      - "game/assets/css/site-global-theme.css"
+      - "game/index.html"
+      - "game/sw.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/earth-r2-prep-live-v17.9-game-18.0.3.8
+          persist-credentials: true
+      - name: Validate JavaScript and assemble package
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check game/assets/js/earth-half-hour-clock.js
+          node --check game/sw.js
+          python3 scripts/build-earth-r2-source-package.py
+      - name: Commit the prepared no-media source package
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release-inbox/v17.9/earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media.zip \
+                  release-inbox/v17.9/earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media.zip.sha256
+          git commit -m "Package Earth R2 preparation from published v17.9 site"
+          git push origin HEAD:work/earth-r2-prep-live-v17.9-game-18.0.3.8
