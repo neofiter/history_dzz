@@ -82,8 +82,13 @@ def main():
             OUT_ZIP.unlink()
         with zipfile.ZipFile(OUT_ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for path in sorted(site.rglob("*")):
-                if path.is_file():
-                    z.write(path, path.relative_to(site).as_posix())
+                if not path.is_file():
+                    continue
+                relative = path.relative_to(site).as_posix()
+                # MIN is distributed separately and must not enter this core archive.
+                if relative.startswith("assets/min/"):
+                    continue
+                z.write(path, relative)
 
         with zipfile.ZipFile(OUT_ZIP, "r") as z:
             bad = z.testzip()
