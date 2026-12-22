@@ -25,7 +25,7 @@
     const overlay = document.createElement('div');
     overlay.id = 'earth-clock-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.dataset.clock = 'v17.9-r2';
+    overlay.dataset.clock = 'v18.0-r2';
 
     const picture = document.createElement('picture');
     picture.style.display = 'block';
