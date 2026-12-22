@@ -135,7 +135,7 @@ def main():
         shutil.copytree(
             Path("game"),
             game,
-            ignore=shutil.ignore_patterns("cards", "photos", "achievements"),
+            ignore=shutil.ignore_patterns("cards", "photos"),
         )
         shutil.copytree(game, site / "game")
         subprocess.run(["python3", "scripts/inject-game-link.py", str(site)], check=True)
@@ -228,8 +228,8 @@ def main():
                 raise SystemExit("MIN/BIG media must not be included in this no-media package")
             if any(name.startswith(("game/cards/", "game/photos/")) for name in names):
                 raise SystemExit("Game card/photo images must not be included in this no-media package")
-            if any(name.startswith("game/achievements/") for name in names):
-                raise SystemExit("Game achievement mirror should not be included in this no-media source package")
+            if "game/achievements/achievements.json" not in names:
+                raise SystemExit("Game achievements metadata should be preserved in the source package")
 
     digest = sha256(OUT_ZIP)
     OUT_SHA.write_text(f"{digest}  {OUT_ZIP.name}\n", encoding="utf-8")
