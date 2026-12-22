@@ -260,7 +260,7 @@ main,.foot{position:relative;z-index:2}
 
 
 
-/* SITE V17.9 / GAME 18.0.3.8 — responsive Earth delivery from Cloudflare R2. */
+/* SITE V18.0 / GAME 18.0.3.8 — responsive Earth delivery from Cloudflare R2. */
 #earth-clock-overlay picture{
   display:block;
   width:min(76vw,760px,66svh);
