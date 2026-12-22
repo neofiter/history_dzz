@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a no-media source package from the last published v17.9 site."""
+"""Build a no-media preparation package for site release 18.0 and game 18.0.3.8."""
 from pathlib import Path
 import hashlib
 import shutil
@@ -8,9 +8,9 @@ import tempfile
 import zipfile
 
 BASE_ARCHIVE = Path("release-inbox/v17.9/site-source-v17.9-review.tar.xz")
-OUT_DIR = Path("release-inbox/v17.9")
-OUT_ZIP = OUT_DIR / "earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media.zip"
-OUT_SHA = OUT_DIR / "earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media.zip.sha256"
+OUT_DIR = Path("release-inbox/v18.0")
+OUT_ZIP = OUT_DIR / "earth-r2-prepared-site-v18.0-game-v18.0.3.8-no-media.zip"
+OUT_SHA = OUT_DIR / "earth-r2-prepared-site-v18.0-game-v18.0.3.8-no-media.zip.sha256"
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -24,7 +24,7 @@ def main():
         raise SystemExit(f"Published v17.9 source archive is missing: {BASE_ARCHIVE}")
     subprocess.run(["xz", "-t", str(BASE_ARCHIVE)], check=True)
 
-    with tempfile.TemporaryDirectory(prefix="earth-r2-v17.9-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="earth-r2-v18.0-") as tmp:
         tmp_path = Path(tmp)
         site = tmp_path / "site"
         site.mkdir()
@@ -68,11 +68,11 @@ def main():
             raise SystemExit("PNG fallback Worker endpoint not found in packaged game JS")
         if "picture" not in js_text or "512.webp 512w" not in js_text:
             raise SystemExit("Responsive picture/srcset configuration is missing")
-        if "SITE V17.9 / GAME 18.0.3.8" not in css_text:
+        if "SITE V18.0 / GAME 18.0.3.8" not in css_text:
             raise SystemExit("Responsive Earth CSS marker not found")
-        if 'data-earth-clock="v17.9-r2"' not in html_text:
+        if 'data-earth-clock="v18.0-r2"' not in html_text:
             raise SystemExit("Updated Earth script reference not found in game/index.html")
-        if "vzglyad-18.0.3.8-earth-r2" not in sw_text:
+        if "vzglyad-18.0.3.8-site18-r2" not in sw_text:
             raise SystemExit("Updated service-worker cache key not found")
         if not (site / "index.html").is_file() or not (site / "cosmic" / "index.html").is_file():
             raise SystemExit("Root site pages disappeared after assembly")
