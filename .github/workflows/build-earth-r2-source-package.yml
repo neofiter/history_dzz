@@ -1,12 +1,12 @@
-name: Build Earth R2 source package (v17.9 + game 18.0.3.8, no media)
+name: Build Earth R2 source package (site 18.0 + game 18.0.3.8, no media)
 
 on:
   push:
     branches:
-      - work/earth-r2-prep-live-v17.9-game-18.0.3.8
+      - work/earth-r2-prep-site-v18.0-game-v18.0.3.8
     paths:
       - "scripts/build-earth-r2-source-package.py"
-      - "EARTH_R2_PREPARATION_REPORT_v17.9_game_18.0.3.8.md"
+      - "EARTH_R2_PREPARATION_REPORT_site-v18.0_game-v18.0.3.8.md"
       - ".github/workflows/build-earth-r2-source-package.yml"
       - "game/assets/js/earth-half-hour-clock.js"
       - "game/assets/css/site-global-theme.css"
@@ -39,19 +39,19 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add release-inbox/v17.9/earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media.zip \
-                  release-inbox/v17.9/earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media.zip.sha256
+          git add release-inbox/v18.0/earth-r2-prepared-site-v18.0-game-v18.0.3.8-no-media.zip \
+                  release-inbox/v18.0/earth-r2-prepared-site-v18.0-game-v18.0.3.8-no-media.zip.sha256
           if git diff --cached --quiet; then
             echo "Prepared archive is already committed."
           else
-            git commit -m "Package Earth R2 preparation from published v17.9 site"
+            git commit -m "Package Earth R2 preparation for site 18.0 and game 18.0.3.8"
             git push origin HEAD:work/earth-r2-prep-live-v17.9-game-18.0.3.8
           fi
 
       - name: Upload prepared source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media
-          path: release-inbox/v17.9/earth-r2-prepared-site-v17.9-game-18.0.3.8-no-media.zip
+          name: earth-r2-prepared-site-v18.0-game-v18.0.3.8-no-media
+          path: release-inbox/v18.0/earth-r2-prepared-site-v18.0-game-v18.0.3.8-no-media.zip
           if-no-files-found: error
           retention-days: 30
