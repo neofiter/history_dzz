@@ -1,3 +1,16 @@
+# УСТАРЕЛО — НЕ ИСПОЛЬЗОВАТЬ ДЛЯ ПУБЛИКАЦИИ
+
+Этот подготовительный вариант был привязан к исторической ветке игры `release/v18.0.2` и неверно обозначен как версия сайта `18.0.2`. Он заменён корректной подготовкой на основе последнего успешного GitHub Pages-развёртывания от 18 декабря 2026 года:
+- сайт: исходник v17.9;
+- встроенная игра: 18.0.3.8;
+- правильная рабочая ветка: `work/earth-r2-prep-live-v17.9-game-18.0.3.8`.
+
+Новый отчёт: `EARTH_R2_PREPARATION_REPORT_v17.9_game_18.0.3.8.md` в актуальной рабочей ветке.
+
+Не публиковать архивы/сборки этой старой ветки. Production и `main` не менялись.
+
+---
+
 # Earth / Cloudflare R2 — staging preparation
 
 - Base site archive: Box file 2661095061451; R2 key archives/Earth/site-base/history_dzz_v18.0.2_full_site_without_min_big_game_images.zip (SHA-1 verified)
