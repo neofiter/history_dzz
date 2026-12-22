@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: work/earth-r2-prep-live-v17.9-game-18.0.3.8
+          ref: work/earth-r2-prep-site-v18.0-game-v18.0.3.8
           persist-credentials: true
       - name: Validate JavaScript and assemble package
         shell: bash
@@ -45,7 +45,7 @@ jobs:
             echo "Prepared archive is already committed."
           else
             git commit -m "Package Earth R2 preparation for site 18.0 and game 18.0.3.8"
-            git push origin HEAD:work/earth-r2-prep-live-v17.9-game-18.0.3.8
+            git push origin HEAD:work/earth-r2-prep-site-v18.0-game-v18.0.3.8
           fi
 
       - name: Upload prepared source ZIP
