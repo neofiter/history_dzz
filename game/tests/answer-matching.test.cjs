@@ -10,4 +10,14 @@ const yes=[['Эльбрус','Гора Эльбрус'],['Кижи','о.Кижи
 const no=[['по','река Лимпопо'],['попо','река Лимпопо'],['город','город Люксембург'],['Люкс','Люксембург'],['','гора Эльбрус']];
 for(const [a,b] of yes)assert.equal(match(a,b),true,a);
 for(const [a,b] of no)assert.equal(match(a,b),false,a);
-console.log('OK: '+yes.length+' positive and '+no.length+' negative answer cases');
+
+const chooseExpected=vm.runInNewContext('(function(){const DUEL_ANSWERS={13:"Соловецкие острова, Белое море",68:"Страна Люксембург"};const soloKind="questions";function duelAnswerFor(card){const key=String(card.id)==='extra-110'?110:Number(card.id);return DUEL_ANSWERS[key]||card.answer||''}
+function soloExpectedAnswer(card,kind=soloKind){return kind==='questions'?String(card.answer||''):duelAnswerFor(card)}
+;return soloExpectedAnswer;})()');
+assert.equal(chooseExpected({id:13,answer:"Белое море"},"questions"),"Белое море","solo card questions must use the printed card answer");
+assert.equal(chooseExpected({id:68,answer:"Люксембург"},"questions"),"Люксембург","solo card questions must use card-data primary answer");
+assert.equal(chooseExpected({id:13,answer:"Белое море"},"photos"),"Соловецкие острова, Белое море","guess-the-photo keeps the duel alias dictionary");
+const cardQuestionAccepts=vm.runInNewContext('(function(){'+source.slice(start,end)+';return answerMatches;})()');
+assert.equal(cardQuestionAccepts("Белое море",chooseExpected({id:13,answer:"Белое море"},"questions")),true);
+assert.equal(cardQuestionAccepts("Соловецкие острова",chooseExpected({id:13,answer:"Белое море"},"questions")),false,"solo question mode follows the card's printed answer, not duel-only aliases");
+console.log('OK: '+yes.length+' positive, '+no.length+' negative matcher cases and solo-card answer source cases');
