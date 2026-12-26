@@ -6,6 +6,7 @@ const DUEL_ANSWERS=window.VZGLYAD_DUEL_ANSWERS||{};
 const norm=s=>String(s||'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 function editDistance(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 function duelAnswerFor(card){const key=String(card.id)==='extra-110'?110:Number(card.id);return DUEL_ANSWERS[key]||card.answer||''}
+function soloExpectedAnswer(card,kind=soloKind){return kind==='questions'?String(card.answer||''):duelAnswerFor(card)}
 const GENERIC_PLACE_WORDS=new Set(['г','город','городе','пгт','поселок','посёлок','поселка','посёлка','село','деревня','о','остров','острова','гора','горы','гор','сопка','вулкан','река','реки','озеро','озера','озёра','море','моря','полуостров','архипелаг','пустыня','бухта','залив','пролив','мыс','дельта','долина','дол','парк','мост','вокзал','крепость','цитадель','университет','фонтан','космодром','столица','республика','область','планета','полушарие','водопад','канал','хребет','плато','ледник','водохранилище','усадьба','дом','дворец','замок','сад','храм','церковь','собор','монастырь','заповедник','станция','аэропорт','порт','площадь','театр','музей','комплекс','стадион','гавань','риф','лагуна','ущелье','котловина']);
 function stripGenericPlaceWords(value){const words=norm(value).split(' ').filter(Boolean);while(words.length>1&&(GENERIC_PLACE_WORDS.has(words[0])||GENERIC_PLACE_WORDS.has(words[words.length-1]))){if(words.length>1&&GENERIC_PLACE_WORDS.has(words[0]))words.shift();if(words.length>1&&GENERIC_PLACE_WORDS.has(words[words.length-1]))words.pop()}return words.join(' ')}
 function answerPhrases(value){const result=[];String(value||'').split(/[;,/]+/).forEach(part=>{if(!part.trim())return;const aliases=[...part.matchAll(/\(([^()]*)\)/g)];result.push(stripGenericPlaceWords(part.replace(/\([^()]*\)/g,' ')));aliases.forEach(m=>result.push(stripGenericPlaceWords(m[1])))});return [...new Set(result.filter(Boolean))]}
@@ -101,7 +102,7 @@ function submitSolo(skipped=false){
  const countedAsSkip=!!skipped||timedOut;
  const c=soloDeck[soloIndex];if(!c){finishSolo();return}
  soloInputLocked=true;$('soloAnswer').disabled=true;$('soloSubmit').disabled=true;$('soloSkip').disabled=true;
- const answer=countedAsSkip?'':$('soloAnswer').value.trim(),expected=duelAnswerFor(c),ok=!countedAsSkip&&answerMatches(answer,expected);
+ const answer=countedAsSkip?'':$('soloAnswer').value.trim(),expected=soloExpectedAnswer(c,soloKind),ok=!countedAsSkip&&answerMatches(answer,expected);
  $('soloAnswer').value='';
  if(ok)soloScore++;else soloErrors.push({id:c.id,answer:answer||'—',expected,photo:soloKind==='questions'?(c.face||('cards/'+String(c.id).padStart(3,'0')+'.webp')):c.photo,skipped:countedAsSkip});
  soloIndex++;
