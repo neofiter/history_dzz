@@ -5,9 +5,10 @@
 - Site version: 18.1.
 - Embedded game version: 18.0.3.9.
 - Repository: `neofiter/history_dzz`, branch `main`.
-- Deployment commit: `c103a06910c963a32451f8664e9b29cb06e3da7c`.
-- GitHub Pages workflow run: [52353329276](https://github.com/neofiter/history_dzz/actions/runs/52353329276).
-- Workflow conclusion: `success`; the `Deploy` step reported success.
+- Latest production deployment commit: `113a04148aa3754ad19c8d309be92193a4ad6be0`.
+- GitHub Pages workflow run: [52357652639](https://github.com/neofiter/history_dzz/actions/runs/52357652639).
+- Workflow conclusion: `success`; preparation, Cloudflare WebP verification, artifact upload and Deploy all succeeded.
+- Earlier favicon correction was published in commit `c103a06910c963a32451f8664e9b29cb06e3da7c` (run [52353329276](https://github.com/neofiter/history_dzz/actions/runs/52353329276)).
 - Published URL: https://neofiter.github.io/history_dzz/
 
 ## Release source
@@ -17,8 +18,8 @@
 - Archive SHA-256: `f91a6b0c4ae7844db77b559e4ba61a3f9a3ed024ef636c8f16d36928e3586a2a`.
 - ZIP CRC test: passed.
 - Build source: v17.9 source package plus current main game files.
-- Published Pages artifact ID: `18072429478`.
-- Published artifact ZIP SHA-256: `41da565c3c0e3d91c4bea0eb356c3c70b3c0a9b22c6f85b9c848e9821fe0bb8b`.
+- Earlier published Pages artifact ID: `18072429478`.
+- Latest published Pages artifact ID: `18074504637`; SHA-256: `aff8c8ba418fe81605da88ac5f5893c3d5f67b8aa77e86d5b687c569a9965477`.
 
 ## Favicon audit and correction
 
@@ -29,24 +30,31 @@
 - 25 HTML pages found; all 25 favicon references resolve to the same canonical SVG bytes.
 - No missing, broken or mismatched favicon references were found.
 
-## Cloudflare Earth delivery
+## Cloudflare Earth delivery — WebP only
 
-- Shared loader: `cosmic/assets/js/earth-half-hour-clock.js`.
-- Worker base: `https://history-dzz-independent-loader.neofiter.workers.dev/earth/`.
-- WebP variants: 512, 1024 and 1600 px, chosen by the browser using display width and device pixel ratio.
-- PNG fallback: 2000×2000.
-- The deployed Pages artifact contains the Earth loader on all 25 HTML pages; all 25 script references resolve to an included JavaScript file.
-- The live R2 variants and PNG fallback were verified by the successful build workflow run [52238986914](https://github.com/neofiter/history_dzz/actions/runs/52238986914).
-- This verifies the worker-backed image endpoints in CI and the published code references; it does not constitute a visual browser test of every page.
+- Production bucket: `history-dzz`.
+- Worker: `history-dzz-independent-loader`; deployed version ID: `9c8f2338d87f48bb82630367dbccf0a8`.
+- Full-resolution WebP copies: 48 of 48 half-hour frames, stored as `earth/full-webp/HHMM.webp`.
+- Original images are 2000×2000; all WebP copies preserve 2000×2000 and were encoded at quality 90.
+- Original PNG archive volumes remain unchanged in R2: `archives/Earth/Сутки.z01` (104,857,600 bytes) and `archives/Earth/Сутки.zip` (72,682,129 bytes).
+- Original frame volume total: 180,743,549 bytes. Full-resolution WebP total: 32,827,036 bytes. Aggregate reduction: 81.84%.
+- Individual observed reductions ranged from 61.8% to 83.2%; frame 14:30 reduced from 7,479,819 to 1,375,798 bytes (81.6%).
+- Existing responsive WebP variants remain available at 512, 1024 and 1600 px for browser selection by CSS display width and device pixel ratio.
+- The site loader requests only WebP. The `<picture>` source uses the responsive variants; the `<img>` fallback is the full-resolution WebP. No PNG Earth URL or PNG fallback remains in either site or game loader.
+- The main site and game use byte-identical loader files (SHA-256 `4b763f6072d1447bdd780f584813bec7659c9c3aca2e001649dd0ea35b06d951`).
+- The temporary conversion route and Cloudflare Images binding were removed after migration. The permanent full-WebP and responsive WebP delivery routes remain. The original R2 source archives were not deleted.
+- Conversion/verification workflow: [52356758404](https://github.com/neofiter/history_dzz/actions/runs/52356758404), successful, 48/48.
+- Pages build verifies all 192 delivery endpoints (48 full-size + 144 responsive) using HTTP HEAD; all returned 200, `image/webp`, non-zero Content-Length, ETag and immutable cache headers. Validation passed in run [52357652639](https://github.com/neofiter/history_dzz/actions/runs/52357652639).
 
 ## Publication checks
 
 - `Prepare site from release archive`: success.
 - `Configure GitHub Pages`: success.
+- `Verify all Cloudflare Earth WebP endpoints`: success (192/192).
 - `Upload Pages artifact`: success.
 - `Deploy`: success; GitHub reported deployment success.
-- Published artifact was downloaded and inspected: ZIP integrity passed; 25 HTML pages, 25 valid favicon references, and 25 valid Earth loader references.
-- Visual browser review of the public URL was not completed in this environment.
+- Published artifact was downloaded and inspected: ZIP integrity passed; 25 HTML pages, 25 valid Earth loader references, no stale loader URLs, and no PNG fallback in either loader. Both loaders were byte-identical.
+- Browser-based visual inspection of the public URL was not completed in this environment.
 
 ## Corrected no-media archive
 
@@ -56,7 +64,7 @@ A separately rebuilt corrected no-media package was created after the favicon au
 - SHA-256: `e61e560ee512c8270b44d6a1e0cc4f95ec2e440ed032c922e26645728ed9e816`.
 - 105 archive entries; ZIP integrity passed.
 - All 25 HTML pages passed favicon and Earth-loader path validation.
-- This corrected package is attached to the work handoff; it has not been added to the repository release-inbox folder or mirrored to Dropbox.
+- This earlier package predates the WebP-only loader update; the published Pages build overlays the current WebP-only loader through the build script. The earlier package has not been mirrored to Dropbox.
 
 ## Achievement mirror recovery
 
