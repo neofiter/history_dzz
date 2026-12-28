@@ -1,20 +1,39 @@
-/* SITE V17.3 — immediate local-time Earth frame selection, checked every minute. */
+/* SITE V18.1 — adaptive local-time Earth frames from Cloudflare R2. */
 (() => {
   'use strict';
 
-  const FRAME_BASE = 'https://raw.githubusercontent.com/neofiter/history_dzz/release/site-v16.5-earth-half-hourly/assets/earth/half-hour/';
+  const FRAME_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/frame/';
+  const WEBP_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/';
   const CHECK_INTERVAL_MS = 60 * 1000;
   const RETRY_INTERVAL_MS = 30 * 1000;
-  const pad2 = n => String(n).padStart(2, '0');
+  const pad2 = value => String(value).padStart(2, '0');
+
   let displayedFrame = '';
   let requestedFrame = '';
-  let pollTimer = 0;
   let retryTimer = 0;
   let requestSerial = 0;
 
-  // The 48 source images represent local clock slots at :00 and :30.
+  // Frame selection follows the device's local timezone and switches at :00/:30.
   function frameAt(date) {
     return pad2(date.getHours()) + (date.getMinutes() < 30 ? '00' : '30');
+  }
+
+  // The actual CSS image width becomes the sizes value. The browser then
+  // chooses 512/1024/1600 WebP according to viewport dimensions and DPR.
+  function displayWidth() {
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    let width;
+
+    if (viewportHeight <= 500) {
+      width = Math.min(viewportWidth * 0.58, viewportHeight * 0.58, 620);
+    } else if (viewportWidth <= 700) {
+      width = Math.min(viewportWidth * 0.90, 640, viewportHeight * 0.62);
+    } else {
+      width = Math.min(viewportWidth * 0.76, 760, viewportHeight * 0.66);
+    }
+
+    return Math.max(1, Math.round(width)) + 'px';
   }
 
   function mount() {
@@ -23,7 +42,14 @@
     const overlay = document.createElement('div');
     overlay.id = 'earth-clock-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.dataset.clock = 'v17.3';
+    overlay.dataset.clock = 'v18.1-r2';
+
+    const picture = document.createElement('picture');
+    picture.style.display = 'block';
+
+    const source = document.createElement('source');
+    source.type = 'image/webp';
+    picture.appendChild(source);
 
     const image = document.createElement('img');
     image.alt = '';
@@ -31,57 +57,92 @@
     image.loading = 'eager';
     image.fetchPriority = 'high';
     image.draggable = false;
+    image.width = 2000;
+    image.height = 2000;
     image.referrerPolicy = 'no-referrer';
-    overlay.appendChild(image);
+    picture.appendChild(image);
+
+    overlay.appendChild(picture);
     document.body.insertBefore(overlay, document.body.firstChild);
+
+    function updateImageSizes() {
+      const size = displayWidth();
+      source.sizes = size;
+      image.sizes = size;
+    }
 
     function updateFrame(force = false) {
       const frame = frameAt(new Date());
       overlay.dataset.localFrame = frame;
+      updateImageSizes();
+
       if (!force && (frame === displayedFrame || frame === requestedFrame)) return;
 
       requestedFrame = frame;
       const serial = ++requestSerial;
+      let pngFallbackUsed = false;
       overlay.dataset.state = 'loading';
 
-      // Assign the correctly selected URL immediately on opening, without a
-      // separate preload stage that could delay or race the first display.
       image.onload = () => {
         if (serial !== requestSerial) return;
-        const current = frameAt(new Date());
-        if (current !== frame) {
+
+        const currentFrame = frameAt(new Date());
+        if (currentFrame !== frame) {
           requestedFrame = '';
           updateFrame(true);
           return;
         }
+
         displayedFrame = frame;
         requestedFrame = '';
         image.dataset.frame = frame;
         overlay.dataset.displayedFrame = frame;
         overlay.dataset.state = 'ready';
-        if (retryTimer) { clearTimeout(retryTimer); retryTimer = 0; }
+
+        if (retryTimer) {
+          clearTimeout(retryTimer);
+          retryTimer = 0;
+        }
       };
+
       image.onerror = () => {
         if (serial !== requestSerial) return;
+
+        // WebP is preferred. If the variant fails, switch to the original
+        // 2000×2000 PNG served by the same R2 Worker.
+        if (!pngFallbackUsed) {
+          pngFallbackUsed = true;
+          source.removeAttribute('srcset');
+          image.src = FRAME_BASE + frame + '.png';
+          return;
+        }
+
         requestedFrame = '';
         overlay.dataset.state = 'retrying';
         if (retryTimer) clearTimeout(retryTimer);
         retryTimer = setTimeout(() => updateFrame(true), RETRY_INTERVAL_MS);
       };
-      image.src = FRAME_BASE + frame + '.png?v=17.3';
+
+      source.srcset =
+        WEBP_BASE + frame + '/512.webp 512w, ' +
+        WEBP_BASE + frame + '/1024.webp 1024w, ' +
+        WEBP_BASE + frame + '/1600.webp 1600w';
+      updateImageSizes();
+
+      // The img URL is the fallback; a supported WebP source wins.
+      image.src = FRAME_BASE + frame + '.png';
     }
 
-    // Run synchronously as soon as the document body is available.
     updateFrame(true);
-
-    // Re-evaluate the device clock every minute; the frame changes at :00/:30.
-    pollTimer = setInterval(() => updateFrame(), CHECK_INTERVAL_MS);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) updateFrame(true);
-    });
+    window.addEventListener('resize', updateImageSizes, { passive: true });
+    window.addEventListener('orientationchange', updateImageSizes, { passive: true });
     window.addEventListener('pageshow', () => updateFrame(true));
     window.addEventListener('focus', () => updateFrame(true));
     window.addEventListener('online', () => updateFrame(true));
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateFrame(true);
+    });
+    setInterval(() => updateFrame(), CHECK_INTERVAL_MS);
   }
 
   if (document.readyState === 'loading') {

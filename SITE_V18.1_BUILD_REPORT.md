@@ -1,0 +1,26 @@
+# Site 18.1 build report
+
+- Status: prepared on a working branch; not published.
+- Branch base: main at 06ecdfa324c8f4ec931e2ece658e78249afd37e6.
+- Technical site source: release-inbox/v17.9/site-source-v17.9-review.tar.xz.
+- Source archive size: 424700 bytes.
+- Source archive SHA-256: 2b36c9effb22c110fda3990333d45fab04458d99893e7ed5edf825cae6ec9d3c.
+- Last confirmed successful Pages deployment source commit: b0bb21a83df114462a91707550216cf5247a57a0.
+- Site version: 18.1.
+- Embedded game version from current main: 18.0.3.9.
+- Earth-enabled pages updated: 25 (24 site pages plus the game page).
+- Shared Earth JS SHA-256: 587a1faad7fc96b96d1d6432b6798fd67d6907f91e5605c42987b208870269b1.
+- Main site favicon source: index.html/cosmic/assets/icons/site-mark.svg.
+- Game favicon path: game/site-main-favicon.svg.
+- Game favicon SHA-256: 0bb2d896c736ab8b6e164bc1cc4bfbfea5f78c09ca043bd109c6e9c1fe96a99f.
+- Game favicon byte size: 355.
+- Responsive delivery: Cloudflare R2 Worker; WebP variants 512/1024/1600 px, chosen from computed viewport size and device pixel ratio; original PNG is fallback.
+- R2 endpoint base: https://history-dzz-independent-loader.neofiter.workers.dev/earth/
+- R2 variants archive key: archives/Earth/earth-responsive-v1.zip.
+- The current game/achievements/achievements.json mirror is preserved.
+- Removed from package: MIN, BIG, Earth half-hour originals, game cards and game photos.
+- Preserved: HTML/CSS/JS, data, fonts, partner logos, shared favicon and required interface assets.
+- Prepared archive: release-inbox/v18.1/site-v18.1-game-18.0.3.9-no-media.zip.
+- Archive size: 1326740 bytes.
+- Archive SHA-256: f91a6b0c4ae7844db77b559e4ba61a3f9a3ed024ef636c8f16d36928e3586a2a.
+- ZIP CRC test: passed.
