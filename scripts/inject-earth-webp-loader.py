@@ -5,7 +5,7 @@ import re
 import shutil
 import sys
 
-SITE_VERSION_QUERY = "v=18.1-earth-webp"
+SITE_VERSION_QUERY = "v=18.1-earth-webp-2000"
 EXPECTED_PAGES = 25
 
 
@@ -29,6 +29,8 @@ def main() -> None:
         raise SystemExit("Earth loader must not contain a PNG fallback")
     if "FULL_WEBP_BASE" not in loader_text or "/earth/variant/" not in loader_text:
         raise SystemExit("Earth loader is missing the full-size or responsive WebP route")
+    if "2000w" not in loader_text:
+        raise SystemExit("Earth loader must include the 2000px full-resolution WebP in srcset")
 
     targets = [
         site_root / "cosmic/assets/js/earth-half-hour-clock.js",
