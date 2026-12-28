@@ -34,7 +34,15 @@ def convert(frame: str) -> dict:
             if payload.get("width") not in (None, 2000) or payload.get("height") not in (None, 2000):
                 raise RuntimeError(f"{frame}: unexpected source dimensions: {payload}")
             return payload
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
+        except HTTPError as exc:
+            try:
+                detail = exc.read().decode("utf-8", errors="replace")
+            except Exception:
+                detail = ""
+            last_error = RuntimeError(f"HTTP {exc.code}: {detail or exc.reason}")
+            if attempt < 3:
+                time.sleep(attempt * 2)
+        except (URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
             last_error = exc
             if attempt < 3:
                 time.sleep(attempt * 2)
