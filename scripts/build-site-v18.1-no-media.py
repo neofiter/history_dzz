@@ -219,6 +219,23 @@ def append_responsive_css(path: Path):
 def update_game_refs(game: Path, game_version: str, favicon_name: str):
     html = game / "index.html"
     content = html.read_text(encoding="utf-8")
+    matches = list(SCRIPT_TAG_RE.finditer(content))
+    if len(matches) != 1:
+        raise SystemExit(f"Expected one Earth script tag in game/index.html, found {len(matches)}.")
+    for match in reversed(matches):
+        tag = match.group(0)
+        tag = re.sub(
+            r"(earth-half-hour-clock\.js)(?:\?[^\"']*)?",
+            r"\1?v=18.1-earth-r2",
+            tag,
+        )
+        tag = re.sub(
+            r'(data-earth-clock\s*=\s*)["\'][^"\']*["\']',
+            r'\1"v18.1-r2"',
+            tag,
+            flags=re.IGNORECASE,
+        )
+        content = content[:match.start()] + tag + content[match.end():]
     content = re.sub(
         r'(["\']assets/css/site-global-theme\.css\?v=)[^"\']+',
         r"\g<1>18.1-earth-r2",
