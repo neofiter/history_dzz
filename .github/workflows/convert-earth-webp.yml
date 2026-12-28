@@ -1,0 +1,26 @@
+name: Convert original Earth frames to full-resolution WebP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/convert-earth-webp.yml
+      - scripts/convert_earth_frames_webp.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: earth-full-webp-migration
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Convert and verify all 48 original frames
+        run: python3 scripts/convert_earth_frames_webp.py
