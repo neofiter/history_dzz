@@ -1,8 +1,8 @@
-/* SITE V18.1 — adaptive local-time Earth frames from Cloudflare R2. */
+/* SITE V18.1 — adaptive WebP-only local-time Earth frames from Cloudflare R2. */
 (() => {
   'use strict';
 
-  const FRAME_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/frame/';
+  const FULL_WEBP_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/';
   const WEBP_BASE = 'https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/';
   const CHECK_INTERVAL_MS = 60 * 1000;
   const RETRY_INTERVAL_MS = 30 * 1000;
@@ -42,7 +42,7 @@
     const overlay = document.createElement('div');
     overlay.id = 'earth-clock-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.dataset.clock = 'v18.1-r2';
+    overlay.dataset.clock = 'v18.1-r2-webp';
 
     const picture = document.createElement('picture');
     picture.style.display = 'block';
@@ -80,7 +80,7 @@
 
       requestedFrame = frame;
       const serial = ++requestSerial;
-      let pngFallbackUsed = false;
+      let fullSizeFallbackUsed = false;
       overlay.dataset.state = 'loading';
 
       image.onload = () => {
@@ -108,12 +108,11 @@
       image.onerror = () => {
         if (serial !== requestSerial) return;
 
-        // WebP is preferred. If the variant fails, switch to the original
-        // 2000×2000 PNG served by the same R2 Worker.
-        if (!pngFallbackUsed) {
-          pngFallbackUsed = true;
+        // If a responsive size fails, retry the same frame as the original-size WebP.
+        if (!fullSizeFallbackUsed) {
+          fullSizeFallbackUsed = true;
           source.removeAttribute('srcset');
-          image.src = FRAME_BASE + frame + '.png';
+          image.src = FULL_WEBP_BASE + frame + '.webp';
           return;
         }
 
@@ -129,8 +128,8 @@
         WEBP_BASE + frame + '/1600.webp 1600w';
       updateImageSizes();
 
-      // The img URL is the fallback; a supported WebP source wins.
-      image.src = FRAME_BASE + frame + '.png';
+      // The full-resolution WebP is the only fallback format.
+      image.src = FULL_WEBP_BASE + frame + '.webp';
     }
 
     updateFrame(true);
