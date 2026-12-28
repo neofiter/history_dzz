@@ -22,6 +22,9 @@ def main() -> None:
         raise SystemExit("Canonical Earth loader source files are missing")
 
     loader_text = canonical.read_text(encoding="utf-8")
+    game_loader_text = game_loader.read_text(encoding="utf-8")
+    if game_loader_text != loader_text:
+        raise SystemExit("Site and game Earth loader sources must be identical")
     if ".png" in loader_text.lower() or "FRAME_BASE" in loader_text:
         raise SystemExit("Earth loader must not contain a PNG fallback")
     if "FULL_WEBP_BASE" not in loader_text or "/earth/variant/" not in loader_text:
@@ -36,8 +39,8 @@ def main() -> None:
         shutil.copy2(canonical, target)
 
     ref_pattern = re.compile(
-        r"(?P<prefix>src=(?P<quote>[\"'])(?P<url>[^\"']*earth-half-hour-clock\\.js))"
-        r"(?:\\?[^\\"']*)?(?P=quote)",
+        r"""(?P<prefix>src=(?P<quote>["'])(?P<url>[^"']*earth-half-hour-clock\.js))"""
+        r"""(?:\?[^"']*)?(?P=quote)""",
         re.IGNORECASE,
     )
 
