@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create full-resolution WebP copies of the 48 original Earth frames in R2."""
+"""Create full-resolution WebP copies of the 48 original Earth frames in R2; handles split ZIP entries."""
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
