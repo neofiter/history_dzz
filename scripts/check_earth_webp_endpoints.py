@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 
 BASE = "https://history-dzz-independent-loader.neofiter.workers.dev/earth/"
 FRAMES = [f"{hour:02d}{minute:02d}" for hour in range(24) for minute in (0, 30)]
-WIDTHS = ("512", "1024", "1600")
+WIDTHS = ("512", "1024", "1600", "2000")
 
 
 def check(url: str) -> tuple[str, str]:
@@ -52,9 +52,11 @@ def main() -> None:
     check_png_endpoint_disabled()
     urls = []
     for frame in FRAMES:
-        urls.append(BASE + "full-webp/" + frame + ".webp")
         for width in WIDTHS:
-            urls.append(BASE + "variant/" + frame + "/" + width + ".webp")
+            if width == "2000":
+                urls.append(BASE + "full-webp/" + frame + ".webp")
+            else:
+                urls.append(BASE + "variant/" + frame + "/" + width + ".webp")
 
     failures = []
     total_bytes = 0
@@ -73,9 +75,9 @@ def main() -> None:
         raise SystemExit(f"{len(failures)} of {len(urls)} WebP endpoints failed")
 
     print(
-        f"Verified {len(FRAMES)} full-resolution and "
-        f"{len(FRAMES) * len(WIDTHS)} responsive Earth WebP endpoints; "
-        f"{len(urls)} total, {total_bytes:,} bytes in HEAD metadata."
+        f"Verified {len(FRAMES)} frames with {len(WIDTHS)} adaptive WebP candidates "
+        f"(512/1024/1600/2000 px); {len(urls)} endpoints total, "
+        f"{total_bytes:,} bytes in HEAD metadata."
     )
 
 
