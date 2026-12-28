@@ -11,6 +11,8 @@ on:
       - release-inbox/v17.9/dropbox-download-url.txt
       - release-inbox/v17.9/site-source-v17.9-review.tar.xz
       - release-inbox/v18.1/site-v18.1-game-18.0.3.9-no-media.zip
+      - cosmic/assets/js/earth-half-hour-clock.js
+      - scripts/inject-earth-webp-loader.py
       - assets/min/**
       - game/**
       - '!game/achievements/**'
@@ -91,6 +93,7 @@ jobs:
             cp -a game/. _site/game/
           fi
           python3 scripts/inject-game-link.py _site
+          python3 scripts/inject-earth-webp-loader.py _site
           touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
