@@ -34,7 +34,22 @@ def check(url: str) -> tuple[str, str]:
     return url, length
 
 
+def check_png_endpoint_disabled() -> None:
+    url = BASE + "frame/1430.png"
+    request = Request(url, method="HEAD", headers={"User-Agent": "history-dzz-pages-webp-check"})
+    try:
+        with urlopen(request, timeout=30) as response:
+            raise RuntimeError(f"Legacy PNG Earth endpoint must be disabled; received HTTP {response.status}")
+    except HTTPError as exc:
+        if exc.code != 404:
+            raise RuntimeError(f"Legacy PNG Earth endpoint returned unexpected HTTP {exc.code}") from exc
+    except (URLError, TimeoutError) as exc:
+        raise RuntimeError(f"Could not verify disabled PNG Earth endpoint: {exc}") from exc
+    print("Verified legacy Earth PNG endpoint is disabled (HTTP 404).")
+
+
 def main() -> None:
+    check_png_endpoint_disabled()
     urls = []
     for frame in FRAMES:
         urls.append(BASE + "full-webp/" + frame + ".webp")
