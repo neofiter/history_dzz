@@ -19,7 +19,7 @@
   }
 
   // The actual CSS image width becomes the sizes value. The browser then
-  // chooses 512/1024/1600 WebP according to viewport dimensions and DPR.
+  // chooses 512/1024/1600/2000 WebP according to viewport dimensions and DPR.
   function displayWidth() {
     const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
     const viewportHeight = window.innerHeight;
@@ -42,7 +42,7 @@
     const overlay = document.createElement('div');
     overlay.id = 'earth-clock-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.dataset.clock = 'v18.1-r2-webp';
+    overlay.dataset.clock = 'v18.1-r2-webp-2000';
 
     const picture = document.createElement('picture');
     picture.style.display = 'block';
@@ -125,7 +125,8 @@
       source.srcset =
         WEBP_BASE + frame + '/512.webp 512w, ' +
         WEBP_BASE + frame + '/1024.webp 1024w, ' +
-        WEBP_BASE + frame + '/1600.webp 1600w';
+        WEBP_BASE + frame + '/1600.webp 1600w, ' +
+        FULL_WEBP_BASE + frame + '.webp 2000w';
       updateImageSizes();
 
       // The full-resolution WebP is the only fallback format.
