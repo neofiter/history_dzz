@@ -417,7 +417,7 @@ def main():
             encoding="utf-8",
         )
 
-        patch_pages_workflow()
+        # Pages workflow is updated separately; the Actions token lacks workflow-file write permission.
 
         OUT_DIR.mkdir(parents=True, exist_ok=True)
         output = OUT_DIR / PACKAGE_NAME_TEMPLATE.format(game_version=game_version)
