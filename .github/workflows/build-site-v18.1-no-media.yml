@@ -95,6 +95,8 @@ jobs:
             echo "No site 18.1 changes to commit."
           else
             git commit -m "Prepare site 18.1 with adaptive Earth R2 delivery"
+            git fetch origin work/site-v18.1-prep
+            git rebase origin/work/site-v18.1-prep
             git push origin HEAD:work/site-v18.1-prep
           fi
 
