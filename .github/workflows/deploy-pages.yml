@@ -9,6 +9,7 @@ on:
       - release-inbox/v17.3/site-source-v17.3.tar.xz
       - release-inbox/v17.9/dropbox-download-url.txt
       - release-inbox/v17.9/site-source-v17.9-review.tar.xz
+      - release-inbox/v18.1/site-v18.1-game-18.0.3.9-no-media.zip
       - assets/min/**
       - game/**
       - '!game/achievements/**'
@@ -40,11 +41,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p _site release-inbox/v17.9
+          mkdir -p _site release-inbox/v17.9 release-inbox/v18.1
+          V181_ARCHIVE="release-inbox/v18.1/site-v18.1-game-18.0.3.9-no-media.zip"
           URL_FILE="release-inbox/v17.9/dropbox-download-url.txt"
           V179_ARCHIVE="release-inbox/v17.9/site-source-v17.9-review.tar.xz"
 
-          if [ -f "$URL_FILE" ]; then
+          if [ -f "$V181_ARCHIVE" ]; then
+            unzip -t "$V181_ARCHIVE"
+            unzip -q "$V181_ARCHIVE" -d _site
+          elif [ -f "$URL_FILE" ]; then
             url="$(tr -d '\r\n' < "$URL_FILE")"
             case "$url" in
               https://*.dl.dropboxusercontent.com/*) ;;
@@ -77,6 +82,7 @@ jobs:
 
           test -f _site/index.html
           test -f _site/cosmic/index.html
+          test -f _site/game/index.html
           mkdir -p _site/assets/min
           if [ -d assets/min ]; then cp -a assets/min/. _site/assets/min/; fi
           if [ -d game ]; then
