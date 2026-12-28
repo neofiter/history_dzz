@@ -58,6 +58,14 @@ A separately rebuilt corrected no-media package was created after the favicon au
 - All 25 HTML pages passed favicon and Earth-loader path validation.
 - This corrected package is attached to the work handoff; it has not been added to the repository release-inbox folder or mirrored to Dropbox.
 
+## Achievement mirror recovery
+
+- Scheduled mirror workflow run: [52353787059](https://github.com/neofiter/history_dzz/actions/runs/52353787059).
+- Conclusion: `success`; all four workflow steps completed.
+- The Cloudflare D1 export was downloaded and validated against the achievements schema.
+- The export contained 1 achievement entry.
+- The GitHub mirror was updated in commit `d84e84644acc4ae4436e56638762cc60c8d4058b`; the generated timestamp is `2026-12-28T18:03:29.537Z`.
+
 ## Note on previous startup failures
 
 Earlier Pages and scheduled achievement-sync runs on 2026-12-28 ended with `startup_failure` and zero jobs. The subsequent Pages push run `52353329276` created a job and completed successfully. The earlier failures' precise initiating cause was not exposed by the available run metadata.
