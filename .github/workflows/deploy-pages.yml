@@ -13,6 +13,7 @@ on:
       - release-inbox/v18.1/site-v18.1-game-18.0.3.9-no-media.zip
       - cosmic/assets/js/earth-half-hour-clock.js
       - scripts/inject-earth-webp-loader.py
+      - scripts/check_earth_webp_endpoints.py
       - assets/min/**
       - game/**
       - '!game/achievements/**'
@@ -94,6 +95,8 @@ jobs:
           fi
           python3 scripts/inject-game-link.py _site
           python3 scripts/inject-earth-webp-loader.py _site
+      - name: Verify all Cloudflare Earth WebP endpoints
+        run: python3 scripts/check_earth_webp_endpoints.py
           touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
