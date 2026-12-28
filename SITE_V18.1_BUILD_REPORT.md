@@ -5,8 +5,8 @@
 - Site version: 18.1.
 - Embedded game version: 18.0.3.9.
 - Repository: `neofiter/history_dzz`, branch `main`.
-- Latest production deployment commit: `113a04148aa3754ad19c8d309be92193a4ad6be0`.
-- GitHub Pages workflow run: [52357652639](https://github.com/neofiter/history_dzz/actions/runs/52357652639).
+- Latest production deployment commit: `e6cec83f32f9ac69673d2f728f46f3ca8d21ca52`.
+- GitHub Pages workflow run: [52358573537](https://github.com/neofiter/history_dzz/actions/runs/52358573537).
 - Workflow conclusion: `success`; preparation, Cloudflare WebP verification, artifact upload and Deploy all succeeded.
 - Earlier favicon correction was published in commit `c103a06910c963a32451f8664e9b29cb06e3da7c` (run [52353329276](https://github.com/neofiter/history_dzz/actions/runs/52353329276)).
 - Published URL: https://neofiter.github.io/history_dzz/
@@ -19,7 +19,7 @@
 - ZIP CRC test: passed.
 - Build source: v17.9 source package plus current main game files.
 - Earlier published Pages artifact ID: `18072429478`.
-- Latest published Pages artifact ID: `18074504637`; SHA-256: `aff8c8ba418fe81605da88ac5f5893c3d5f67b8aa77e86d5b687c569a9965477`.
+- Latest published Pages artifact ID: `18077945073`; SHA-256: `16d555e1c96e61be7e8b9170cde42323a06628c4e60df6b902acc01b2ff02455`.
 
 ## Favicon audit and correction
 
@@ -33,7 +33,7 @@
 ## Cloudflare Earth delivery — WebP only
 
 - Production bucket: `history-dzz`.
-- Worker: `history-dzz-independent-loader`; deployed version ID: `9c8f2338d87f48bb82630367dbccf0a8`.
+- Worker: `history-dzz-independent-loader`; final deployed version ID: `b54cd9c7be8e42c5a1c4f741c35c0fe2`.
 - Full-resolution WebP copies: 48 of 48 half-hour frames, stored as `earth/full-webp/HHMM.webp`.
 - Original images are 2000×2000; all WebP copies preserve 2000×2000 and were encoded at quality 90.
 - Original PNG archive volumes remain unchanged in R2: `archives/Earth/Сутки.z01` (104,857,600 bytes) and `archives/Earth/Сутки.zip` (72,682,129 bytes).
@@ -42,9 +42,9 @@
 - Existing responsive WebP variants remain available at 512, 1024 and 1600 px for browser selection by CSS display width and device pixel ratio.
 - The site loader requests only WebP. The `<picture>` source uses the responsive variants; the `<img>` fallback is the full-resolution WebP. No PNG Earth URL or PNG fallback remains in either site or game loader.
 - The main site and game use byte-identical loader files (SHA-256 `4b763f6072d1447bdd780f584813bec7659c9c3aca2e001649dd0ea35b06d951`).
-- The temporary conversion route and Cloudflare Images binding were removed after migration. The permanent full-WebP and responsive WebP delivery routes remain. The original R2 source archives were not deleted.
+- The temporary conversion route and Cloudflare Images binding were removed after migration. The legacy PNG Earth route was also removed; a HEAD request to `/earth/frame/1430.png` returns HTTP 404. The permanent full-WebP and responsive WebP delivery routes remain. The original R2 source archives were not deleted.
 - Conversion/verification workflow: [52356758404](https://github.com/neofiter/history_dzz/actions/runs/52356758404), successful, 48/48.
-- Pages build verifies all 192 delivery endpoints (48 full-size + 144 responsive) using HTTP HEAD; all returned 200, `image/webp`, non-zero Content-Length, ETag and immutable cache headers. Validation passed in run [52357652639](https://github.com/neofiter/history_dzz/actions/runs/52357652639).
+- Pages build verifies all 192 delivery endpoints (48 full-size + 144 responsive) using HTTP HEAD; all returned 200, `image/webp`, non-zero Content-Length, ETag and immutable cache headers. Validation passed in run [52358573537](https://github.com/neofiter/history_dzz/actions/runs/52358573537), including the explicit PNG-route 404 check.
 
 ## Publication checks
 
