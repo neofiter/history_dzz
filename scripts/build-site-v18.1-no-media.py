@@ -142,6 +142,7 @@ def patch_game_favicon(game: Path, site: Path):
     if "</head>" not in content.lower():
         raise SystemExit("game/index.html has no closing head tag for the shared favicon.")
     content = re.sub(r"</head>", "  " + new_tag + "\n</head>", content, count=1, flags=re.IGNORECASE)
+    content = "\\n".join(line.rstrip() for line in content.splitlines()) + "\\n"
     game_html.write_text(content, encoding="utf-8")
 
     old_icon = game / "favicon.ico"
