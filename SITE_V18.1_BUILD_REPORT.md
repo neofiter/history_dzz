@@ -66,6 +66,15 @@ A separately rebuilt corrected no-media package was created after the favicon au
 - All 25 HTML pages passed favicon and Earth-loader path validation.
 - This earlier package predates the WebP-only loader update; the published Pages build overlays the current WebP-only loader through the build script. The earlier package has not been mirrored to Dropbox.
 
+## WebP-only no-media archive handoff
+
+- Filename: `site-v18.1-game-18.0.3.9-no-media-webp-only.zip`.
+- Size: 1,326,772 bytes; 105 entries; ZIP CRC passed.
+- SHA-256: `9293fa4df90d25bf276ad47b722fa8280ef4396848daa7b2fe4093168b09dd31`.
+- The archive contains the WebP-only loader in both site and game paths, plus cache-busted `v=18.1-earth-webp` references on all 25 HTML pages.
+- Both loader files match the published loader SHA-256 `4b763f6072d1447bdd780f584813bec7659c9c3aca2e001649dd0ea35b06d951`.
+- The archive is attached to the work handoff; it has not been added to the repository release-inbox folder or mirrored to Dropbox.
+
 ## Achievement mirror recovery
 
 - Scheduled mirror workflow run: [52353787059](https://github.com/neofiter/history_dzz/actions/runs/52353787059).
