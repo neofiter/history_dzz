@@ -75,6 +75,17 @@ A separately rebuilt corrected no-media package was created after the favicon au
 - Both loader files match the published loader SHA-256 `4b763f6072d1447bdd780f584813bec7659c9c3aca2e001649dd0ea35b06d951`.
 - The archive is attached to the work handoff; it has not been added to the repository release-inbox folder or mirrored to Dropbox.
 
+## Adaptive Earth WebP update — 2000 px candidate
+
+- Published in commit `3034a63923a8bdc8400f78c3784f5eb16f777d0b`; Pages workflow [52373276009](https://github.com/neofiter/history_dzz/actions/runs/52373276009) completed successfully.
+- The adaptive `<source srcset>` now contains four candidates for each frame: 512w, 1024w, 1600w and 2000w.
+- The 2000w candidate points to the existing full-resolution object `/earth/full-webp/HHMM.webp`; no duplicate R2 objects or extra storage were created.
+- The browser chooses among all four widths using the computed `sizes` value and device pixel ratio. The full-resolution WebP remains the only format fallback if a selected source fails.
+- Main-site and game loaders are byte-identical.
+- Cache-busting query updated to `v=18.1-earth-webp-2000`.
+- Pre-deploy verification passed for all 192 candidate URLs (48 frames × 4 widths), and the legacy PNG endpoint continued to return HTTP 404.
+- The Pages artifact was uploaded and deployed successfully.
+
 ## Achievement mirror recovery
 
 - Scheduled mirror workflow run: [52353787059](https://github.com/neofiter/history_dzz/actions/runs/52353787059).
