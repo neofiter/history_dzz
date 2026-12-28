@@ -51,7 +51,7 @@
 ## Corrected no-media archive
 
 A separately rebuilt corrected no-media package was created after the favicon audit:
-- Filename: `site-v18.1.1-game-18.0.3.9-no-media.zip`.
+- Filename: `site-v18.1-favicon-fixed-game-18.0.3.9-no-media.zip` (corrected package; site version remains 18.1).
 - Size: 1,318,841 bytes.
 - SHA-256: `e61e560ee512c8270b44d6a1e0cc4f95ec2e440ed032c922e26645728ed9e816`.
 - 105 archive entries; ZIP integrity passed.
