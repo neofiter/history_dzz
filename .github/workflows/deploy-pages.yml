@@ -10,9 +10,11 @@ on:
       - release-inbox/v17.9/dropbox-download-url.txt
       - release-inbox/v17.9/site-source-v17.9-review.tar.xz
       - assets/min/**
+      - assets/earth-webp/**
       - game/**
       - '!game/achievements/**'
       - scripts/inject-game-link.py
+      - scripts/inject-earth-webp.py
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 
@@ -84,6 +86,7 @@ jobs:
             cp -a game/. _site/game/
           fi
           python3 scripts/inject-game-link.py _site
+          python3 scripts/inject-earth-webp.py _site
           touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
