@@ -1,4 +1,3 @@
-# Site 18.1 release deployment workflow
 name: Deploy static site to GitHub Pages
 
 on:
@@ -10,11 +9,6 @@ on:
       - release-inbox/v17.3/site-source-v17.3.tar.xz
       - release-inbox/v17.9/dropbox-download-url.txt
       - release-inbox/v17.9/site-source-v17.9-review.tar.xz
-      - release-inbox/v18.1/site-v18.1-game-18.0.3.9-no-media.zip
-      - cosmic/assets/js/earth-half-hour-clock.js
-      - game/assets/js/earth-half-hour-clock.js
-      - scripts/inject-earth-webp-loader.py
-      - scripts/check_earth_webp_endpoints.py
       - assets/min/**
       - game/**
       - '!game/achievements/**'
@@ -46,15 +40,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p _site release-inbox/v17.9 release-inbox/v18.1
-          V181_ARCHIVE="release-inbox/v18.1/site-v18.1-game-18.0.3.9-no-media.zip"
+          mkdir -p _site release-inbox/v17.9
           URL_FILE="release-inbox/v17.9/dropbox-download-url.txt"
           V179_ARCHIVE="release-inbox/v17.9/site-source-v17.9-review.tar.xz"
 
-          if [ -f "$V181_ARCHIVE" ]; then
-            unzip -t "$V181_ARCHIVE"
-            unzip -q "$V181_ARCHIVE" -d _site
-          elif [ -f "$URL_FILE" ]; then
+          if [ -f "$URL_FILE" ]; then
             url="$(tr -d '\r\n' < "$URL_FILE")"
             case "$url" in
               https://*.dl.dropboxusercontent.com/*) ;;
@@ -87,7 +77,6 @@ jobs:
 
           test -f _site/index.html
           test -f _site/cosmic/index.html
-          test -f _site/game/index.html
           mkdir -p _site/assets/min
           if [ -d assets/min ]; then cp -a assets/min/. _site/assets/min/; fi
           if [ -d game ]; then
@@ -95,9 +84,6 @@ jobs:
             cp -a game/. _site/game/
           fi
           python3 scripts/inject-game-link.py _site
-          python3 scripts/inject-earth-webp-loader.py _site
-      - name: Verify all Cloudflare Earth WebP endpoints
-        run: python3 scripts/check_earth_webp_endpoints.py
           touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
