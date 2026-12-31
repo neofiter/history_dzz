@@ -126,7 +126,7 @@ html{scroll-behavior:smooth;scroll-padding-top:104px}
 @keyframes groupIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heroimg.home-carousel img,.event-card,.day,.monthnav a,.btn{transition:none!important}.home-slide-progress span{animation:none!important}.event-card.is-targeted,.day-group{animation:none!important}}
 
-\n/* FULL_V8_CANONICAL_CARD_IMAGE_RULES — keep this block last in the page stylesheet. */
+/* FULL_V8_CANONICAL_CARD_IMAGE_RULES — keep this block last in the page stylesheet. */
 .event-img{position:relative;overflow:hidden}
 .event-img::before,.event-img::after{content:none!important;display:none!important}
 .event-img img,.image-original img{
