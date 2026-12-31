@@ -1,0 +1,2004 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-31T07:10:19.155050+00:00",
+  "description": "Half-hour Earth WebP frames for future local GitHub integration; no runtime Cloudflare dependency.",
+  "sourceBase": "https://history-dzz-independent-loader.neofiter.workers.dev/earth",
+  "frames": [
+    "0000",
+    "0030",
+    "0100",
+    "0130",
+    "0200",
+    "0230",
+    "0300",
+    "0330",
+    "0400",
+    "0430",
+    "0500",
+    "0530",
+    "0600",
+    "0630",
+    "0700",
+    "0730",
+    "0800",
+    "0830",
+    "0900",
+    "0930",
+    "1000",
+    "1030",
+    "1100",
+    "1130",
+    "1200",
+    "1230",
+    "1300",
+    "1330",
+    "1400",
+    "1430",
+    "1500",
+    "1530",
+    "1600",
+    "1630",
+    "1700",
+    "1730",
+    "1800",
+    "1830",
+    "1900",
+    "1930",
+    "2000",
+    "2030",
+    "2100",
+    "2130",
+    "2200",
+    "2230",
+    "2300",
+    "2330"
+  ],
+  "widths": [
+    512,
+    1024,
+    1600,
+    2000
+  ],
+  "fileCount": 192,
+  "totalBytes": 57720690,
+  "byWidth": {
+    "512": {
+      "count": 48,
+      "bytes": 1878932
+    },
+    "1024": {
+      "count": 48,
+      "bytes": 6890586
+    },
+    "1600": {
+      "count": 48,
+      "bytes": 16124136
+    },
+    "2000": {
+      "count": 48,
+      "bytes": 32827036
+    }
+  },
+  "files": [
+    {
+      "frame": "0000",
+      "width": 512,
+      "path": "assets/earth-webp/512/0000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0000/512.webp",
+      "bytes": 20696,
+      "sha256": "651ff68c714b7a173bcaeb88c9d828247ef45df00cfe7f8dca0bc52ee6df78a3",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0030",
+      "width": 512,
+      "path": "assets/earth-webp/512/0030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0030/512.webp",
+      "bytes": 17638,
+      "sha256": "b7bfa8160c7540a235f911ab69a7ebf33057835b653049f3d438bd0a1b8dc7f0",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0100",
+      "width": 512,
+      "path": "assets/earth-webp/512/0100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0100/512.webp",
+      "bytes": 15316,
+      "sha256": "ba790a4c71edaf6b412346e73333fe1cd4a7427eef8a75a484149d163e452377",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0130",
+      "width": 512,
+      "path": "assets/earth-webp/512/0130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0130/512.webp",
+      "bytes": 13784,
+      "sha256": "fdc40b98e99f0927a4597a2cfa91c5a4158b5f125b88016530199779b65a14b1",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0200",
+      "width": 512,
+      "path": "assets/earth-webp/512/0200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0200/512.webp",
+      "bytes": 12622,
+      "sha256": "15aa69625a73b0eece22c27ca77601aa7bcf8cfc65fad8d17555614760d79e9a",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0230",
+      "width": 512,
+      "path": "assets/earth-webp/512/0230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0230/512.webp",
+      "bytes": 11938,
+      "sha256": "c260063d1e9c7422975f379403542ebefdb544e4b3ad81d0a2c83590b73a0ad9",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0300",
+      "width": 512,
+      "path": "assets/earth-webp/512/0300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0300/512.webp",
+      "bytes": 10934,
+      "sha256": "f3e22c66fff06c8a314cc1541af71bdfcc8389a093dd96dd7f7324b0ccee355d",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0330",
+      "width": 512,
+      "path": "assets/earth-webp/512/0330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0330/512.webp",
+      "bytes": 10934,
+      "sha256": "f3e22c66fff06c8a314cc1541af71bdfcc8389a093dd96dd7f7324b0ccee355d",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0400",
+      "width": 512,
+      "path": "assets/earth-webp/512/0400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0400/512.webp",
+      "bytes": 10934,
+      "sha256": "f3e22c66fff06c8a314cc1541af71bdfcc8389a093dd96dd7f7324b0ccee355d",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0430",
+      "width": 512,
+      "path": "assets/earth-webp/512/0430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0430/512.webp",
+      "bytes": 10934,
+      "sha256": "f3e22c66fff06c8a314cc1541af71bdfcc8389a093dd96dd7f7324b0ccee355d",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0500",
+      "width": 512,
+      "path": "assets/earth-webp/512/0500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0500/512.webp",
+      "bytes": 10934,
+      "sha256": "f3e22c66fff06c8a314cc1541af71bdfcc8389a093dd96dd7f7324b0ccee355d",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0530",
+      "width": 512,
+      "path": "assets/earth-webp/512/0530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0530/512.webp",
+      "bytes": 11938,
+      "sha256": "b10d506f9747dab496737791d79e6de4880ddc90fb3911512c90d79594b2c659",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0600",
+      "width": 512,
+      "path": "assets/earth-webp/512/0600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0600/512.webp",
+      "bytes": 12344,
+      "sha256": "23c5c81230e337887eece711a686d8684e79604b3d773005d8c88b761eb868fc",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0630",
+      "width": 512,
+      "path": "assets/earth-webp/512/0630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0630/512.webp",
+      "bytes": 13532,
+      "sha256": "8cbd6d0167b8a148d9860b0ab4f56a262781ad4d0eba8207bdb0444398697880",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0700",
+      "width": 512,
+      "path": "assets/earth-webp/512/0700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0700/512.webp",
+      "bytes": 15330,
+      "sha256": "ccde249e5a8c99300558034212cc6898d12694b6337099d7948f55207b0507a7",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0730",
+      "width": 512,
+      "path": "assets/earth-webp/512/0730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0730/512.webp",
+      "bytes": 17786,
+      "sha256": "967dda0383114bc7d5ea7a3e0dc51fcb0460c756a9483601603944c6a953e640",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0800",
+      "width": 512,
+      "path": "assets/earth-webp/512/0800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0800/512.webp",
+      "bytes": 20544,
+      "sha256": "be28b8ba2dbbc0daf9dca515849927579572bd170454bd4141860f32c09471ca",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0830",
+      "width": 512,
+      "path": "assets/earth-webp/512/0830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0830/512.webp",
+      "bytes": 23558,
+      "sha256": "c178db3995c5e872aaa7a32c1d1d5ac0666ce0e840b1f1838756337caf3d8079",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0900",
+      "width": 512,
+      "path": "assets/earth-webp/512/0900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0900/512.webp",
+      "bytes": 26786,
+      "sha256": "cc441d590e6b5ade991c9ce62e57dc4070094faa35c72461a5011a2b4e084f0e",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0930",
+      "width": 512,
+      "path": "assets/earth-webp/512/0930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0930/512.webp",
+      "bytes": 30470,
+      "sha256": "8296e737fcacd9362f738858918cd302481023832538cfa781fb86c7d2791776",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1000",
+      "width": 512,
+      "path": "assets/earth-webp/512/1000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1000/512.webp",
+      "bytes": 34516,
+      "sha256": "4471ad98eac71f3206c5ec2e3a886f75e5b19348efae6fb70892f9fb0178d97a",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1030",
+      "width": 512,
+      "path": "assets/earth-webp/512/1030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1030/512.webp",
+      "bytes": 38690,
+      "sha256": "6ea3893bf6b5264324e3cde515cf0b9c5ca0f93f989b9d94d550e7c5aabd40ea",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1100",
+      "width": 512,
+      "path": "assets/earth-webp/512/1100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1100/512.webp",
+      "bytes": 42546,
+      "sha256": "0b34bdb8fe32649a6a9b0c6cca85227ebf16abf24e18fd53b40439023804f4b4",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1130",
+      "width": 512,
+      "path": "assets/earth-webp/512/1130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1130/512.webp",
+      "bytes": 47152,
+      "sha256": "ac9a0757ef23b27426a30115733607764ba077249275d59e8d314e87ef0f8eca",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1200",
+      "width": 512,
+      "path": "assets/earth-webp/512/1200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1200/512.webp",
+      "bytes": 51444,
+      "sha256": "dcd9ee1b1115f55c5ab2f467bfe2107124ed6989fb5adddbacbc6683becbc52a",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1230",
+      "width": 512,
+      "path": "assets/earth-webp/512/1230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1230/512.webp",
+      "bytes": 56650,
+      "sha256": "f146341159033393bbafe5a6ebb0a0ce7e29848af8f36c08ad69ba953bee12a6",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1300",
+      "width": 512,
+      "path": "assets/earth-webp/512/1300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1300/512.webp",
+      "bytes": 61574,
+      "sha256": "a275ce2042f9c1196d7c6a51bdd59bf3bf0bfba4b1e4a8b780942daf6209aa10",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1330",
+      "width": 512,
+      "path": "assets/earth-webp/512/1330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1330/512.webp",
+      "bytes": 67336,
+      "sha256": "b4f0d6023678a501172109014fe2609e2fef4f6f955188a02eab0fe4ec523a5a",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1400",
+      "width": 512,
+      "path": "assets/earth-webp/512/1400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1400/512.webp",
+      "bytes": 69650,
+      "sha256": "2b3ef83e4cd30cc865f710f95cb52d46620be2803337579539175fb2ff870272",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1430",
+      "width": 512,
+      "path": "assets/earth-webp/512/1430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1430/512.webp",
+      "bytes": 72918,
+      "sha256": "9547c1ec9509f3620cdb6d638a9d2279185f87019889953cc90366cc722c0350",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1500",
+      "width": 512,
+      "path": "assets/earth-webp/512/1500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1500/512.webp",
+      "bytes": 75166,
+      "sha256": "04161fbb22e313971fd16fadc66640a54476937e0c953fb5661932846494d061",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1530",
+      "width": 512,
+      "path": "assets/earth-webp/512/1530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1530/512.webp",
+      "bytes": 75592,
+      "sha256": "d50e1fbe8708402f0df64f6f4e7fdee020d3732c11da7ad53479d0599dec5dd3",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1600",
+      "width": 512,
+      "path": "assets/earth-webp/512/1600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1600/512.webp",
+      "bytes": 75478,
+      "sha256": "a73149fc222541d56f318044b443fdf6dac37fdfd5b6798387528f9951c16d52",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1630",
+      "width": 512,
+      "path": "assets/earth-webp/512/1630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1630/512.webp",
+      "bytes": 75758,
+      "sha256": "73d58b52815c39882c6b7a84baee5100f8428f276f0c0586322fab7bf36994b8",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1700",
+      "width": 512,
+      "path": "assets/earth-webp/512/1700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1700/512.webp",
+      "bytes": 74290,
+      "sha256": "4b16f307238c24e26d08368764e89dcdd54a9791b0dbc7669f7a1fa404f9a712",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1730",
+      "width": 512,
+      "path": "assets/earth-webp/512/1730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1730/512.webp",
+      "bytes": 72634,
+      "sha256": "313ce145ef9174c77a2c900a9a6ed7206cdb62ad2f337c729964b89e81008490",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1800",
+      "width": 512,
+      "path": "assets/earth-webp/512/1800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1800/512.webp",
+      "bytes": 69960,
+      "sha256": "0d4c7df47effcea33f05878afe0fca52ad0b53467dbd4f31d845973ebc397d81",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1830",
+      "width": 512,
+      "path": "assets/earth-webp/512/1830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1830/512.webp",
+      "bytes": 67136,
+      "sha256": "03351c1c87d062911bcd2bbc7b0955da2cff9ed64b97adc15e7a6ad4a61eaeee",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1900",
+      "width": 512,
+      "path": "assets/earth-webp/512/1900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1900/512.webp",
+      "bytes": 63550,
+      "sha256": "e59a100e6e6f46849afb2819630f4a90540871cf6956f6f4040f5f3cff315cb0",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1930",
+      "width": 512,
+      "path": "assets/earth-webp/512/1930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1930/512.webp",
+      "bytes": 58630,
+      "sha256": "9384ea1a8c1a7bc033013b04f0b1929d7fcf7c3e2b00ee8c9e9278de362362dd",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2000",
+      "width": 512,
+      "path": "assets/earth-webp/512/2000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2000/512.webp",
+      "bytes": 54240,
+      "sha256": "e61eb9c965bc5f6b95edc151587d079662e23448e32d3cae4e17c7b2cef7c7c8",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2030",
+      "width": 512,
+      "path": "assets/earth-webp/512/2030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2030/512.webp",
+      "bytes": 49444,
+      "sha256": "129d0e47f9988a6aedabaf4f72fba833fb60c6408ab981cb1982e28bdddf6dd5",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2100",
+      "width": 512,
+      "path": "assets/earth-webp/512/2100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2100/512.webp",
+      "bytes": 45090,
+      "sha256": "8153aa9946982d3487e6e6c90b44bed489597499d35ea3aef8daeb21fd7cd3b6",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2130",
+      "width": 512,
+      "path": "assets/earth-webp/512/2130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2130/512.webp",
+      "bytes": 40686,
+      "sha256": "2389cba4518d5856a2bf2942bd331f3916b52897886258cf00891a36de0eeaa8",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2200",
+      "width": 512,
+      "path": "assets/earth-webp/512/2200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2200/512.webp",
+      "bytes": 36234,
+      "sha256": "b43298800e578da6e124f5314405d8f844e51c24742c8f5ad047acdc5fe30632",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2230",
+      "width": 512,
+      "path": "assets/earth-webp/512/2230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2230/512.webp",
+      "bytes": 31742,
+      "sha256": "07b20e1fbbede2109af02a605a7dbb97ef6d168a65a318f7508d7bd9180a4671",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2300",
+      "width": 512,
+      "path": "assets/earth-webp/512/2300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2300/512.webp",
+      "bytes": 27820,
+      "sha256": "8b04c6e508d3c543a03498eb2ac2f95ee6463131263aab59c30e323e76a8fd64",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2330",
+      "width": 512,
+      "path": "assets/earth-webp/512/2330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2330/512.webp",
+      "bytes": 24054,
+      "sha256": "4777f84c34e1e5ea0e241a42c2c761d75ae225db4bcf1a76bf66f1e5b6749037",
+      "dimensions": "512x512",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0000",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0000/1024.webp",
+      "bytes": 73266,
+      "sha256": "de8d7c350d4da1697163839d60a068bdd5027333cbef54972e2e962cfc122ef6",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0030",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0030/1024.webp",
+      "bytes": 61046,
+      "sha256": "48256744f64ce11deabbbb35bde7540c8e871efd5dec2714325e855265c0dc1c",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0100",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0100/1024.webp",
+      "bytes": 51902,
+      "sha256": "5fe08130a4a082fcb09a006b4a175bcd9728ad0b5390b6793792884e79821072",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0130",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0130/1024.webp",
+      "bytes": 45650,
+      "sha256": "4717440f4e595f008d5d11385aaf14e7fcf90c0036cc6c7d7565df90ed25639e",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0200",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0200/1024.webp",
+      "bytes": 41170,
+      "sha256": "b1ccc688a8027e58f9049c1b3cb08cc470fc32759da12bbe5ebb1bdd95e9b8fd",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0230",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0230/1024.webp",
+      "bytes": 38498,
+      "sha256": "147a5c5bb44e743d07c0b0867b25fc448533375c8e167ee9cbff64ccce6e16d5",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0300",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0300/1024.webp",
+      "bytes": 35708,
+      "sha256": "81529efc7a0c27324cfb90805bb9e63cd572c9aa1a94bf7a31b41de387212b32",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0330",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0330/1024.webp",
+      "bytes": 35708,
+      "sha256": "81529efc7a0c27324cfb90805bb9e63cd572c9aa1a94bf7a31b41de387212b32",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0400",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0400/1024.webp",
+      "bytes": 35708,
+      "sha256": "81529efc7a0c27324cfb90805bb9e63cd572c9aa1a94bf7a31b41de387212b32",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0430",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0430/1024.webp",
+      "bytes": 35708,
+      "sha256": "81529efc7a0c27324cfb90805bb9e63cd572c9aa1a94bf7a31b41de387212b32",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0500",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0500/1024.webp",
+      "bytes": 35708,
+      "sha256": "81529efc7a0c27324cfb90805bb9e63cd572c9aa1a94bf7a31b41de387212b32",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0530",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0530/1024.webp",
+      "bytes": 38408,
+      "sha256": "bc61ee0954563161f96a8c5beb36740ab0385e800a2e016f3bef99e6ec145534",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0600",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0600/1024.webp",
+      "bytes": 40112,
+      "sha256": "8983730b5422d3817b69e131f459f18aa69b43b8a179503e2aeefd7ce01ac83a",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0630",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0630/1024.webp",
+      "bytes": 44500,
+      "sha256": "b97b32d69ade2b87fa5d23ba68e1596ed888d7da4058d93b39628e94e54af104",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0700",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0700/1024.webp",
+      "bytes": 51622,
+      "sha256": "4d2998bc5d7e6518e49b5b561aba2f9f21ee11af5912832ee8463925c070f575",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0730",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0730/1024.webp",
+      "bytes": 60510,
+      "sha256": "df7a636cbb0c5f4ea7cab7c7c429ac29e75e6a96b27735860909c147beda3248",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0800",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0800/1024.webp",
+      "bytes": 71094,
+      "sha256": "808161dca2fabdf0beb2a42cc04bddcfb7eadf8b5e63f5b2ad73867e16a3a042",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0830",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0830/1024.webp",
+      "bytes": 82478,
+      "sha256": "aef9331e6cd456d1b9b38a6b536803a9be6282f23d0e7a8368d4383762c9c2f6",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0900",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0900/1024.webp",
+      "bytes": 94816,
+      "sha256": "4aba796395620d1e85c328012ec138cc90eee067bf1c697bcdbd0087318aa55d",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0930",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/0930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0930/1024.webp",
+      "bytes": 108844,
+      "sha256": "9346bd9bc9405e2e3a8746c677b1bda030b7bc69564848b9e6b462c82e5f2b50",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1000",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1000/1024.webp",
+      "bytes": 123118,
+      "sha256": "9a1825e6dcce2e67468800040b5a9c6e20182b6246903ea90366905ea9542570",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1030",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1030/1024.webp",
+      "bytes": 139570,
+      "sha256": "b46ea56688742f0aa9dcec65582054ca6e6bf664d2c3d1cd6dae551076d41d93",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1100",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1100/1024.webp",
+      "bytes": 155726,
+      "sha256": "0ccb4330e9521917d8bc568d8e04fad1a744880e588e2effd5802cf7c0edcd2d",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1130",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1130/1024.webp",
+      "bytes": 173702,
+      "sha256": "a8792858cf9190fcdb0d6823c3319ae0ef55dac424cfd9ade14a1033bc61cbe8",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1200",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1200/1024.webp",
+      "bytes": 191518,
+      "sha256": "51440382262a3ae2d0a8e59370280bb1fe33a012ff9b56d9efe5ce39fbf55c28",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1230",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1230/1024.webp",
+      "bytes": 211778,
+      "sha256": "33a44c8c5a3c69d1634d46eb67ac15e6441438b23368e90be4d8eff038feefd3",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1300",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1300/1024.webp",
+      "bytes": 231010,
+      "sha256": "1d1cfc98d378ef1f82ff326f81789c15f7fe7c331de6c266075ff2e8232fc76a",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1330",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1330/1024.webp",
+      "bytes": 253214,
+      "sha256": "86d047d4b62a6101b355ab15b9062fefb4b108aa8ff47c2786c598d0cfaaf82b",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1400",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1400/1024.webp",
+      "bytes": 261966,
+      "sha256": "820d2fbaad3803e9e70f208a62c5a368b81b8e80ca6a4f8a1d9cb42e385e0028",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1430",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1430/1024.webp",
+      "bytes": 272174,
+      "sha256": "44dab5ebdfcbade10e6668dac2b2a4cb5b9e73cd38ffb02bd89e092dc68aefc3",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1500",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1500/1024.webp",
+      "bytes": 277996,
+      "sha256": "5a78e4da6e70b40c8d700ae6fefc4ce3e7cc2fec4f44477d3b015332937331e6",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1530",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1530/1024.webp",
+      "bytes": 279162,
+      "sha256": "b04ac8e59fbd35c5e2dbbcb9009b455e9da1e26ae990acc27f7722c6ac9f4c94",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1600",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1600/1024.webp",
+      "bytes": 279622,
+      "sha256": "721307c3765f1bede865e0241b4823f28bafacf3471bd76567c958f4a182b494",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1630",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1630/1024.webp",
+      "bytes": 280656,
+      "sha256": "92c37883f0b0661bcf02d014f364396e7e6e9eb625c2042b2a384afd62c22e8e",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1700",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1700/1024.webp",
+      "bytes": 275738,
+      "sha256": "f696888a12a27911762a1dabe4cdec2f504b7dd7309fcec70210f604f5363bd3",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1730",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1730/1024.webp",
+      "bytes": 272508,
+      "sha256": "cb0c9e87fdf991c488c7dc07373136446cfcae14b8af584268950b134492aaeb",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1800",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1800/1024.webp",
+      "bytes": 265826,
+      "sha256": "53258b5ce0998104dd3adbec5d4a3c88bda3feb8ecf369f705997a10c1f638d2",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1830",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1830/1024.webp",
+      "bytes": 254134,
+      "sha256": "afc0912dd8bfcaeca7e43b48e6e86ba23c72706a83fe8bbe0dabbf11d672064e",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1900",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1900/1024.webp",
+      "bytes": 236316,
+      "sha256": "f5931ef7a8989ccceee31221bc06ec18611e781b63cdbaa1a3c8896fb422a8fa",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1930",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/1930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1930/1024.webp",
+      "bytes": 219436,
+      "sha256": "c5f890b8c3084b388451678059bef7783977e0e0381f6b677d56a52daf21d033",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2000",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2000/1024.webp",
+      "bytes": 202750,
+      "sha256": "e138e2b0f23d37b7ffcda463eba4a38324149dceda9bef4af5547e3cf096227a",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2030",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2030/1024.webp",
+      "bytes": 186130,
+      "sha256": "a4c9f7f4cd5b0f867f2ed3da77011620ae1ff486af5f2ae12f6be2a7b144d7a3",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2100",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2100/1024.webp",
+      "bytes": 169968,
+      "sha256": "ea0eb6f68e9daf132238b9ebaae006dafce3e50da5acde6a6512ebcc6051c595",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2130",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2130/1024.webp",
+      "bytes": 152618,
+      "sha256": "0a5df600e4c41dd76f8747cb7566adab8f73838e68b23cbbb8c526928f1877e4",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2200",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2200/1024.webp",
+      "bytes": 135244,
+      "sha256": "5988c9903b1a6071443577a3633cd75fc30dd2c608f45bf7713d2319c84674f3",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2230",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2230/1024.webp",
+      "bytes": 117430,
+      "sha256": "c53925ad32adef9b4256f449210925a50e4366ee8c6bd244a2b7311818e74d99",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2300",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2300/1024.webp",
+      "bytes": 101830,
+      "sha256": "881b6dfbc65796356124ba98fcbb18c5f78f6ba28bc4e3a1ed4ecc4d641e3ca7",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2330",
+      "width": 1024,
+      "path": "assets/earth-webp/1024/2330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2330/1024.webp",
+      "bytes": 86990,
+      "sha256": "f24ef438cb77f3f386d485f178fc98b9831b04f146a9ff20b9a020b44214e729",
+      "dimensions": "1024x1024",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0000",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0000/1600.webp",
+      "bytes": 171828,
+      "sha256": "a1eefde1d7c56e784480a27474dbf675630624bd81542c57e47bcdb2b48b312b",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0030",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0030/1600.webp",
+      "bytes": 143088,
+      "sha256": "2ebf032cb7955bdb44859bd426058298721333c69b0f53654846353e9c06ada2",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0100",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0100/1600.webp",
+      "bytes": 121458,
+      "sha256": "f6ab36cfc187121474e4aa88ce8f970331dbdc9b5df44727baaff0a7194e6f29",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0130",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0130/1600.webp",
+      "bytes": 106202,
+      "sha256": "e7c1e192d1ff111fcdcd39c1a325d8bc9fa515ca541f1cd1494484f2b239af58",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0200",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0200/1600.webp",
+      "bytes": 95450,
+      "sha256": "c26b22eb11b543418752a0c8e9ed965b4ffba909b423ac1460c126ef137da6f9",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0230",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0230/1600.webp",
+      "bytes": 89138,
+      "sha256": "56976fa966243e0ce9dfd12679143deb744f255431cc797de36c331780d537e0",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0300",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0300/1600.webp",
+      "bytes": 83536,
+      "sha256": "a958e9dab0187f0dcb380c6ac99812eca830e7049c95fb7c713afb2fe93c6434",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0330",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0330/1600.webp",
+      "bytes": 83536,
+      "sha256": "a958e9dab0187f0dcb380c6ac99812eca830e7049c95fb7c713afb2fe93c6434",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0400",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0400/1600.webp",
+      "bytes": 83536,
+      "sha256": "a958e9dab0187f0dcb380c6ac99812eca830e7049c95fb7c713afb2fe93c6434",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0430",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0430/1600.webp",
+      "bytes": 83536,
+      "sha256": "a958e9dab0187f0dcb380c6ac99812eca830e7049c95fb7c713afb2fe93c6434",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0500",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0500/1600.webp",
+      "bytes": 83536,
+      "sha256": "a958e9dab0187f0dcb380c6ac99812eca830e7049c95fb7c713afb2fe93c6434",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0530",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0530/1600.webp",
+      "bytes": 88772,
+      "sha256": "4cbce7bccaf79e388dce8c99ff92a1b78c0ba56dd2945941425c881f9359129b",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0600",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0600/1600.webp",
+      "bytes": 92898,
+      "sha256": "3f0320de1ed61df2e266641e9bab68eb53d74edf9ed68380dd09bfa8f24c321d",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0630",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0630/1600.webp",
+      "bytes": 103242,
+      "sha256": "0639e1d6dc27ef8830f04c645957ccbbfcb12ee9cc832feda225b297d25a673e",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0700",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0700/1600.webp",
+      "bytes": 119946,
+      "sha256": "56f630b252b41de8268f3ba1cbd3d2804d4310d55f4351b8ce4b56e6815390d6",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0730",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0730/1600.webp",
+      "bytes": 140584,
+      "sha256": "712e20c8f9723339d3f9305fb199b2e59c6398e38c804a08e22f9fa9e6bbfb5b",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0800",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0800/1600.webp",
+      "bytes": 165054,
+      "sha256": "0eb7b281b6c023537a26ee5ef9213d2c02642404466ef267733c54cde463bd47",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0830",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0830/1600.webp",
+      "bytes": 190814,
+      "sha256": "f78403ef2561c41da56c3c32199aa0ecea263848482254a437a34790fc9eb83c",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0900",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0900/1600.webp",
+      "bytes": 219974,
+      "sha256": "164bdc8eb6656ac5123133e32d5dcc5ac7d1aed5b791682ceae3b30de8ad127b",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0930",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/0930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/0930/1600.webp",
+      "bytes": 251876,
+      "sha256": "2b1a69c1f74390b479c08e6837d66e7e68eda5ab2165b22c5c424ddcffc3400f",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1000",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1000/1600.webp",
+      "bytes": 284672,
+      "sha256": "bb730d7ec2cf733b4482fe8ac440bb6b682d116892c3a627bcdb66597edee035",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1030",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1030/1600.webp",
+      "bytes": 322916,
+      "sha256": "1816b18aa509be9c000ce976bf8551330bc6695f39e2e929a4eac253b2c857c2",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1100",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1100/1600.webp",
+      "bytes": 359822,
+      "sha256": "6c99101de1058434e97facb3ea7763b9826a5f4e82cbbfd2e8eddaab50a22967",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1130",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1130/1600.webp",
+      "bytes": 406198,
+      "sha256": "769160a61ea59a3d8d3528d081a80b830ed41b3698d43e869b59766c0d6441ac",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1200",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1200/1600.webp",
+      "bytes": 447312,
+      "sha256": "8a5f1248aa7671fc4f38171496eeadc6908c68938bdb88a0bf0ec3984965199d",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1230",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1230/1600.webp",
+      "bytes": 491410,
+      "sha256": "f58a978a7d56c724c4d68cf6c005067e616ed08fba5bf8ebdccf7b60eeb18e93",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1300",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1300/1600.webp",
+      "bytes": 538466,
+      "sha256": "637a61b9ad669c5e2a0a2e81d5508c97172490be256920d741191d1426a3888d",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1330",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1330/1600.webp",
+      "bytes": 588708,
+      "sha256": "5addb149c02f213048b9ca5d0c7fd7a4bec58508d1b379679a6e8e1d96b30e7a",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1400",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1400/1600.webp",
+      "bytes": 615368,
+      "sha256": "baafd74e73161b56c7b41f2a88fd8e90e1fc681640296fd4a497136392fc1c6f",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1430",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1430/1600.webp",
+      "bytes": 642758,
+      "sha256": "84a06833502447f1d96b6b035b31b15f710db90115fba7e1e5189470fe9ed7b2",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1500",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1500/1600.webp",
+      "bytes": 654404,
+      "sha256": "3b53c81b219b88e7755b813c18cb2a090ca366ba7539b80c5716482a52da5738",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1530",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1530/1600.webp",
+      "bytes": 655352,
+      "sha256": "91aaeb3d58b16568aac6512ae9a2853dd463fdb17c079a8a13c3b5b0f4be3e12",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1600",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1600/1600.webp",
+      "bytes": 653444,
+      "sha256": "7c2be2b02ba6a8c16f780160f45a3d00eac68965951f320db6e02e09069efd78",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1630",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1630/1600.webp",
+      "bytes": 656174,
+      "sha256": "eb5a7a8529ab3f98b0c35ef58575559e89b6e61ae3a0e59e782e0aed5d2acb7c",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1700",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1700/1600.webp",
+      "bytes": 648194,
+      "sha256": "84dec173191cd554a1a3aa31aa2c1373a69e12915b019b6198650f578c14b770",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1730",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1730/1600.webp",
+      "bytes": 640754,
+      "sha256": "88d6030af7886b24306b153bb9126bf4b19374f4d3c4ce4f0dba1466d094f74d",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1800",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1800/1600.webp",
+      "bytes": 626208,
+      "sha256": "dbcc33c7a87bdb12f87ca43dfc26a6d244baf945779b24c5e0cee0777a93fe8e",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1830",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1830/1600.webp",
+      "bytes": 589816,
+      "sha256": "a438eb678a9faecab6c1fc69ea06c2905f3ff7b523dbfcde21ff43d15cc9bf7b",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1900",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1900/1600.webp",
+      "bytes": 556850,
+      "sha256": "5574e211d1b749052f369ee203474d584c591d872221b846f57d84d9363784e4",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1930",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/1930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/1930/1600.webp",
+      "bytes": 512220,
+      "sha256": "a96b97bb00f5a510a20d5e2c003f63cb5527ce0a635dd07e978c916a3ef538a7",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2000",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2000/1600.webp",
+      "bytes": 476654,
+      "sha256": "e5e3aca729bafab70a787934c81169e70f2b5b21dd80c7188222d41941109298",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2030",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2030/1600.webp",
+      "bytes": 437708,
+      "sha256": "97c730238886b8f1e30208270ad1322f906ba1e58c7dc6f0dd04525061b4dfa3",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2100",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2100/1600.webp",
+      "bytes": 399124,
+      "sha256": "6b35e8396e3014b640c108e7f675b720b734f12f6899ecf799c7b3dbcba4dfd5",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2130",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2130/1600.webp",
+      "bytes": 359242,
+      "sha256": "a90d72a8d6058c33b08fff49f6acb143c13958bb1629e40c4028adf190abe65e",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2200",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2200/1600.webp",
+      "bytes": 318982,
+      "sha256": "b3ddf830ba9a61471fd4fe95f1c784354f2acbd753e3468fae27932e457cb85b",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2230",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2230/1600.webp",
+      "bytes": 277976,
+      "sha256": "0bb983c64e1357e23666b8ea91d1bb212922e2648f84fc429073ecf491eab714",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2300",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2300/1600.webp",
+      "bytes": 240282,
+      "sha256": "b0052506ba7006af572f92a6aba69a59a9ec8ff531ecc369e16c36f78ed18232",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2330",
+      "width": 1600,
+      "path": "assets/earth-webp/1600/2330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/variant/2330/1600.webp",
+      "bytes": 205118,
+      "sha256": "b7d4b9adad559bbc01ecbd1c8f5b49bdfe51aafb0b81f7cb2c5e680b9043f1fa",
+      "dimensions": "1600x1600",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0000",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0000.webp",
+      "bytes": 319624,
+      "sha256": "47585ae6afdb29a947f4f5a3302f017e37f1ec0f82ec3922df68964f7ad07af9",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0030",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0030.webp",
+      "bytes": 256368,
+      "sha256": "09a04af88c86df9676077222d1691a922957c0443ebef23eabcc7f190cebd417",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0100",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0100.webp",
+      "bytes": 206404,
+      "sha256": "0ea3ccf1b16061c0cdbb6fd2607d64c688175de309fa1b23465858c749ffe93c",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0130",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0130.webp",
+      "bytes": 169708,
+      "sha256": "f35cd7d43a6492b9a2c4a332b0634a74999f9ad04acf945de77ba4e505b6da60",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0200",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0200.webp",
+      "bytes": 143570,
+      "sha256": "300d178b4b60987636dc1d483fba016c7124a6977b1f52696b38541bf23cf242",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0230",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0230.webp",
+      "bytes": 128000,
+      "sha256": "37a89b721d255c5f320c52e27f4f166ddd94f6af8b487be610d99364dba028d3",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0300",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0300.webp",
+      "bytes": 114696,
+      "sha256": "563593ff2f600c4fbe89bcd5e2ec27b828ab7e9f85eee456f8b1bb98bddb9b54",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0330",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0330.webp",
+      "bytes": 114696,
+      "sha256": "563593ff2f600c4fbe89bcd5e2ec27b828ab7e9f85eee456f8b1bb98bddb9b54",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0400",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0400.webp",
+      "bytes": 114696,
+      "sha256": "563593ff2f600c4fbe89bcd5e2ec27b828ab7e9f85eee456f8b1bb98bddb9b54",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0430",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0430.webp",
+      "bytes": 114696,
+      "sha256": "563593ff2f600c4fbe89bcd5e2ec27b828ab7e9f85eee456f8b1bb98bddb9b54",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0500",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0500.webp",
+      "bytes": 114696,
+      "sha256": "563593ff2f600c4fbe89bcd5e2ec27b828ab7e9f85eee456f8b1bb98bddb9b54",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0530",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0530.webp",
+      "bytes": 126930,
+      "sha256": "be308303a065cfac8e412e26c3d688433bae0bad0e8ac6c2bb677fb01b77cbb6",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0600",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0600.webp",
+      "bytes": 138660,
+      "sha256": "5a5ed6042e2408a077e1d8ca0ebdce72161ffcce5d1a9c09fdb067614fe214ef",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0630",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0630.webp",
+      "bytes": 164338,
+      "sha256": "e62ed0f88aa2825de479f720e6899bc456f791a5b617ac31c7c8531912bf34eb",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0700",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0700.webp",
+      "bytes": 204154,
+      "sha256": "c89cc9abaca967b937122f12816ef15d2a5cfdf5f1bd89f7c82fddce9e0bb9d8",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0730",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0730.webp",
+      "bytes": 252372,
+      "sha256": "c0e6024ca6e89cc61a51b014c037276372aeaa560eed81a3931e9a258c154ad2",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0800",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0800.webp",
+      "bytes": 311210,
+      "sha256": "248396f8e15f168f71d6c6f796dd61a1f208d8331e55400e3f22bb282636ff62",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0830",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0830.webp",
+      "bytes": 370652,
+      "sha256": "f973d4f0246fc635e2e8e80cac9467b7568cbc7c4fce7bae14c56360357de2fe",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0900",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0900.webp",
+      "bytes": 439970,
+      "sha256": "fa327ec1b69916e4eda454fa294b0eeae40eaca5adb8c83f41073fed35fbbfce",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "0930",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/0930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/0930.webp",
+      "bytes": 513598,
+      "sha256": "f08dfabf22ccb8b71b3abbcfffe0340357d290758bf39185d287cd378c95e182",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1000",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1000.webp",
+      "bytes": 585682,
+      "sha256": "2e6516511ea75f5e03e101b99bbc57c8f24d27adace58b148084513763027185",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1030",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1030.webp",
+      "bytes": 670614,
+      "sha256": "5a35af4086111423b7b65e3d6a64622d30451ce0371079f2c61585839bf9fa7c",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1100",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1100.webp",
+      "bytes": 772176,
+      "sha256": "28450355bb69b90b312a784587445b038de6ab1d8e0cfbdcc3ab8a1d7ddc7513",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1130",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1130.webp",
+      "bytes": 859906,
+      "sha256": "126c833eda98c2d481e47385e19fc22327619e06545a6273a04d5a8387b7af8b",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1200",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1200.webp",
+      "bytes": 949470,
+      "sha256": "388c9ed1c1c527e0c96e1472a2b1d51e0b1276d40075c19d36190bf9317b0574",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1230",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1230.webp",
+      "bytes": 1046440,
+      "sha256": "24d69d7b0ed8fc6615306b05d6e4a6611666cd0b8958076ac80cd9e542bebd53",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1300",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1300.webp",
+      "bytes": 1163808,
+      "sha256": "bf921d0da5c7fb8d9b252a799b8b9f5fd311cd3c4499c8b69d117fd8ee8ea83f",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1330",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1330.webp",
+      "bytes": 1256896,
+      "sha256": "a37cdab0a3bd35dbd25f671fe28876039e9336c0cafcf389b72c2ca669103641",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1400",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1400.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1400.webp",
+      "bytes": 1287798,
+      "sha256": "c48e7ac257c0e0148ec287fd5d5ca37500c0580dbb4b45fd7b4f01c62e1ffd60",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1430",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1430.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1430.webp",
+      "bytes": 1375798,
+      "sha256": "77ab3c1512529ae11fcad85bc2215096dbabfda5b73b7bdd1198890bf6846afd",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1500",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1500.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1500.webp",
+      "bytes": 1371948,
+      "sha256": "895bbd5c496882c050005d20a0ba71b868e0bb2a2c91b25b3572ae55e77e0a36",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1530",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1530.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1530.webp",
+      "bytes": 1379586,
+      "sha256": "e2fd9f42da24bf8850c8deaac54e2a0a4953283358e9f80a84a5b529a36adf54",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1600",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1600.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1600.webp",
+      "bytes": 1375418,
+      "sha256": "efed0e1b365f78b2bf43da913de18116e3908b25e994926f4e8ca4348672af29",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1630",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1630.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1630.webp",
+      "bytes": 1370290,
+      "sha256": "0fc4d99b73d0ac876e93a3069943c5fbedd5fd0147db9970b419616579aab502",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1700",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1700.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1700.webp",
+      "bytes": 1364324,
+      "sha256": "de06a7a5dd1b718f86ea4f73bab985535ad68946701d856fb37afbf5a54b7e42",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1730",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1730.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1730.webp",
+      "bytes": 1340290,
+      "sha256": "c9d3f1f519060b67bb06ea23bf084110d67705d418f13473d0800880d144537f",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1800",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1800.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1800.webp",
+      "bytes": 1299824,
+      "sha256": "27c3fbc7546414eb30c3968219c930ec94b892240934773a05f885ad401f14cb",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1830",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1830.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1830.webp",
+      "bytes": 1253472,
+      "sha256": "0b80ab43a2a29e420deb8a85e952f8555008d83aa0975777370a6597c7371575",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1900",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1900.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1900.webp",
+      "bytes": 1178506,
+      "sha256": "f7a1d829f5d59e0180e5d80dfb857199585e47a0c535b4bbee8362eb3caa5579",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "1930",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/1930.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/1930.webp",
+      "bytes": 1077772,
+      "sha256": "dc848f6ec1456f554624cdf403a0797a333cc61cb92ff27037dd849abebbe586",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2000",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2000.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2000.webp",
+      "bytes": 989204,
+      "sha256": "4557bb4dfa5a76310f2cb055bce5c8f0c3cdc2cd15ab0d51b0d5b2bb82b11a8e",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2030",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2030.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2030.webp",
+      "bytes": 902456,
+      "sha256": "bf12481db8ade93ac4b4fc2251af7c557ce1a79e872f51aa2d7c45ad1602a641",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2100",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2100.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2100.webp",
+      "bytes": 830094,
+      "sha256": "08b6d496f484172ae5c1a5edc9571dbc9476216452dc3c27597507c3991262b1",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2130",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2130.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2130.webp",
+      "bytes": 740110,
+      "sha256": "ccbce58ec8f949b5a443cd4bad176dd5d19713b6cfbff98e0ad9f5742e263a62",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2200",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2200.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2200.webp",
+      "bytes": 641104,
+      "sha256": "4ffb7c22c020dc4195dbd657791027c45f77aeaddf3d684271ad606edebac713",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2230",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2230.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2230.webp",
+      "bytes": 559342,
+      "sha256": "a14e367f64bb17530c2fd3b6ed7fbd55cb2f5b152e4b263353401bed1912fc67",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2300",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2300.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2300.webp",
+      "bytes": 471538,
+      "sha256": "2100160e039baa05619fa193413bebd817410734831f4f927310cf27fdc1e095",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    },
+    {
+      "frame": "2330",
+      "width": 2000,
+      "path": "assets/earth-webp/2000/2330.webp",
+      "source": "https://history-dzz-independent-loader.neofiter.workers.dev/earth/full-webp/2330.webp",
+      "bytes": 394132,
+      "sha256": "ae5ff4265a914418fea6a5b01493899717cd40ce96031f5a44629e603a7bacff",
+      "dimensions": "2000x2000",
+      "contentType": "image/webp"
+    }
+  ]
+}
