@@ -24,7 +24,7 @@ YEAR_ADAPTER = r'''<script data-dzz-calendar-year-adapter="v1">
     if (!Array.isArray(entries)) return;
     entries.forEach(event => {
       if (!event || typeof event.date !== 'string') return;
-      const match = /^\\d{4}-(\\d{2})-(\\d{2})$/.exec(event.date);
+      const match = /^\d{4}-(\d{2})-(\d{2})$/.exec(event.date);
       if (!match) return;
       const month = Number(match[1]);
       const day = Number(match[2]);
@@ -40,7 +40,7 @@ YEAR_ADAPTER = r'''<script data-dzz-calendar-year-adapter="v1">
   });
   window.DZZ_CALENDAR_REBASED_EVENT_COUNT = rebasedCount;
 
-  const replaceYear = value => String(value || '').replace(/\\b2026\\b/g, String(year));
+  const replaceYear = value => String(value || '').replace(/\b2026\b/g, String(year));
   document.title = replaceYear(document.title);
   document.querySelectorAll('meta[name="description"]').forEach(meta => {
     meta.content = replaceYear(meta.content);
@@ -91,7 +91,7 @@ def patch_cosmic(site_root: Path) -> int:
     html_pages = sorted(cosmic.glob("*.html"))
     patched_pages = 0
     data_tag_re = re.compile(
-        r'(<script\\b(?=[^>]*\\bsrc\\s*=\\s*["\\'][^"\\']*(?:/)?events-data\\.js(?:\\?[^"\\']*)?["\\'])[^>]*>\\s*</script>)',
+        r"""(<script\b(?=[^>]*\bsrc\s*=\s*["'][^"']*(?:/)?events-data\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>)""",
         re.IGNORECASE
     )
 
@@ -103,33 +103,34 @@ def patch_cosmic(site_root: Path) -> int:
 
         # Build every calendar grid against the real current year.
         html, year_count = re.subn(
-            r'\\bconst\\s+year\\s*=\\s*2026\\s*;',
+            r'\bconst\s+year\s*=\s*2026\s*;',
             'const year = Number(window.DZZ_CALENDAR_YEAR) || new Date().getFullYear();',
             html
         )
         if page.name.startswith("month-") and year_count != 1:
             fail(f"expected one calendar year constant in {page.relative_to(site_root)}; found {year_count}")
 
-        # Month navigation, home month tiles and the rotating hero are rendered
-        # after the adapter runs, so their templates must use the shared year.
-        html = html.replace('\${m.toLowerCase()} 2026', '\${m.toLowerCase()} \${year}')
-        html = html.replace('title="\${m} 2026"', 'title="\${m} \${year}"')
-        html = html.replace('} / 2026</span>', '} / \${year}</span>')
-        html = html.replace('\${MONTHS_GENITIVE[month-1]} 2026', '\${MONTHS_GENITIVE[month-1]} \${year}')
+        # These templates render after the adapter; replace their year token
+        # without touching historical years in event titles or stable event IDs.
+        dollar = chr(36)
+        html = html.replace(dollar + '{m.toLowerCase()} 2026', dollar + '{m.toLowerCase()} ' + dollar + '{year}')
+        html = html.replace('title="' + dollar + '{m} 2026"', 'title="' + dollar + '{m} ' + dollar + '{year}"')
+        html = html.replace('} / 2026</span>', '} / ' + dollar + '{year}</span>')
+        html = html.replace(dollar + '{MONTHS_GENITIVE[month-1]} 2026', dollar + '{MONTHS_GENITIVE[month-1]} ' + dollar + '{year}')
 
         # Put the adapter after the dataset and before the inline page script.
         html = re.sub(
-            r'<script\\s+data-dzz-calendar-year-adapter=["\\']v1["\\']>.*?</script\\s*>\\s*',
+            r"""<script\s+data-dzz-calendar-year-adapter=["']v1["']>.*?</script\s*>\s*""",
             '',
             html,
             flags=re.IGNORECASE | re.DOTALL
         )
         html, inserted = data_tag_re.subn(
-            lambda match: match.group(1) + '\\n' + YEAR_ADAPTER + '\\n',
+            lambda match: match.group(1) + '\n' + YEAR_ADAPTER + '\n',
             html,
             count=1
         )
-        has_calendar_data = bool(re.search(r'events-data\\.js', html, re.IGNORECASE))
+        has_calendar_data = bool(re.search(r'events-data\.js', html, re.IGNORECASE))
         if has_calendar_data and inserted != 1:
             fail(f"could not place year adapter after events-data.js in {page.relative_to(site_root)}")
         if page.name.startswith("month-") and not has_calendar_data:
@@ -137,7 +138,7 @@ def patch_cosmic(site_root: Path) -> int:
 
         if (page.name.startswith("month-") or page.name == "index.html") and 'data-dzz-calendar-year-adapter="v1"' not in html:
             fail(f"calendar year adapter missing from {page.relative_to(site_root)}")
-        if page.name.startswith("month-") and re.search(r'\\bconst\\s+year\\s*=\\s*2026\\s*;', html):
+        if page.name.startswith("month-") and re.search(r'\bconst\s+year\s*=\s*2026\s*;', html):
             fail(f"hard-coded calendar year remains in {page.relative_to(site_root)}")
 
         page.write_text(html, encoding="utf-8", newline="")
@@ -154,14 +155,14 @@ def patch_collection_nav(site_root: Path) -> int:
     for page in pages:
         html = page.read_bytes().decode("utf-8", errors="strict")
         html = re.sub(
-            r'<script\\s+data-dzz-current-calendar-month=["\\']v1["\\']>.*?</script\\s*>\\s*',
+            r"""<script\s+data-dzz-current-calendar-month=["']v1["']>.*?</script\s*>\s*""",
             '',
             html,
             flags=re.IGNORECASE | re.DOTALL
         )
         if not re.search(r'data-current-calendar-link', html):
             continue
-        html, count = re.subn(r'</body\\s*>', COLLECTION_NAV_SCRIPT + '\\n</body>', html, count=1, flags=re.IGNORECASE)
+        html, count = re.subn(r'</body\s*>', COLLECTION_NAV_SCRIPT + '\n</body>', html, count=1, flags=re.IGNORECASE)
         if count != 1:
             fail(f"could not update current-month navigation in {page.relative_to(site_root)}")
         page.write_text(html, encoding="utf-8", newline="")
